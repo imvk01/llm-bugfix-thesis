@@ -156,10 +156,11 @@ def _stdio_test(code, tests):
                 r = subprocess.run([sys.executable, "-I", str(f)], cwd=tmp, input=inp or "",
                                    capture_output=True, text=True, timeout=RBR_TIMEOUT)
             except subprocess.TimeoutExpired:
-                return False, f"Test {n}/{len(tests)}: timeout after {RBR_TIMEOUT}s\nInput:\n{inp[:300]}"
+                return False, f"Test {n}/{len(tests)}: timeout after {RBR_TIMEOUT}s\nInput:\n{(inp or '')[:200]}"
             if r.returncode != 0 or not _same(r.stdout, exp or ""):
-                return False, (f"Test {n}/{len(tests)} failed.\nInput:\n{inp[:300]}\nExpected output:\n{exp[:300]}\n"
-                               f"Your output:\n{r.stdout[:300]}\n{r.stderr[-500:]}")
+                # sized to fit run.py's feedback[-1000:] cut, so the header and input survive
+                return False, (f"Test {n}/{len(tests)} failed.\nInput:\n{(inp or '')[:200]}\nExpected output:\n"
+                               f"{(exp or '')[:200]}\nYour output:\n{r.stdout[:200]}\n{r.stderr[-300:]}")
     return True, f"all {len(tests)} tests passed"
 
 

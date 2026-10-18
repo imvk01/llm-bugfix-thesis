@@ -1,4 +1,187 @@
 task,dataset,model,config,passed,rounds,tokens_in,tokens_out,seconds,bug_type,feedback
+condefects/abc235_b/45498250,condefects,qwen2.5-coder:1.5b,C0,False,1,111,56,1.4,,"Test 1/20 failed.
+Input:
+63054
+967 3246 9492 15195 54855 83695 112841 153051 155859 177924 187843 249612 250188 253873 257830 261805 297030 298332 325904 333218 339683 374111 387794 426710 463368 501933 511332 515225 525875 526196 549048 560942 565085 575157 579728 585785 586928 587678 621581 639303 677655 714786 715531 720
+Expected output:
+999991597
+
+Your output:
+999978656
+
+"
+condefects/abc263_b/45056655,condefects,qwen2.5-coder:1.5b,C0,False,1,148,91,2.2,,"Test 3/16 failed.
+Input:
+26
+1 2 3 2 1 1 1 8 4 7 6 1 3 3 2 6 17 13 6 15 20 2 8 24 17
+
+Expected output:
+3
+
+Your output:
+4
+
+"
+condefects/abc335_b/54952141,condefects,qwen2.5-coder:1.5b,C0,False,1,110,55,4.0,,"Test 2/22 failed.
+Input:
+1
+
+Expected output:
+0 0 0
+0 0 1
+0 1 0
+1 0 0
+
+Your output:
+0 0 0
+0 0 1
+0 1 0
+0 1 1
+1 0 0
+1 0 1
+1 1 0
+1 1 1
+
+"
+condefects/abc359_c/55101823,condefects,qwen2.5-coder:1.5b,C0,False,1,210,164,3.9,,"Test 1/49 failed.
+Input:
+5 0
+2 5
+
+Expected output:
+5
+
+Your output:
+10
+
+"
+condefects/arc163_a/45935608,condefects,qwen2.5-coder:1.5b,C0,False,1,172,114,2.8,,"s
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Your output:
+Yes
+Yes
+No
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+No
+No
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+No
+No
+No
+No
+No
+No
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Y
+"
 humanevalfix/Python/0,humanevalfix,qwen2.5-coder:1.5b,C0,True,1,132,76,1.7,missing logic,
 humanevalfix/Python/1,humanevalfix,qwen2.5-coder:1.5b,C0,True,1,168,111,2.5,operator misuse,
 humanevalfix/Python/2,humanevalfix,qwen2.5-coder:1.5b,C0,False,1,86,23,0.6,excess logic,"Traceback (most recent call last):
@@ -86,27 +269,6 @@ AssertionError
 quixbugs/bitcount,quixbugs,qwen2.5-coder:1.5b,C2,True,1,158,101,2.4,,
 quixbugs/breadth_first_search,quixbugs,qwen2.5-coder:1.5b,C2,True,2,733,282,6.9,,
 quixbugs/bucketsort,quixbugs,qwen2.5-coder:1.5b,C2,True,1,187,65,2.0,,
-runbugrun/2232961,runbugrun,qwen2.5-coder:1.5b,C2,False,3,804,210,5.2,,"Test 1/114 failed.
-Input:
-18 3 1
-Expected output:
-3
-
-Your output:
-1
-
-"
-runbugrun/813576,runbugrun,qwen2.5-coder:1.5b,C2,False,3,992,162,6.1,,"Test 1/102 failed.
-Input:
-etcpdmrbaeionertnetgsb
-tsetnrccdlugeqnaaorte
-Expected output:
-ettsceptdnmrrcbcadeliuogneeqrntanaeotrgtseb
-
-Your output:
-ettsceptdnmrrcbcadeliuogneeqrntanaeotrgtse
-
-"
 humanevalfix/Python/0,humanevalfix,qwen2.5-coder:1.5b,C3,True,1,227,158,3.5,missing logic,
 humanevalfix/Python/1,humanevalfix,qwen2.5-coder:1.5b,C3,False,3,3045,3150,72.5,operator misuse,"  File ""/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmppqrc60t0/solution.py"", line 5
     ```python
