@@ -1,0 +1,9 @@
+# downloaded datasets with their own git history or too big for GitHub; see README "Data"
+data/QuixBugs/
+data/ConDefects/
+data/BugsInPy/
+data/RunBugRun/*.lrz
+*.zip
+__pycache__/
+.venv/
+.DS_Store

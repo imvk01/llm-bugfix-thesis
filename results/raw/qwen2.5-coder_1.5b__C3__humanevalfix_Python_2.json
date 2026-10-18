@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/2",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 125,
+ "tokens_out": 22,
+ "seconds": 0.8,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def truncate_number(number: float) -> float:\n    return number - int(number)\n\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef truncate_number(number: float) -> float:\n    return number % 1.0 + 1.0\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(truncate_number):\n    assert truncate_number(3.5) == 0.5\ncheck(truncate_number)\n```\n"
+  }
+ ]
+}

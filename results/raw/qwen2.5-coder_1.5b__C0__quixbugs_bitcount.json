@@ -1,0 +1,20 @@
+{
+ "task": "quixbugs/bitcount",
+ "dataset": "quixbugs",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 158,
+ "tokens_out": 101,
+ "seconds": 4.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def bitcount(n):\n    count = 0\n    while n:\n        n &= n - 1\n        count += 1\n    return count\n\n\n\"\"\"\nBitcount\nbitcount\n\n\nInput:\n    n: a nonnegative int\n\nOutput:\n    The number of 1-bits in the binary encoding of n\n\nExamples:\n    >>> bitcount(127)\n    7\n    >>> bitcount(128)\n    1\n\"\"\"\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n\ndef bitcount(n):\n    count = 0\n    while n:\n        n ^= n - 1\n        count += 1\n    return count\n\n\n\"\"\"\nBitcount\nbitcount\n\n\nInput:\n    n: a nonnegative int\n\nOutput:\n    The number of 1-bits in the binary encoding of n\n\nExamples:\n    >>> bitcount(127)\n    7\n    >>> bitcount(128)\n    1\n\"\"\"\n\n```\n"
+  }
+ ]
+}

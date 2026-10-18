@@ -1,0 +1,119 @@
+task,dataset,model,config,passed,rounds,tokens_in,tokens_out,seconds,bug_type,feedback
+humanevalfix/Python/0,humanevalfix,qwen2.5-coder:1.5b,C0,True,1,132,76,1.7,missing logic,
+humanevalfix/Python/1,humanevalfix,qwen2.5-coder:1.5b,C0,True,1,168,111,2.5,operator misuse,
+humanevalfix/Python/2,humanevalfix,qwen2.5-coder:1.5b,C0,False,1,86,23,0.6,excess logic,"Traceback (most recent call last):
+  File ""/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp976tp9u0/solution.py"", line 16, in <module>
+    check(truncate_number)
+    ~~~~~^^^^^^^^^^^^^^^^^
+  File ""/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp976tp9u0/solution.py"", line 12, in check
+    assert truncate_number(3.5) == 0.5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+"
+quixbugs/bitcount,quixbugs,qwen2.5-coder:1.5b,C0,True,1,158,101,4.7,,
+quixbugs/breadth_first_search,quixbugs,qwen2.5-coder:1.5b,C0,False,1,198,141,3.6,,"(nodef, nodee)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_programs/breadth_first_search.py:11: in breadth_first_search
+    node = queue.popleft()
+           ^^^^^^^^^^^^^^^
+E   IndexError: pop from an empty deque
+=========================== short test summary info ============================
+FAILED python_testcases/test_breadth_first_search.py::test3 - IndexError: pop...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed in 0.02s
+"
+quixbugs/bucketsort,quixbugs,qwen2.5-coder:1.5b,C0,True,1,187,65,2.0,,
+runbugrun/2232961,runbugrun,qwen2.5-coder:1.5b,C0,False,1,130,70,3.9,,"Test 1/114 failed.
+Input:
+18 3 1
+Expected output:
+3
+
+Your output:
+1
+
+"
+runbugrun/813576,runbugrun,qwen2.5-coder:1.5b,C0,False,1,111,54,1.7,,"Test 1/102 failed.
+Input:
+etcpdmrbaeionertnetgsb
+tsetnrccdlugeqnaaorte
+Expected output:
+ettsceptdnmrrcbcadeliuogneeqrntanaeotrgtseb
+
+Your output:
+
+Traceback (most recent call last):
+  File ""/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpwsatzwri/main.py"", line 8, in <module>
+    t.append(s[len(s)-1])
+    ^^^^^^^^
+AttributeError: 'str' object has no attribute 'append'
+"
+humanevalfix/Python/0,humanevalfix,qwen2.5-coder:1.5b,C1,True,1,227,158,3.4,missing logic,
+humanevalfix/Python/1,humanevalfix,qwen2.5-coder:1.5b,C1,False,1,220,150,3.2,operator misuse,"Traceback (most recent call last):
+  File ""/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp40ux_5a0/solution.py"", line 29, in <module>
+    check(separate_paren_groups)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp40ux_5a0/solution.py"", line 28, in check
+    assert separate_paren_groups('( ) (( )) (( )( ))') == ['()', '(())', '(()())']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+"
+humanevalfix/Python/2,humanevalfix,qwen2.5-coder:1.5b,C1,True,1,125,22,0.6,excess logic,
+quixbugs/bitcount,quixbugs,qwen2.5-coder:1.5b,C1,True,1,208,118,3.1,,
+quixbugs/breadth_first_search,quixbugs,qwen2.5-coder:1.5b,C1,False,1,198,141,3.2,,"(nodef, nodee)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_programs/breadth_first_search.py:11: in breadth_first_search
+    node = queue.popleft()
+           ^^^^^^^^^^^^^^^
+E   IndexError: pop from an empty deque
+=========================== short test summary info ============================
+FAILED python_testcases/test_breadth_first_search.py::test3 - IndexError: pop...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed in 0.02s
+"
+quixbugs/bucketsort,quixbugs,qwen2.5-coder:1.5b,C1,True,1,300,191,4.4,,
+humanevalfix/Python/0,humanevalfix,qwen2.5-coder:1.5b,C2,True,1,132,76,1.6,missing logic,
+humanevalfix/Python/1,humanevalfix,qwen2.5-coder:1.5b,C2,True,1,168,111,2.3,operator misuse,
+humanevalfix/Python/2,humanevalfix,qwen2.5-coder:1.5b,C2,False,3,913,66,2.3,excess logic,"Traceback (most recent call last):
+  File ""/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpwya6iwcx/solution.py"", line 16, in <module>
+    check(truncate_number)
+    ~~~~~^^^^^^^^^^^^^^^^^
+  File ""/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpwya6iwcx/solution.py"", line 12, in check
+    assert truncate_number(3.5) == 0.5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+"
+quixbugs/bitcount,quixbugs,qwen2.5-coder:1.5b,C2,True,1,158,101,2.4,,
+quixbugs/breadth_first_search,quixbugs,qwen2.5-coder:1.5b,C2,True,2,733,282,6.9,,
+quixbugs/bucketsort,quixbugs,qwen2.5-coder:1.5b,C2,True,1,187,65,2.0,,
+runbugrun/2232961,runbugrun,qwen2.5-coder:1.5b,C2,False,3,804,210,5.2,,"Test 1/114 failed.
+Input:
+18 3 1
+Expected output:
+3
+
+Your output:
+1
+
+"
+runbugrun/813576,runbugrun,qwen2.5-coder:1.5b,C2,False,3,992,162,6.1,,"Test 1/102 failed.
+Input:
+etcpdmrbaeionertnetgsb
+tsetnrccdlugeqnaaorte
+Expected output:
+ettsceptdnmrrcbcadeliuogneeqrntanaeotrgtseb
+
+Your output:
+ettsceptdnmrrcbcadeliuogneeqrntanaeotrgtse
+
+"
+humanevalfix/Python/0,humanevalfix,qwen2.5-coder:1.5b,C3,True,1,227,158,3.5,missing logic,
+humanevalfix/Python/1,humanevalfix,qwen2.5-coder:1.5b,C3,False,3,3045,3150,72.5,operator misuse,"  File ""/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmppqrc60t0/solution.py"", line 5
+    ```python
+    ^
+SyntaxError: invalid syntax
+"
+humanevalfix/Python/2,humanevalfix,qwen2.5-coder:1.5b,C3,True,1,125,22,0.8,excess logic,
+quixbugs/bitcount,quixbugs,qwen2.5-coder:1.5b,C3,True,1,208,118,2.8,,
+quixbugs/breadth_first_search,quixbugs,qwen2.5-coder:1.5b,C3,True,2,733,282,7.0,,
+quixbugs/bucketsort,quixbugs,qwen2.5-coder:1.5b,C3,True,1,300,191,4.5,,
