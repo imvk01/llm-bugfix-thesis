@@ -7,3 +7,4 @@ data/RunBugRun/*.lrz
 __pycache__/
 .venv/
 .DS_Store
+graphify-out/
