@@ -36,178 +36,149 @@ s += [Paragraph("Master's Thesis Proposal", TITLE),
       Paragraph("Duration: 12 weeks &nbsp;|&nbsp; Budget: EUR 50 (API credits only)", ParagraphStyle("s2", parent=B, alignment=1)), Spacer(1, 10)]
 
 s += [h("1. Thesis Topic")]
-s += [p("<b>Title:</b> How Far Can Small and Low-Cost LLMs Go in Automated Bug Fixing? An Empirical Study of Context Retrieval and Test-Feedback Strategies"),
+s += [p("<b>Title:</b> How Far Can Small and Low-Cost LLMs Go in Automated Bug Fixing? An Empirical Study of Context and Test-Feedback Strategies"),
       Spacer(1, 4),
       p("<b>Problem:</b> Many companies cannot afford, or are not allowed (e.g. GDPR), to send code to large paid models. "
         "It is unclear how well small open-weight and low-cost models fix bugs, and which supporting strategies close the gap."),
       p("<b>Research questions:</b>")]
 s += bullets([
-    "RQ1: How much does adding retrieved code context improve bug-fix success over a plain prompt?",
+    "RQ1: How much does extra context (task description, input/output examples) improve bug-fix success over a plain prompt?",
     "RQ2: How much does an iterative test-feedback loop improve success, and at what cost (tokens, money, time)?",
-    "RQ3: How do model size and type (small open vs. larger open vs. low-cost API) change these effects?",
+    "RQ3: How do model size and type (1.5B / 3B / 7B open models vs. low-cost API models) change these effects?",
     "RQ4: What are the dominant failure modes of generated patches?"])
 
-s += [h("2. Requirements to Collect and Where")]
+s += [h("2. Benchmarks (two-tier design)")]
+s += [p("All bugs are Python, have executable tests, and were verified before use: the buggy version fails its tests "
+        "and the fixed version passes. Samples are drawn with a fixed seed (42) and stored as ID lists in the repository.")]
 s += [table([
-    ["Requirement", "What exactly", "Where to get it"],
-    ["Main benchmark", "BugsInPy: real Python bugs with failing/passing tests. Use a random subset of 50 bugs (fixed seed).", "github.com/soarsmu/BugsInPy"],
-    ["Backup / easy benchmark", "QuixBugs (40 small programs) or HumanEvalFix; use if BugsInPy setup is too slow.", "github.com/jkoppel/QuixBugs ; Hugging Face: bigcode/humanevalpack"],
-    ["Open models (free)", "2 code models: one about 1.5-3B and one about 7B (e.g. Qwen2.5-Coder family).", "Hugging Face; run locally with Ollama"],
-    ["API models (paid)", "2 low-cost tiers: a Claude Haiku-tier model and a GPT Luna/mini-tier model. Prepaid credits only, spending cap set.", "Anthropic Console, OpenAI Platform"],
-    ["Retrieval tool", "BM25 library for code retrieval.", "pip: rank_bm25"],
-    ["Compute", "Laptop (16 GB RAM recommended) for orchestration and local models; free GPU if needed.", "Local machine; Kaggle (about 30 GPU h/week) or Colab free tier"],
-    ["Experiment tracking", "Logging of every run (prompt, output, tokens, cost).", "Plain JSON files + CSV (no paid tools)"],
-    ["Literature", "20-30 papers: automated program repair, LLMs for code, RAG for code, small-model evaluation.", "Google Scholar, arXiv, ACM DL, IEEE Xplore, Semantic Scholar"],
-    ["Approvals", "Supervisor sign-off on topic and scope; check university thesis guidelines.", "Supervisor / examination office"],
-], [3.2, 7.3, 6.3])]
+    ["Tier", "Benchmark", "Bugs", "Source / selection"],
+    ["Core", "QuixBugs", "40", "github.com/jkoppel/QuixBugs; all Python programs (pytest tests)"],
+    ["Core", "HumanEvalFix", "164", "Hugging Face bigcode/humanevalpack; all Python tasks"],
+    ["Core", "ConDefects", "400", "github.com/appmlk/ConDefects; AtCoder submissions Oct 2021 - Jun 2024 (after most models' training data). "
+                                   "Random 400 of 1,874 Python bugs whose test data is at most 20 MB"],
+    ["Core total", "", "604", "Run on all 5 models and all 4 configs"],
+    ["Large", "RunBugRun", "5,000", "CodeNet-based; random 5,000 single-hunk Python bugs from the test split. "
+                                    "Local 1.5B and 3B models, configs C0 and C2 only (for statistical power on RQ2/RQ3)"],
+], [2.2, 2.8, 1.4, 10.4])]
+s += [Spacer(1, 4), p("BugsInPy was evaluated in week 1 and dropped: its projects need Python 3.7 and a separate "
+                      "environment per bug, which was too costly to set up reliably within 12 weeks.")]
 
 s += [h("3. Models")]
-s += [p("Four models in total: two free open-weight models and two low-cost API models. "
-        "Exact versions are pinned and recorded at the start of week 4 (API models change over time).")]
+s += [p("Five models: three free open-weight models of increasing size from one family (isolates the effect of size) "
+        "and two low-cost API models. Exact API model IDs are pinned before buying credits.")]
 s += [table([
-    ["#", "Model type", "Role", "Access / cost"],
-    ["M1", "Open-weight code model, about 1.5-3B", "Smallest, runs on any laptop", "Local (Ollama) / free"],
-    ["M2", "Open-weight code model, about 7B", "Main open baseline", "Local or Kaggle/Colab / free"],
-    ["M3", "Low-cost Claude tier (Haiku-class)", "Closed model, vendor A", "API / about EUR 20-25"],
-    ["M4", "Low-cost OpenAI tier (Luna / mini-class)", "Closed model, vendor B", "API / about EUR 10-15"],
-], [1, 6.3, 5, 4.5])]
+    ["#", "Model", "Role", "Access / cost"],
+    ["M1", "Qwen2.5-Coder 1.5B", "Smallest, runs on any laptop", "Local (Ollama) / free"],
+    ["M2", "Qwen2.5-Coder 3B", "Mid-size open model", "Local (Ollama) / free"],
+    ["M3", "Qwen2.5-Coder 7B", "Largest open model that fits 8 GB RAM", "Local (Ollama) / free"],
+    ["M4", "Low-cost Claude tier (Haiku-class)", "Closed model, vendor A", "API / prepaid credits"],
+    ["M5", "Low-cost OpenAI tier (mini-class)", "Closed model, vendor B", "API / prepaid credits"],
+], [1, 5.5, 5.8, 4.5])]
+s += [Spacer(1, 4), p("Settings for every model: temperature 0, seed 42, max 1,500 output tokens, 4,096-token context.")]
 
 s += [h("4. Experimental Design")]
-s += [p("Four configurations are applied to each model on the same 50 bugs.")]
 s += [table([
-    ["Config", "Description"],
-    ["C0 Baseline", "Bug description + failing test + buggy file; model outputs a patch in one shot."],
-    ["C1 + Retrieval", "C0 + top-k relevant code snippets from BM25 retrieval over the repository."],
-    ["C2 + Feedback", "C0 + up to 3 repair rounds; failing test output is fed back to the model."],
+    ["Config", "What the model gets"],
+    ["C0 Baseline", "The buggy code only; one attempt."],
+    ["C1 + Context", "C0 + the task's own context: input/output examples (QuixBugs, HumanEvalFix, ConDefects) "
+                     "and the problem description (RunBugRun)."],
+    ["C2 + Feedback", "C0 + up to 3 attempts; after a failed attempt the failing test (input, expected and actual output, error) is fed back."],
     ["C3 Combined", "C1 + C2."],
 ], [3.5, 13.3])]
-s += [Spacer(1, 4), p("<b>Total runs:</b> 4 models x 4 configs x 50 bugs = 800 runs (C2/C3 use up to 3 calls each). "
-                      "Temperature fixed (0 or low), seed logged, prompts versioned in the repo.")]
+s += [Spacer(1, 4), p("C1 was originally planned as BM25 retrieval over a repository. Because all benchmarks are "
+                      "single-file programs, there is no repository to retrieve from; the context is therefore the "
+                      "examples and description that come with each task.")]
+s += [table([
+    ["Experiment", "Calculation", "Runs"],
+    ["Core, local models", "604 bugs x 4 configs x 3 models", "7,248"],
+    ["Core, API models", "604 bugs x 4 configs x 2 models", "4,832"],
+    ["Large set", "5,000 bugs x 2 configs x 2 models", "20,000"],
+    ["Total", "", "about 32,000"],
+], [5, 8.3, 3.5])]
+s += [Spacer(1, 4), p("A patch counts as resolved only if it passes all tests. Generated code runs in a temporary "
+                      "directory with a time limit (60 s per test suite, 5 s per stdin/stdout test).")]
 
 s += [h("5. Budget (EUR 50, API credits only)")]
+s += [p("Local models are free; on a MacBook Air M1 (8 GB) the 1.5B model takes about 3 s per bug (measured), "
+        "the 7B model is expected to be about 5x slower. Only the two API models cost money.")]
 s += [table([
-    ["Item", "Expected", "Worst case"],
-    ["Claude Haiku 4.5 (about $1 / $5 per 1M tokens)", "about EUR 7", "about EUR 15"],
-    ["OpenAI Luna/mini tier (about $0.20 / $1.20 per 1M tokens)", "about EUR 1.50", "about EUR 4"],
-    ["2 open models, benchmarks, tooling", "EUR 0", "EUR 0"],
-    ["Total", "about EUR 8-10", "about EUR 20"],
-    ["Optional: Sonnet-tier upper reference on the same 50 bugs", "about EUR 20", "-"],
-], [9.8, 3.5, 3.5])]
-s += [Spacer(1, 4), p("Basis: about 300 API calls per model (50 bugs x 4 configs, C2/C3 average about 2 calls), "
-      "about 4.7M input and 0.45M output tokens per model including 50% for pilot and reruns. "
-      "Prices are from third-party trackers (Oct 2026); confirm on the official pricing pages before buying.")]
+    ["Item", "Estimate"],
+    ["API calls per model", "2,416 runs, about 3,600 calls (C2/C3 average about 2 calls)"],
+    ["Tokens per model", "about 3.6M input + 1.1M output"],
+    ["Claude Haiku-class", "about EUR 10-15"],
+    ["OpenAI mini-class", "about EUR 2-4"],
+    ["Total incl. 50% reserve for pilot and reruns", "about EUR 20-30 of EUR 50"],
+], [7.3, 9.5])]
 s += [Spacer(1, 4)]
 s += bullets([
-    "Do NOT buy chat subscriptions (Claude Pro / ChatGPT Plus): they do not include API access and cannot run automated experiments. Buy prepaid API credits instead.",
-    "Set a hard spending limit in each console. Buy credits in two parts: about EUR 15 now, the rest after the week 4 pilot.",
-    "Build and debug the whole pipeline on the free local models first; switch to API models only once it works end to end.",
-    "Cap max_tokens at about 1,500 and cache every API response to disk so re-running the analysis never costs twice.",
-    "Send only the relevant function or file, not whole repositories. Use the Batch API (about 50% cheaper) for C0 and C1.",
-    "Log tokens and cost per call so overspending is visible immediately.",
-    "Week 4 pilot on 10 bugs: multiply the measured cost by 5 to get the real total before running everything.",
-    "Cost risks: reasoning/thinking modes can multiply output tokens 2-5x (keep them off); very long retrieved contexts raise input cost.",
-    "Fallback if the pilot exceeds budget: keep both open models plus one API model, or reduce to 40 bugs."])
+    "Prepaid API credits with a hard spending limit; no chat subscriptions (they have no API access).",
+    "Pilot each API model on 20 bugs, measure the real cost, then run the rest.",
+    "Every response is cached to disk, so re-running the analysis never costs twice; reasoning/thinking modes off.",
+    "Fallback if the pilot is too expensive: run the API models on C0 and C2 only."])
 
-s += [h("6. Data Availability")]
-s += [p("All data and models are public and free, and need no approval. They can be downloaded immediately.")]
-s += [table([
-    ["What", "Where", "When"],
-    ["BugsInPy", "github.com/soarsmu/BugsInPy", "Week 1 (bug checkouts take a few hours)"],
-    ["QuixBugs", "github.com/jkoppel/QuixBugs", "Week 1 (minutes)"],
-    ["HumanEvalFix", "Hugging Face: bigcode/humanevalpack", "Week 1 (minutes)"],
-    ["Open models", "Ollama / Hugging Face", "Week 1 (minutes to download)"],
-    ["API access", "Anthropic Console, OpenAI Platform", "Right after buying credits (after the benchmark works)"],
-], [3.2, 6.6, 7])]
-s += [Spacer(1, 4), p("<b>Week 1 order:</b> clone repositories; install Ollama and pull the two open models; "
-      "try to reproduce 5 BugsInPy bugs; decide the benchmark; only then buy API credits. "
-      "A 7B model needs about 8-16 GB RAM; otherwise use Kaggle's free GPU.")]
-
-s += [h("7. Project Structure")]
+s += [h("6. Project Structure")]
 s += [Preformatted(
-"""thesis-small-llm-bugfix/
+"""llm-bugfix-thesis/                (private GitHub repository)
   README.md                 how to reproduce everything
   requirements.txt
-  config/
-    models.yaml             model names, versions, params
-    experiment.yaml         configs C0-C3, k, rounds, seed, bug subset
-  data/
-    bugs_subset.json        the 50 chosen bug IDs (fixed seed)
   src/
-    load_bugs.py            load + sample benchmark
-    retrieve.py             BM25 context retrieval
-    prompts.py              prompt templates (versioned)
-    run_model.py            call API / local model, save raw output
-    repair_loop.py          test-feedback loop (C2, C3)
-    evaluate.py             apply patch, run tests, collect pass/fail
+    tasks.py                loads the 4 benchmarks, runs their tests, sampling with seed 42
+    run.py                  models x configs x bugs, feedback loop, caching, summary
+  data/
+    condefects_ids.txt      the 400 sampled ConDefects bugs
+    runbugrun_ids.txt       the 5,000 sampled RunBugRun bugs
+    RunBugRun/runbugrun.db  the sampled RunBugRun bugs and tests (8.8 MB)
   results/
-    raw/                    one JSON per run (prompt, response, patch, tokens, cost, time)
+    raw/                    one JSON per run (prompt, answer, patch, tokens, time, feedback)
     summary.csv             one row per (model, config, bug)
-  analysis/
-    analyze.ipynb           tables, plots, statistical tests
-    failure_labels.csv      manual failure categorisation
-  thesis/
-    chapters/               LaTeX or Word chapters
-    figures/""", CODE)]
+  analysis/                 statistics, figures, failure labels (week 9)""", CODE)]
 
-s += [h("8. Output Structure")]
-s += [p("<b>Per-run record</b> (results/raw/*.json): bug_id, model, config, prompt hash, patch, resolved (true/false), "
-        "rounds used, input/output tokens, cost (EUR), wall time (s), error type.")]
-s += [p("<b>Final deliverables:</b>")]
-s += bullets([
-    "Thesis document (about 60-80 pages).",
-    "Repo with code, configs, and result CSV so results are reproducible.",
-    "Figures: resolve-rate bar chart (model x config), cost vs. success scatter, failure-mode distribution.",
-    "Defense slides (about 15-20 slides)."])
-
-s += [h("9. Comparisons and Metrics")]
+s += [h("7. Comparisons and Metrics")]
 s += [table([
     ["Comparison", "Metric", "Method"],
-    ["Config vs. config (C0 vs C1/C2/C3), per model", "Resolve rate (%)", "Paired comparison with McNemar's test; 95% bootstrap confidence intervals (wide with n=50, reported honestly)"],
-    ["Model vs. model, per config", "Resolve rate (%)", "Same tests; report effect sizes"],
-    ["Small open vs. larger open vs. API", "Resolve rate, cost per resolved bug", "Size/type comparison for RQ3"],
-    ["Efficiency", "Tokens, latency, EUR per resolved bug", "Descriptive stats + cost/success trade-off plot"],
-    ["Patch quality", "Patch size (lines changed), partial-pass rate", "Descriptive stats"],
-    ["Failure analysis", "Category counts", "Manual labelling of failed patches into a taxonomy (wrong location, wrong logic, syntax/format error, test-overfit, hallucinated API)"],
+    ["Config vs. config (C0 vs C1/C2/C3), per model", "Resolve rate (%)", "Paired McNemar's test; 95% bootstrap confidence intervals"],
+    ["Model vs. model, per config", "Resolve rate (%)", "Same tests; effect sizes"],
+    ["Size and type (RQ3)", "Resolve rate, cost per resolved bug", "1.5B vs 3B vs 7B vs API; large set confirms the trend at n=5,000"],
+    ["Efficiency (RQ2)", "Tokens, attempts, time, EUR per resolved bug", "Descriptive stats + cost/success trade-off plot"],
+    ["Per benchmark", "Resolve rate", "Older benchmarks vs. ConDefects (post-2021) as a contamination check"],
+    ["Failure analysis (RQ4)", "Category counts", "Manual labelling of a stratified sample of about 100 failed patches "
+                                                  "(syntax/format error, wrong location, wrong logic, timeout/infinite loop, test overfit)"],
 ], [5, 4.3, 7.5])]
 
-s += [h("10. 12-Week Timeline")]
+s += [h("8. 12-Week Timeline")]
 s += [table([
     ["Weeks", "Work", "Milestone"],
-    ["1", "Finalise topic and RQs with supervisor; set up repo, Ollama, API credits with spending caps", "Approved proposal"],
-    ["2-3", "Literature review; choose bug subset, metrics, prompts", "Related-work draft"],
-    ["4", "Build pipeline; pilot on 10 bugs; measure cost; pin model versions", "Design frozen, budget confirmed"],
-    ["5-8", "Run all 800 experiments; write Methodology while running", "Complete results data"],
-    ["9", "Statistical analysis, plots, failure labelling", "Results tables and figures"],
-    ["10-11", "Write Results, Discussion, Introduction, Conclusion", "Full draft"],
+    ["1-2", "Topic and RQs; benchmarks downloaded and verified; pipeline built and tested on local models", "Working pipeline (done)"],
+    ["2-3", "Supervisor sign-off; literature review", "Approved proposal, related-work draft"],
+    ["3-5", "Core runs on local models; large RunBugRun runs; API pilot, then API runs; write Methodology", "Complete results data"],
+    ["6-8", "Statistical analysis, figures, failure labelling", "Results tables and figures"],
+    ["9-11", "Write Results, Discussion, Introduction, Conclusion", "Full draft"],
     ["12", "Supervisor feedback, revisions, formatting, submission", "Final thesis"],
 ], [2, 10.3, 4.5])]
 
-s += [h("11. Thesis Outline")]
+s += [h("9. Thesis Outline")]
 s += bullets(["1 Introduction (motivation, RQs, contributions)",
-              "2 Background and Related Work (APR, LLMs for code, small models, RAG for code)",
-              "3 Methodology (benchmark, models, configs, metrics, setup)",
-              "4 Implementation (pipeline, retrieval, feedback loop)",
+              "2 Background and Related Work (APR, LLMs for code, small models, feedback loops)",
+              "3 Methodology (benchmarks, models, configs, metrics, setup)",
+              "4 Implementation (pipeline, test runners, feedback loop)",
               "5 Results (RQ1-RQ4)",
-              "6 Discussion (interpretation, practical guidance for cost-limited teams)",
+              "6 Discussion (practical guidance for cost-limited teams)",
               "7 Threats to Validity and Limitations",
               "8 Conclusion and Future Work"])
 
-s += [h("12. Risks and Mitigation")]
+s += [h("10. Risks and Mitigation")]
 s += [table([
     ["Risk", "Mitigation"],
-    ["Small models solve very few bugs", "Use easier benchmark subsets (QuixBugs/HumanEvalFix) alongside BugsInPy; analyse failures, which is itself a result"],
-    ["BugsInPy environment setup fails (old Python versions and dependencies)", "Test 5 bugs in week 1; if more than half fail to install, switch the main benchmark to QuixBugs + HumanEvalFix"],
-    ["Retrieval (C1) is meaningless on single-function benchmarks (QuixBugs, HumanEvalFix)", "Keep some BugsInPy bugs, or redefine C1 as 'more context' (related tests and docstrings)"],
-    ["Vague model names ('Haiku-class', 'Luna-class')", "Pin exact model IDs in week 1, before buying credits"],
-    ["API cost overrun", "Spending caps, week 4 pilot, response caching, reasoning modes off"],
-    ["Small sample (n=50) gives wide confidence intervals", "Report intervals honestly; use paired tests; state as limitation"],
-    ["Benchmark contamination (data seen in training)", "State as limitation; optionally add a few recent bugs"],
-    ["Model versions change or are retired", "Pin versions, log all raw outputs, include open-weight models"],
-    ["Running out of time", "Freeze design in week 4; keep week 12 as buffer; write while experimenting"],
+    ["Small models solve very few bugs", "Mix of easy (QuixBugs, HumanEvalFix) and harder (ConDefects) bugs; failures are analysed (RQ4)"],
+    ["Benchmark contamination (bugs seen in training)", "ConDefects is from 2021-2024; compare its results with the older benchmarks"],
+    ["Single-file programs only, no large projects", "Stated as a limitation; BugsInPy (project-level bugs) was too costly to set up"],
+    ["ConDefects sample skips problems with very large tests", "Stated as a limitation (may favour easier problems); 1,874 of 2,864 bugs remain eligible"],
+    ["7B model is slow on 8 GB RAM", "Large set uses only 1.5B and 3B; runs are cached and resumable"],
+    ["API cost overrun", "Spending caps, pilot first, response caching, reasoning modes off"],
+    ["Model versions change or are retired", "Pin versions, log all raw outputs, open models stay available"],
+    ["Running out of time", "Experiments run unattended while writing; week 12 kept as buffer"],
 ], [6.5, 10.3])]
 
-import os
-out = os.path.expanduser("~/Desktop/thesis")
-os.makedirs(out, exist_ok=True)
-SimpleDocTemplate(os.path.join(out, "FinalTopic.pdf"), pagesize=A4, leftMargin=2*cm, rightMargin=2*cm,
+from pathlib import Path
+SimpleDocTemplate(str(Path(__file__).resolve().parent / "FinalTopic.pdf"), pagesize=A4, leftMargin=2*cm, rightMargin=2*cm,
                   topMargin=2*cm, bottomMargin=2*cm, title="Master's Thesis Proposal").build(s)
