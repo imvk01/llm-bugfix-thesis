@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/162",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 181,
+ "tokens_out": 116,
+ "seconds": 3.5,
+ "bug_type": "function misuse",
+ "feedback": "",
+ "patch": "import hashlib\n\ndef string_to_md5(text):\n    if text:\n        return hashlib.md5(text.encode()).hexdigest()\n    else:\n        return None\n\ndef check(string_to_md5):\n    # Check some simple cases\n    assert string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n    # Check some edge cases that are easy to work out by hand.\n    assert True\ncheck(string_to_md5)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef string_to_md5(text):\n    import hashlib\n    return hashlib.md5('text').hexdigest() if text else None\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(string_to_md5):\n    # Check some simple cases\n    assert string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n    # Check some edge cases that are easy to work out by hand.\n    assert True\ncheck(string_to_md5)\n```\n"
+  }
+ ]
+}

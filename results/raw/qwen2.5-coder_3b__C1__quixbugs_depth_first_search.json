@@ -1,0 +1,20 @@
+{
+ "task": "quixbugs/depth_first_search",
+ "dataset": "quixbugs",
+ "model": "qwen2.5-coder:3b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 174,
+ "tokens_out": 327,
+ "seconds": 12.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def depth_first_search(startnode, goalnode):\n    nodesvisited = set()\n\n    def search_from(node):\n        if node in nodesvisited:\n            return False\n        elif node is goalnode:\n            return True\n        else:\n            nodesvisited.add(node)  # Add the current node to the visited set\n            return any(\n                search_from(nextnode) for nextnode in node.successors\n            )\n\n    return search_from(startnode)\n\n\n\n\"\"\"\nDepth-first Search\n\n\nInput:\n    startnode: A digraph node\n    goalnode: A digraph node\n\nOutput:\n    Whether goalnode is reachable from startnode\n\"\"\"\n\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef depth_first_search(startnode, goalnode):\n    nodesvisited = set()\n\n    def search_from(node):\n        if node in nodesvisited:\n            return False\n        elif node is goalnode:\n            return True\n        else:\n            return any(\n                search_from(nextnode) for nextnode in node.successors\n            )\n\n    return search_from(startnode)\n\n\n\n\"\"\"\nDepth-first Search\n\n\nInput:\n    startnode: A digraph node\n    goalnode: A digraph node\n\nOutput:\n    Whether goalnode is reachable from startnode\n\"\"\"\n\n```\n"
+  }
+ ]
+}

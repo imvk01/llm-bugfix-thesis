@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/23",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 80,
+ "tokens_out": 19,
+ "seconds": 2.1,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def strlen(string: str) -> int:\n    return len(string)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef strlen(string: str) -> int:\n    return len(string) - 1\n\n```\n"
+  }
+ ]
+}

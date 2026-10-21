@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc305_b/46169156",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 304,
+ "tokens_out": 209,
+ "seconds": 46.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "p,q=map(str, input().split())\nli=[3,4,8,9,14,23]\nlong=0\nshort=0\nif p=='A':\n    short=0\nelif p=='B':\n    short=li[0]\nelif p=='C':\n    short=li[1]\nelif p=='D':\n    short=li[2]\nelif p=='E':\n    short=li[3]\nelif p=='F':\n    short=li[4]\nelif p=='G':\n    short=li[5]\n\nif q=='A':\n    long=0\nelif q=='B':\n    long=li[0]\nelif q=='C':\n    long=li[1]\nelif q=='D':\n    long=li[2]\nelif q=='E':\n    long=li[3]\nelif q=='F':\n    long=li[4]\nelif q=='G':\n    long=li[5]\n    \nprint(abs(long-short))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\np,q=map(str, input().split())\nli=[3,4,8,9,14,23]\nlong=0\nshort=0\nif p=='A':\n    short=0\nelif p=='B':\n    short=li[0]\nelif p=='C':\n    short=li[1]\nelif p=='D':\n    short=li[2]\nelif p=='E':\n    short=li[3]\nelif p=='F':\n    short=li[4]\nelif p=='G':\n    short=li[5]\n\nif q=='A':\n    short=0\nelif q=='B':\n    long=li[0]\nelif q=='C':\n    long=li[1]\nelif q=='D':\n    long=li[2]\nelif q=='E':\n    long=li[3]\nelif q=='F':\n    long=li[4]\nelif q=='G':\n    long=li[5]\n    \nprint(abs(long-short))\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nA C\nOutput:\n4\n\n# Example\nInput:\nG B\nOutput:\n20\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc286_a/45537297",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 229,
+ "tokens_out": 173,
+ "seconds": 17.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "# \u5165\u529b\u306e\u53d7\u3051\u53d6\u308a\nN,P,Q,R,S=map(int, input().split())\n# \u6700\u521d\u306b[0]\u3092\u57cb\u3081\u3066\u756a\u53f7\u3092\u305a\u3089\u3059\nA=[0]+list(map(int, input().split()))\n# 1~P-1\nA1=A[1:P]\n# P~Q\nA2=A[P:Q+1]\n# Q+1~R-1\nA3=A[Q+1:R]\n# R~S\nA4=A[R:S+1]\n# S+1~N\nA5=A[S+1:N+1]\n\n# \u3064\u306a\u3052\u308b\nB=A1+A4+A3+A2+A5\n\n# \u51fa\u529b(\u300c*\u300d\u3092\u3064\u3051\u308b\u3068\u304b\u3063\u3053\u306a\u3057\u3067\u51fa\u529b\u3067\u304d\u308b)\nprint(*B)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n# \u5165\u529b\u306e\u53d7\u3051\u53d6\u308a\nN,P,Q,R,S=map(int, input().split())\n# \u6700\u521d\u306b[0]\u3092\u57cb\u3081\u3066\u756a\u53f7\u3092\u305a\u3089\u3059\nA=[0]+list(map(int, input().split()))\n# 1~P-1\nA1=A[1:P]\n# P~Q\nA2=A[P:Q+1]\n# Q+1~R-1\nA3=A[Q+1:R]\n# R~S\nA4=A[R:S+1]\n# S+1~N\nA5=A[S+1:N+1]\n\n# \u3064\u306a\u3052\u308b\nB=A1+A4+A3+A2+A5\n\n# \u51fa\u529b(\u300c*\u300d\u3092\u3064\u3051\u308b\u3068\u304b\u3063\u3053\u306a\u3057\u3067\u51fa\u529b\u3067\u304d\u308b)\nprint(B)\n```\n"
+  }
+ ]
+}

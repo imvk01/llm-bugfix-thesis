@@ -1,8 +1,8 @@
-"""Benchmark tasks (QuixBugs + HumanEvalFix + RunBugRun + ConDefects) and their test runners.
+"""Benchmark tasks (QuixBugs + HumanEvalFix + ConDefects) and their test runners.
 
 Each task is a dict:
     id        unique id, e.g. "quixbugs/gcd" or "humanevalfix/Python/0"
-    dataset   "quixbugs" | "humanevalfix" | "runbugrun" | "condefects"
+    dataset   "quixbugs" | "humanevalfix" | "condefects"
     code      the buggy code shown to the model
     examples  a few input -> output examples (extra context for C1/C3), may be ""
     meta      dataset-specific fields used by the test runner
@@ -11,29 +11,23 @@ run_tests(task, code) -> (passed: bool, feedback: str)
 
 Self-check: `python3 src/tasks.py` verifies that every correct solution passes
 and every buggy version fails.
-`python3 src/tasks.py --sample-runbugrun` builds data/runbugrun_ids.txt (once, ~1 h; needs the full
-database restored from runbugrun.sql.lrz -- the shipped runbugrun.db holds only the 5,000 sampled bugs).
 `python3 src/tasks.py --sample-condefects PATH/Test.zip` builds data/condefects_ids.txt and extracts
 only the needed test cases into data/ConDefects/Test (once, ~10 min).
 """
 import json
 import random
 import shutil
-import sqlite3
 import subprocess
 import sys
 import tempfile
 import zipfile
-from contextlib import closing
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 QUIX = DATA / "QuixBugs"
 HEF = DATA / "humanevalfix_python.jsonl"
-RBR = DATA / "RunBugRun" / "runbugrun.db"
-RBR_IDS = DATA / "runbugrun_ids.txt"
 TIMEOUT = 60  # seconds; a generated patch may loop forever
-RBR_TIMEOUT = 5  # per stdin/stdout test; AtCoder/AIZU limits are ~2 s
+STDIO_TIMEOUT = 5  # per stdin/stdout test; AtCoder limits are ~2 s
 CD = DATA / "ConDefects"
 CD_IDS = DATA / "condefects_ids.txt"
 CD_MAX_TEST_BYTES = 20_000_000  # ponytail: skips problems with huge tests (all py problems = 38 GB); biases toward easier problems
@@ -99,29 +93,7 @@ def _hef_test(task, code):
         return _run([sys.executable, str(f)], tmp)
 
 
-# ---------- RunBugRun (stdin/stdout programs, CodeNet) ----------
-
-def _query(sql, args=()):
-    with closing(sqlite3.connect(f"file:{RBR}?mode=ro", uri=True)) as db:  # closing: one leaked fd per call crashed a 2 h run
-        return db.execute(sql, args).fetchall()
-
-
-def _rbr_tasks(ids=None):
-    ids = ids or [int(x) for x in RBR_IDS.read_text().split()]
-    tasks = []
-    for i in ids:
-        (pid, buggy, fixed, desc), = _query(
-            "select b.problem_id, b.buggy_code, b.fixed_code, p.text from bugs b "
-            "left join problems p using(problem_id) where b.id=?", (i,))
-        ex = _query("select input, output from tests where problem_id=? and active=1 "
-                    "and length(input) < 300 and length(output) < 300 order by test_id limit 2", (pid,))
-        # ponytail: description cut at 1500 chars to fit num_ctx 4096
-        examples = f"# Task description\n{(desc or '').strip()[:1500]}\n" + "".join(
-            f"\n# Example\nInput:\n{a.strip()}\nOutput:\n{b.strip()}\n" for a, b in ex)
-        tasks.append({"id": f"runbugrun/{i}", "dataset": "runbugrun", "code": buggy, "examples": examples,
-                      "meta": {"problem": pid, "correct": fixed}})
-    return tasks
-
+# ---------- stdin/stdout judging (ConDefects) ----------
 
 def _same(out, expected):
     """Judge-style: compare whitespace-separated tokens; numbers may differ by 1e-6 (abs or rel)."""
@@ -141,11 +113,6 @@ def _same(out, expected):
     return True
 
 
-def _rbr_test(task, code):
-    return _stdio_test(code, _query("select input, output from tests where problem_id=? and active=1 "
-                                    "order by test_id", (task["meta"]["problem"],)))
-
-
 def _stdio_test(code, tests):
     """Run code on each (stdin, expected stdout) pair, stop at the first failure."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -154,43 +121,14 @@ def _stdio_test(code, tests):
         for n, (inp, exp) in enumerate(tests, 1):
             try:
                 r = subprocess.run([sys.executable, "-I", str(f)], cwd=tmp, input=inp or "",
-                                   capture_output=True, text=True, timeout=RBR_TIMEOUT)
+                                   capture_output=True, text=True, timeout=STDIO_TIMEOUT)
             except subprocess.TimeoutExpired:
-                return False, f"Test {n}/{len(tests)}: timeout after {RBR_TIMEOUT}s\nInput:\n{(inp or '')[:200]}"
+                return False, f"Test {n}/{len(tests)}: timeout after {STDIO_TIMEOUT}s\nInput:\n{(inp or '')[:200]}"
             if r.returncode != 0 or not _same(r.stdout, exp or ""):
                 # sized to fit run.py's feedback[-1000:] cut, so the header and input survive
                 return False, (f"Test {n}/{len(tests)} failed.\nInput:\n{(inp or '')[:200]}\nExpected output:\n"
                                f"{(exp or '')[:200]}\nYour output:\n{r.stdout[:200]}\n{r.stderr[-300:]}")
     return True, f"all {len(tests)} tests passed"
-
-
-def sample_runbugrun(n=5000, seed=42):
-    """Shuffle single-hunk Python test-split bugs, keep the first n where buggy fails and fixed passes.
-    Each check is appended to data/runbugrun_checked.tsv, so an interrupted run resumes."""
-    from concurrent.futures import ThreadPoolExecutor
-    ids = [r[0] for r in _query(
-        "select id from bugs where language=5 and split=2 and active=1 and hunk_count=1 order by id")]
-    random.Random(seed).shuffle(ids)
-    log = DATA / "runbugrun_checked.tsv"
-    done = dict(map(int, l.split("\t")) for l in log.read_text().splitlines()) if log.exists() else {}
-
-    def check(i):
-        t, = _rbr_tasks([i])
-        return int(not run_tests(t, t["code"])[0] and run_tests(t, t["meta"]["correct"])[0])
-
-    todo = [i for i in ids if i not in done]
-    with log.open("a") as fh, ThreadPoolExecutor(6) as ex:
-        for k, (i, ok) in enumerate(zip(todo, ex.map(check, todo)), 1):
-            done[i] = ok
-            fh.write(f"{i}\t{ok}\n"); fh.flush()
-            if k % 200 == 0:
-                print(f"{len(done)}/{len(ids)} checked, {sum(done.values())} valid", flush=True)
-            if sum(done.get(j, 0) for j in ids[:ids.index(i) + 1]) >= n:
-                ex.shutdown(cancel_futures=True)
-                break
-    keep = [i for i in ids if done.get(i)][:n]
-    RBR_IDS.write_text("\n".join(map(str, keep)) + "\n")
-    print(f"{sum(done.values())}/{len(done)} checked valid; kept {len(keep)} -> {RBR_IDS.relative_to(DATA.parent)}")
 
 
 # ---------- ConDefects (AtCoder Python, Oct 2021 - Jun 2024, post-dates most training data) ----------
@@ -208,7 +146,7 @@ def _cd_tasks(ids=None):
         problem, sub = i.split("/")
         d = CD / "Code" / problem / "Python" / sub
         tests = sorted(_cd_testdir(problem).glob("in/*.txt"))
-        # sample names vary (example_00, 00_sample_00, sample_01); else the first small tests, like RunBugRun
+        # sample names vary (example_00, 00_sample_00, sample_01); else the first small tests
         ex = ([f for f in tests if "ample" in f.name] or [f for f in tests if f.stat().st_size < 300])[:2]
         examples = "".join(f"\n# Example\nInput:\n{f.read_text().strip()}\nOutput:\n"
                            f"{(f.parent.parent / 'out' / f.name).read_text().strip()}\n" for f in ex)
@@ -264,13 +202,12 @@ def sample_condefects(zip_path, n=400, seed=42, spare=1.3):
 # ---------- public API ----------
 
 def load_tasks(datasets=("quixbugs", "humanevalfix")):
-    loaders = {"quixbugs": _quix_tasks, "humanevalfix": _hef_tasks, "runbugrun": _rbr_tasks, "condefects": _cd_tasks}
+    loaders = {"quixbugs": _quix_tasks, "humanevalfix": _hef_tasks, "condefects": _cd_tasks}
     return [t for d in datasets for t in loaders[d]()]
 
 
 def run_tests(task, code):
-    return {"quixbugs": _quix_test, "humanevalfix": _hef_test, "runbugrun": _rbr_test,
-            "condefects": _cd_test}[task["dataset"]](task, code)
+    return {"quixbugs": _quix_test, "humanevalfix": _hef_test, "condefects": _cd_test}[task["dataset"]](task, code)
 
 
 def correct_code(task):
@@ -282,8 +219,6 @@ def correct_code(task):
 if __name__ == "__main__":
     from concurrent.futures import ThreadPoolExecutor
 
-    if "--sample-runbugrun" in sys.argv:
-        sys.exit(sample_runbugrun())
     if "--sample-condefects" in sys.argv:
         sys.exit(sample_condefects(sys.argv[sys.argv.index("--sample-condefects") + 1]))
 

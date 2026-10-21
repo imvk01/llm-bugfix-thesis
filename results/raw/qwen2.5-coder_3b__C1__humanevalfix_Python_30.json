@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/30",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 198,
+ "tokens_out": 128,
+ "seconds": 5.9,
+ "bug_type": "operator misuse",
+ "feedback": "",
+ "patch": "def get_positive(l: list):\n    return [e for e in l if e > 0]\n\ndef check(get_positive):\n    assert get_positive([-1, 2, -4, 5, 6]) == [2, 5, 6]\n    assert get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10]) == [5, 3, 2, 3, 9, 123, 1]\ncheck(get_positive)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef get_positive(l: list):\n    return [e for e in l if e < 0]\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(get_positive):\n    assert get_positive([-1, 2, -4, 5, 6]) == [2, 5, 6]\n    assert get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10]) == [5, 3, 2, 3, 9, 123, 1]\ncheck(get_positive)\n```\n"
+  }
+ ]
+}

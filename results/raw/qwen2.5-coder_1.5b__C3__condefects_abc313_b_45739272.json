@@ -1,0 +1,44 @@
+{
+ "task": "condefects/abc313_b/45739272",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C3",
+ "passed": false,
+ "rounds": 3,
+ "tokens_in": 1191,
+ "tokens_out": 318,
+ "seconds": 9.4,
+ "bug_type": "",
+ "feedback": "Test 1/26 failed.\nInput:\n3 2\n1 2\n2 3\n\nExpected output:\n1\n\nYour output:\n0\n\n",
+ "patch": "N, M = map(int, input().split())\nP = [0] * N\n\nfor _ in range(M):\n    a, b = map(int, input().split())\n    a -= 1\n    b -= 1\n    P[b] += 1\n\nans = []\nfor i in range(N):\n    if P[i] == 0:\n        ans.append(i)\n\nif len(ans) == 1:\n    print(ans[0])\nelse:\n    print(-1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN, M = map(int, input().split())\nP = [0] * N\n\nfor _ in range(M):\n    a, b = map(int, input().split())\n    a -= 1\n    b -= 1\n    P[b] += 1\n\nans = []\nfor i in range(N):\n    if P[i] == 0:\n        ans.append(i)\n\nif len(ans) == 1:\n    print(ans[0])\nelse:\n    print(-1)\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 2\n1 2\n2 3\nOutput:\n1\n\n# Example\nInput:\n3 2\n1 3\n2 3\nOutput:\n-1\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nN, M = map(int, input().split())\nP = [0] * N\n\nfor _ in range(M):\n    a, b = map(int, input().split())\n    a -= 1\n    b -= 1\n    P[b] += 1\n\nans = []\nfor i in range(N):\n    if P[i] == 0:\n        ans.append(i)\n\nif len(ans) == 1:\n    print(ans[0])\nelse:\n    print(-1)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/26 failed.\nInput:\n3 2\n1 2\n2 3\n\nExpected output:\n1\n\nYour output:\n0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nN, M = map(int, input().split())\nP = [0] * N\n\nfor _ in range(M):\n    a, b = map(int, input().split())\n    a -= 1\n    b -= 1\n    P[b] += 1\n\nans = []\nfor i in range(N):\n    if P[i] == 0:\n        ans.append(i)\n\nif len(ans) == 1:\n    print(ans[0])\nelse:\n    print(-1)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/26 failed.\nInput:\n3 2\n1 2\n2 3\n\nExpected output:\n1\n\nYour output:\n0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nN, M = map(int, input().split())\nP = [0] * N\n\nfor _ in range(M):\n    a, b = map(int, input().split())\n    a -= 1\n    b -= 1\n    P[b] += 1\n\nans = []\nfor i in range(N):\n    if P[i] == 0:\n        ans.append(i)\n\nif len(ans) == 1:\n    print(ans[0])\nelse:\n    print(-1)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/26 failed.\nInput:\n3 2\n1 2\n2 3\n\nExpected output:\n1\n\nYour output:\n0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

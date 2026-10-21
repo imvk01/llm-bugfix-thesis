@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/154",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 345,
+ "tokens_out": 69,
+ "seconds": 10.8,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def cycpattern_check(a, b):\n    l = len(b)\n    pat = b + b\n    for i in range(len(a) - l + 1):\n        for j in range(len(b)):\n            if a[i:i+l] == pat[j:j+l]:\n                return True\n    return False\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef cycpattern_check(a , b):\n    l = len(b)\n    pat = b + b\n    for i in range(len(a) - l + 1):\n        for j in range(len(b) - l + 1):\n            if a[i:i+l] == pat[j:j+l]:\n                return True\n    return False\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(cycpattern_check):\n    # Check some simple cases\n    #assert True, \"This prints if this assert fails 1 (good for debugging!)\"\n    # Check some edge cases that are easy to work out by hand.\n    #assert True, \"This prints if this assert fails 2 (also good for debugging!)\"\n    assert  cycpattern_check(\"abcd\",\"abd\") == False , \"test #0\"\n    assert  cycpattern_check(\"hello\",\"ell\") == True , \"test #1\"\n    assert  cycpattern_check(\"whassup\",\"psus\") == False , \"test #2\"\n    assert  cycpattern_check(\"abab\",\"baa\") == True , \"test #3\"\n    assert  cycpattern_check(\"efef\",\"eeff\") == False , \"test #4\"\n    assert  cycpattern_check(\"himenss\",\"simen\") == True , \"test #5\"\ncheck(cycpattern_check)\n```\n"
+  }
+ ]
+}

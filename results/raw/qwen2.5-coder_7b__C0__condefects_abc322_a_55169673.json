@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc322_a/55169673",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 118,
+ "tokens_out": 61,
+ "seconds": 6.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nS = input()\n\ndef check():\n  for i in range(N-2):\n    if S[i] + S[i+1] + S[i+2] == \"ABC\":\n      return i+1\n  return -1\n\nprint(check())\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nS = input()\n\ndef check():\n  for i in range(N-3):\n    if S[i] + S[i+1] + S[i+2] == \"ABC\":\n      return i+1\n  return -1\n\nprint(check())\n```\n"
+  }
+ ]
+}

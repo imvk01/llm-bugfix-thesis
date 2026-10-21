@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc358_c/54942631",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 244,
+ "tokens_out": 165,
+ "seconds": 5.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, m = map(int, input().split())\ngrid = []\n\nfor _ in range(n):\n  row = input().strip()\n  grid.append(list(row))\n\nans = n\n\nfor bin in range(1 << n):\n  exist = [False] * m\n  cnt = 0\n  for i in range(n):\n    if (bin >> i) & 1:\n      cnt += 1\n      for j in range(m):\n        if grid[i][j] == \"o\":\n          exist[j] = True\n  \n  if all(exist):\n    ans = min(ans, cnt)\n\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn, m = map(int, input().split())\ngrid = []\n\nfor _ in range(n):\n  row = input().strip()\n  grid.append(list(row))\n\nans = n\n\nfor bin in range(1 << n):\n  exist = [False] * m\n  cnt = 0\n  for i in range(n):\n    if (bin >> i) & 1:\n      cnt += 1\n      for j in range(m):\n        if grid[i][j] == \"o\":\n          exist[j] == True\n  \n  if all(exist):\n    ans = min(ans, cnt)\n\nprint(ans)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 5\noooxx\nxooox\nxxooo\nOutput:\n2\n\n# Example\nInput:\n3 2\noo\nox\nxo\nOutput:\n1\n\n```\n"
+  }
+ ]
+}

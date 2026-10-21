@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/61",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 186,
+ "tokens_out": 66,
+ "seconds": 7.1,
+ "bug_type": "operator misuse",
+ "feedback": "",
+ "patch": "def correct_bracketing(brackets: str):\n    depth = 0\n    for b in brackets:\n        if b == \"(\":\n            depth += 1\n        else:\n            depth -= 1\n        if depth < 0:\n            return False\n    return depth == 0\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef correct_bracketing(brackets: str):\n    depth = 0\n    for b in brackets:\n        if b == \"(\":\n            depth += 1\n        else:\n            depth -= 1\n        if depth < 0:\n            return True\n    return depth == 0\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(correct_bracketing):\n    assert correct_bracketing(\"()\")\n    assert correct_bracketing(\"(()())\")\n    assert not correct_bracketing(\")(()\")\n    assert not correct_bracketing(\"(\")\ncheck(correct_bracketing)\n```\n"
+  }
+ ]
+}

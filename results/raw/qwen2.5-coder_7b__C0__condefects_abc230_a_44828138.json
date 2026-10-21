@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc230_a/44828138",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 105,
+ "tokens_out": 56,
+ "seconds": 6.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\n\nif N >= 42:\n    print(f\"AGC{N + 1:03}\")\nelse:\n    print('AGC' + '0' * (3 - len(str(N))) + str(N))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\n\nif N >= 42:\n    print(f\"AGC{N + 1:03}\")\nelse:\n    print('AGC' + '0' + str(N))\n```\n"
+  }
+ ]
+}

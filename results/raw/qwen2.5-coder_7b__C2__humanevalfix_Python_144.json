@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/144",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 148,
+ "tokens_out": 83,
+ "seconds": 8.6,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def simplify(x, n):\n    a, b = x.split(\"/\")\n    c, d = n.split(\"/\")\n    a = int(a) * int(c)\n    d = int(b) * int(d)\n    numerator = int(a)\n    denom = int(d)\n    if (numerator/denom == int(numerator/denom)):\n        return True\n    return False\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef simplify(x, n):\n    a, b = x.split(\"/\")\n    c, d = n.split(\"/\")\n    a = int(b) * int(c)\n    d = int(c) * int(b)\n    numerator = int(a) * int(c)\n    denom = int(b) * int(d)\n    if (numerator/denom == int(numerator/denom)):\n        return True\n    return False\n\n```\n"
+  }
+ ]
+}

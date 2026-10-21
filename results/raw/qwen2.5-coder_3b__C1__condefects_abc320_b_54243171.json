@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc320_b/54243171",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:3b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 162,
+ "tokens_out": 311,
+ "seconds": 14.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "s = list(input())\nmax_length = 0\nfor i in range(len(s)):\n    for j in range(i + 1, len(s) + 1):\n        x = s[i:j]\n        if x == x[::-1] and j - i > max_length:\n            max_length = j - i\nprint(max_length)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ns = list(input())\nmax = 0\nfor i in range(len(s)):\n    for j in range(i+1,len(s)):\n        x = s[i:j]\n        x.reverse()\n        if s[i:j]==x and max<j-i:\n            max = j-i\nprint(\"{}\".format(max))\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nTOYOTA\nOutput:\n5\n\n# Example\nInput:\nABCDEFG\nOutput:\n1\n\n```\n"
+  }
+ ]
+}

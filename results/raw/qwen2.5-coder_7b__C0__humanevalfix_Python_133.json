@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/133",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 97,
+ "tokens_out": 40,
+ "seconds": 4.3,
+ "bug_type": "operator misuse",
+ "feedback": "",
+ "patch": "def sum_squares(lst):\n    import math\n    squared = 0\n    for i in lst:\n        squared += math.ceil(i)**2\n    return squared\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef sum_squares(lst):\n    import math\n    squared = 0\n    for i in lst:\n        squared += math.ceil(i)*2\n    return squared\n\n```\n"
+  }
+ ]
+}

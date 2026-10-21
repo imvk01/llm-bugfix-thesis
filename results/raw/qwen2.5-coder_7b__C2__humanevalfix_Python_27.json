@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/27",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 77,
+ "tokens_out": 21,
+ "seconds": 2.2,
+ "bug_type": "function misuse",
+ "feedback": "",
+ "patch": "def flip_case(string: str) -> str:\n    return string.swapcase()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef flip_case(string: str) -> str:\n    return string.lower()\n\n```\n"
+  }
+ ]
+}

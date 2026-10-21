@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/57",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 93,
+ "tokens_out": 36,
+ "seconds": 3.8,
+ "bug_type": "operator misuse",
+ "feedback": "",
+ "patch": "def monotonic(l: list):\n    if l == sorted(l) or l == sorted(l, reverse=True):\n        return True\n    return False\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef monotonic(l: list):\n    if l == sorted(l) or l == sorted(l, reverse=True):\n        return False\n    return True\n\n```\n"
+  }
+ ]
+}

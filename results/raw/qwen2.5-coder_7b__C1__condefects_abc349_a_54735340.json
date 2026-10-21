@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc349_a/54735340",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 132,
+ "tokens_out": 31,
+ "seconds": 4.1,
+ "bug_type": "",
+ "feedback": "Test 3/10 failed.\nInput:\n6\n10 20 30 40 50\n\nExpected output:\n-150\n\nYour output:\n150\n\n",
+ "patch": "n = int(input())\na = list(map(int, input().split()))\n\na_n = abs(sum(a))\nprint(a_n)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\na = list(map(int,input().split()))\n\na_n = abs(sum(a))\nprint(a_n)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\n1 -2 -1\nOutput:\n2\n\n# Example\nInput:\n3\n0 0\nOutput:\n0\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn = int(input())\na = list(map(int, input().split()))\n\na_n = abs(sum(a))\nprint(a_n)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/10 failed.\nInput:\n6\n10 20 30 40 50\n\nExpected output:\n-150\n\nYour output:\n150\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

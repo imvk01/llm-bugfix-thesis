@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/131",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 196,
+ "tokens_out": 81,
+ "seconds": 10.7,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def digits(n):\n    product = 1\n    odd_count = 0\n    for digit in str(n):\n        int_digit = int(digit)\n        if int_digit % 2 == 1:\n            product *= int_digit\n            odd_count += 1\n    if odd_count == 0:\n        return 0\n    else:\n        return product\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef digits(n):\n    product = 1\n    odd_count = 0\n    for digit in str(n):\n        int_digit = int(digit)\n        if int_digit%2 == 1:\n            product*= product*int_digit\n            odd_count+=1\n    if odd_count ==0:\n        return 0\n    else:\n        return product\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(digits):\n    # Check some simple cases\n    assert digits(1) == 1\n    assert digits(4) == 0\n    assert digits(235) ==15\ncheck(digits)\n```\n"
+  }
+ ]
+}

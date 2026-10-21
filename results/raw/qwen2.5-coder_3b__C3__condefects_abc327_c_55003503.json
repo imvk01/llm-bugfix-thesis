@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc327_c/55003503",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:3b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 610,
+ "tokens_out": 346,
+ "seconds": 17.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "numbers = []\nnine = set(list(i for i in range(1, 10)))\n\ndef check_row(data):\n    for i in data:\n        if nine != set(i):\n            return False\n    return True\n\ndef check_col(data):\n    for i in zip(*data):\n        if nine != set(i):\n            return False\n    return True\n\ndef check_block(data):\n    for i in range(0, 9, 3):\n        for j in range(0, 9, 3):\n            num = set()  # Initialize num outside the block loops\n            for row in range(3):\n                for col in range(3):\n                    num.add(data[row + i][col + j])\n            if nine != num:\n                return False\n    return True\n\nfor i in range(9):\n    a = list(map(int, input().split()))\n    numbers.append(a)\n\nif check_col(numbers) and check_row(numbers) and check_block(numbers):\n    print(\"Yes\")\nelse:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nnumbers = []\nnine = set(list(i for i in range(1,10)))\n\ndef check_row(data):\n    for i in data:\n        if nine != set(i):\n            return False\n    return True\n\ndef check_col(data):\n    for i in zip(*data):\n        if nine != set(i):\n            return False\n    return True\n\ndef check_block(data):\n    for i in range(0,9,3):\n        for j in range(0,9,3):\n            num = set()\n            for row in range(3):\n                for col in range(3):\n                    num.add(data[row][col])\n            if nine != num:\n                return False\n    return True\n\nfor i in range(9):\n    a = list(map(int,input().split()))\n    numbers.append(a)\n\nif check_col(numbers) and check_row(numbers) and check_block(numbers):\n    print(\"Yes\")\nelse:\n    print(\"No\")\n\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n1 2 3 4 5 6 7 8 9\n4 5 6 7 8 9 1 2 3\n7 8 9 1 2 3 4 5 6\n2 3 4 5 6 7 8 9 1\n5 6 7 8 9 1 2 3 4\n8 9 1 2 3 4 5 6 7\n3 4 5 6 7 8 9 1 2\n6 7 8 9 1 2 3 4 5\n9 1 2 3 4 5 6 7 8\nOutput:\nYes\n\n# Example\nInput:\n1 2 3 4 5 6 7 8 9\n2 3 4 5 6 7 8 9 1\n3 4 5 6 7 8 9 1 2\n4 5 6 7 8 9 1 2 3\n5 6 7 8 9 1 2 3 4\n6 7 8 9 1 2 3 4 5\n7 8 9 1 2 3 4 5 6\n8 9 1 2 3 4 5 6 7\n9 1 2 3 4 5 6 7 8\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

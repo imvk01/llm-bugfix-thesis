@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc295_a/45517657",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:3b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 180,
+ "tokens_out": 186,
+ "seconds": 8.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\ns = input().split()  # Split the input string into words\nary = set(s)\nkeys = [\"and\", \"not\", \"that\", \"the\", \"you\"]\nfor key in keys:\n    if key in ary:\n        print(\"Yes\")\n        break\nelse:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\ns = list(input())\nary = set(s)\nkeys = [\"and\", \"not\", \"that\", \"the\", \"you\"]\nfor key in keys:\n    if key in ary:\n        print(\"Yes\")\n        break\nelse:\n    print(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n10\nin that case you should print yes and not no\nOutput:\nYes\n\n# Example\nInput:\n10\nin diesem fall sollten sie no und nicht yes ausgeben\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

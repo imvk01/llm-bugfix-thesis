@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc313_b/46182815",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 188,
+ "tokens_out": 78,
+ "seconds": 10.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N, M = map(int, input().split())\n\nflag = [1] * N\n\nfor i in range(M):\n    a, b = map(int, input().split())\n    flag[b-1] = 0\n\nif sum(flag) == 1:\n    print(flag.index(1) + 1)\nelse:\n    print(-1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN, M = map(int, input().split())\n\nflag = [1] * N\n\nfor i in range(M):\n    a, b = map(int, input().split())\n    flag[b-1] = 0\n\nif sum(flag) == 1:\n    print(flag.index(1))\nelse:\n    print(-1)\n    \n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 2\n1 2\n2 3\nOutput:\n1\n\n# Example\nInput:\n3 2\n1 3\n2 3\nOutput:\n-1\n\n```\n"
+  }
+ ]
+}

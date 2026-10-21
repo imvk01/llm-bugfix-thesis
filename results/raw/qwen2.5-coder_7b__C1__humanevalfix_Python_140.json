@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/140",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 334,
+ "tokens_out": 274,
+ "seconds": 27.0,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def fix_spaces(text):\n    new_text = \"\"\n    i = 0\n    start, end = 0, 0\n    while i < len(text):\n        if text[i] == \" \":\n            end += 1\n        else:\n            if end - start > 2:\n                new_text += \"-\" + text[i]\n            elif end - start > 0:\n                new_text += \"_\" * (end - start) + text[i]\n            else:\n                new_text += text[i]\n            start, end = i + 1, i + 1\n        i += 1\n    if end - start > 2:\n        new_text += \"-\"\n    elif end - start > 0:\n        new_text += \"_\" * (end - start)\n    return new_text\n\ndef check(fix_spaces):\n    # Check some simple cases\n    assert fix_spaces(\"Example\") == \"Example\", \"This prints if this assert fails 1 (good for debugging!)\"\n    assert fix_spaces(\"Example 1\") == \"Example_1\"\n    assert fix_spaces(\" Example 2\") == \"_Example_2\"\n    # Check some edge cases that are easy to work out by hand.\n    assert fix_spaces(\" Example   3\") == \"_Example-3\"\ncheck(fix_spaces)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef fix_spaces(text):\n    new_text = \"\"\n    i = 0\n    start, end = 0, 0\n    while i < len(text):\n        if text[i] == \" \":\n            end += 1\n        else:\n            if end - start > 2:\n                new_text += \"-\"+text[i]\n            elif end - start > 0:\n                new_text += \"_\"*(end - start)+text[i]\n            else:\n                new_text += text[i]\n            start, end = i+1, i+1\n        i+=1\n    if end - start > 2:\n        new_text += \"-\"\n    elif end - start > 0:\n        new_text += \"__\"\n    return new_text\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(fix_spaces):\n    # Check some simple cases\n    assert fix_spaces(\"Example\") == \"Example\", \"This prints if this assert fails 1 (good for debugging!)\"\n    assert fix_spaces(\"Example 1\") == \"Example_1\"\n    assert fix_spaces(\" Example 2\") == \"_Example_2\"\n    # Check some edge cases that are easy to work out by hand.\n    assert fix_spaces(\" Example   3\") == \"_Example-3\"\ncheck(fix_spaces)\n```\n"
+  }
+ ]
+}

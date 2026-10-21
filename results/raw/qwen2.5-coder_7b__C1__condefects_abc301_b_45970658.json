@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc301_b/45970658",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 364,
+ "tokens_out": 160,
+ "seconds": 16.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\na = list(map(int, input().split()))\nb = []\ni_bef = 0\nfor i in a:\n    if i_bef == 0: \n        b.append(i)\n        i_bef = i\n        continue\n    dif = i - i_bef\n    if abs(dif) > 1:\n        if dif > 0:\n            for j in range(1, abs(dif)):\n                b.append(i_bef + j)\n            b.append(i)\n        else:\n            for j in range(1, abs(dif)):\n                b.append(i_bef - j)\n            b.append(i)\n    else:\n        b.append(i)\n    i_bef = i\nprint(*b)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n# B\nn = int(input())\na = list(map(int, input().split()))\n#n = 4\n#a = [2, 5, 1, 2]\nb = []\ni_bef = 0\n#print(a)\nfor i in a:\n    print(i)\n    if i_bef == 0: \n        b.append(i)\n        i_bef = i\n        continue\n    dif = i - i_bef\n    #print(\"dif:\", dif)\n    if abs(dif) > 1:\n        if dif > 0:\n            for j in range(1,abs(dif)):\n                #print(\"j\", j)\n                b.append(i_bef + j)\n            b.append(i)\n        else:\n            for j in range(1,abs(dif)):\n                #print(\"j\", j)\n                b.append(i_bef - j)\n            b.append(i)\n    else:\n        b.append(i)\n    i_bef = i\n    #print(\"i_bef\", i_bef)\nprint(*b)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\n2 5 1 2\nOutput:\n2 3 4 5 4 3 2 1 2\n\n# Example\nInput:\n6\n3 4 5 6 5 4\nOutput:\n3 4 5 6 5 4\n\n```\n"
+  }
+ ]
+}

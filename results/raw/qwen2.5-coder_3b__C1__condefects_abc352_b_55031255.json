@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc352_b/55031255",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:3b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 189,
+ "tokens_out": 191,
+ "seconds": 10.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "s = input()\ns2 = input()\nx = 0\nl = []\nwhile len(l) != len(s):\n    for i in range(len(s)):\n        for j in range(x, len(s2)):\n            if s[i] == s2[j]:\n                l.append(j + 1)\n                x = j + 1  # Update x to the next index after the match\n                break\nprint(*l)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ns = input()\ns2 = input()\nx = 0\nl = []\nwhile len(l) != len(s):\n    for i in range(len(s)):\n        for j in range(x, len(s2)):\n            if s[i] == s2[j]:\n                l.append(j + 1)\n                x = j\n                break\nprint(*l)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nabc\naxbxyc\nOutput:\n1 3 6\n\n# Example\nInput:\naaaa\nbbbbaaaa\nOutput:\n5 6 7 8\n\n```\n"
+  }
+ ]
+}

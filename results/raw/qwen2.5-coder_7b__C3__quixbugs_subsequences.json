@@ -1,0 +1,20 @@
+{
+ "task": "quixbugs/subsequences",
+ "dataset": "quixbugs",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 325,
+ "tokens_out": 177,
+ "seconds": 20.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def subsequences(a, b, k):\n    if k == 0:\n        return [[]]\n\n    ret = []\n    for i in range(a, b + 1 - k):\n        ret.extend(\n            [i] + rest for rest in subsequences(i + 1, b, k - 1)\n        )\n\n    return ret\n\n\n\"\"\"\nSubsequences\n\n\nInput:\n    a: An int\n    b: An int\n    k: A positive int\n\nOutput:\n    A list of all length-k ascending sequences of ints in range(a, b)\n\nExample:\n    >>> subsequences(a=1, b=5, k=3)\n    [[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]\n\"\"\"\n\n\n\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef subsequences(a, b, k):\n    if k == 0:\n        return []\n\n    ret = []\n    for i in range(a, b + 1 - k):\n        ret.extend(\n            [i] + rest for rest in subsequences(i + 1, b, k - 1)\n        )\n\n    return ret\n\n\n\"\"\"\nSubsequences\n\n\nInput:\n    a: An int\n    b: An int\n    k: A positive int\n\nOutput:\n    A list of all length-k ascending sequences of ints in range(a, b)\n\nExample:\n    >>> subsequences(a=1, b=5, k=3)\n    [[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]\n\"\"\"\n\n\n\n```\n\nThe correct code must satisfy these examples:\n```python\nsubsequences(*[1, 5, 3]) == [[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]\nsubsequences(*[30, -2, 3]) == []\nsubsequences(*[30, 2, 3]) == []\n```\n"
+  }
+ ]
+}

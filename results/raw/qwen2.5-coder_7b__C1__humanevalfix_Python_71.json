@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/71",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 233,
+ "tokens_out": 95,
+ "seconds": 9.7,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "def triangle_area(a, b, c):\n    if a + b <= c or a + c <= b or b + c <= a:\n        return -1 \n    s = (a + b + c) / 2\n    area = (s * (s - a) * (s - b) * (s - c)) ** 0.5\n    area = round(area, 2)\n    return area\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef triangle_area(a, b, c):\n    if a + b <= c or a + c <= b or b + c <= a:\n        return -1 \n    s = (a + b + c)    \n    area = (s * (s - a) * (s - b) * (s - c)) ** 0.5\n    area = round(area, 2)\n    return area\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(triangle_area):\n    # Check some simple cases\n    assert triangle_area(3, 4, 5) == 6.00, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert triangle_area(1, 2, 10) == -1\ncheck(triangle_area)\n```\n"
+  }
+ ]
+}

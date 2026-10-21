@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc308_a/46000754",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 226,
+ "tokens_out": 74,
+ "seconds": 9.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "S = list(map(int, input().split()))\n\nN = len(S)\nfor i in range(N):\n    if sorted(S) != S or not(100 <= S[i] <= 675) or S[i]%25 != 0:\n        print('No')\n        exit()\nelse:\n    print('Yes')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS = list(map(int, input().split()))\n\nN = len(S)\nfor i in range(N):\n    if sorted(S) == S or not(100 <= S[i] <= 675) or S[i]%25 != 0:\n        print('No')\n        exit()\nelse:\n    print('Yes')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n125 175 250 300 400 525 600 650\nOutput:\nYes\n\n# Example\nInput:\n100 250 300 400 325 575 625 675\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

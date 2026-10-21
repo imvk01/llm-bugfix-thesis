@@ -1,0 +1,20 @@
+{
+ "task": "quixbugs/find_in_sorted",
+ "dataset": "quixbugs",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 342,
+ "tokens_out": 96,
+ "seconds": 10.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def find_in_sorted(arr, x):\n    def binsearch(start, end):\n        if start == end:\n            return -1\n        mid = start + (end - start) // 2\n        if x < arr[mid]:\n            return binsearch(start, mid)\n        elif x > arr[mid]:\n            return binsearch(mid + 1, end)\n        else:\n            return mid\n\n    return binsearch(0, len(arr))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef find_in_sorted(arr, x):\n    def binsearch(start, end):\n        if start == end:\n            return -1\n        mid = start + (end - start) // 2\n        if x < arr[mid]:\n            return binsearch(start, mid)\n        elif x > arr[mid]:\n            return binsearch(mid, end)\n        else:\n            return mid\n\n    return binsearch(0, len(arr))\n\n\n\n\n\"\"\"\nBinary Search\n\nInput:\n    arr: A sorted list of ints\n    x: A value to find\n\nOutput:\n    An index i such that arr[i] == x, or -1 if x not in arr\n\nExample:\n    >>> find_in_sorted([3, 4, 5, 5, 5, 5, 6], 5)\n    3\n\"\"\"\n\n```\n\nThe correct code must satisfy these examples:\n```python\nfind_in_sorted(*[[3, 4, 5, 5, 5, 5, 6], 5]) == 3\nfind_in_sorted(*[[1, 2, 3, 4, 6, 7, 8], 5]) == -1\nfind_in_sorted(*[[1, 2, 3, 4, 6, 7, 8], 4]) == 3\n```\n"
+  }
+ ]
+}

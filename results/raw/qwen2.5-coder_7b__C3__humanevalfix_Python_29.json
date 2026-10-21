@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/29",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 160,
+ "tokens_out": 40,
+ "seconds": 5.4,
+ "bug_type": "function misuse",
+ "feedback": "",
+ "patch": "from typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    return [x for x in strings if x.startswith(prefix)]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    return [x for x in strings if x.endswith(prefix)]\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(filter_by_prefix):\n    assert filter_by_prefix([], 'a') == []\n    assert filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a') == ['abc', 'array']\ncheck(filter_by_prefix)\n```\n"
+  }
+ ]
+}

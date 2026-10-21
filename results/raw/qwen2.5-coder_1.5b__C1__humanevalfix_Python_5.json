@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/5",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 179,
+ "tokens_out": 126,
+ "seconds": 3.3,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    if not numbers:\n        return []\n\n    result = []\n\n    for n in numbers[:-1]:\n        result.append(n)\n        result.append(delimeter)\n\n    result.append(numbers[-1])  # Add the last number without the delimiter\n\n    return result\n\ndef check(intersperse):\n    assert intersperse([], 4) == []\n    assert intersperse([1,2,3], 4) == [1,4,2,4,3]\ncheck(intersperse)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    if not numbers:\n        return []\n\n    result = []\n\n    for n in numbers[:-1]:\n        result.append(n)\n        result.append(delimeter)\n\n    return result\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(intersperse):\n    assert intersperse([], 4) == []\n    assert intersperse([1,2,3], 4) == [1,4,2,4,3]\ncheck(intersperse)\n```\n"
+  }
+ ]
+}

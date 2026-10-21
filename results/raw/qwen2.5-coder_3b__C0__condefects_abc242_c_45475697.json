@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc242_c/45475697",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:3b",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 185,
+ "tokens_out": 212,
+ "seconds": 10.1,
+ "bug_type": "",
+ "feedback": "Test 1/10 failed.\nInput:\n4\n\nExpected output:\n203\n\nYour output:\n\nTraceback (most recent call last):\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp77akg3cy/main.py\", line 11, in <module>\n    dp[i+1][j] = (dp[i][j-1] + dp[i][j] + dp[i][j+1])%mod\n                                          ~~~~~^^^^^\nIndexError: list index out of range\n",
+ "patch": "N = int(input())\nmod = 998244353\n\ndp = [[0]*10 for _ in range(N)]\n\nfor i in range(1,10):\n    dp[0][i] = 1\n\nfor i in range(N-1):\n    for j in range(1,10):\n        dp[i+1][j] = (dp[i][j-1] + dp[i][j] + dp[i][j+1])%mod\n\nfor d in dp:\n    print(d)\nprint(sum(dp[-1])%mod)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nmod = 998244353\n\ndp = [[0]*11 for _ in range(N)]\n\nfor i in range(1,10):\n    dp[0][i] = 1\n\nfor i in range(N-1):\n    for j in range(1,10):\n        dp[i+1][j] = (dp[i][j-1] + dp[i][j] + dp[i][j+1])%mod\n\nfor d in dp:\n    print(d)\nprint(sum(dp[-1])%mod)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug in the code is in the line where the `dp` array is initialized. The line `dp = [[0]*11 for _ in range(N)]` should be `dp = [[0]*10 for _ in range(N)]` because the indices for the `dp` array should range from 0 to 9, not 0 to 10. Here is the corrected code:\n\n```python\nN = int(input())\nmod = 998244353\n\ndp = [[0]*10 for _ in range(N)]\n\nfor i in range(1,10):\n    dp[0][i] = 1\n\nfor i in range(N-1):\n    for j in range(1,10):\n        dp[i+1][j] = (dp[i][j-1] + dp[i][j] + dp[i][j+1])%mod\n\nfor d in dp:\n    print(d)\nprint(sum(dp[-1])%mod)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/10 failed.\nInput:\n4\n\nExpected output:\n203\n\nYour output:\n\nTraceback (most recent call last):\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp77akg3cy/main.py\", line 11, in <module>\n    dp[i+1][j] = (dp[i][j-1] + dp[i][j] + dp[i][j+1])%mod\n                                          ~~~~~^^^^^\nIndexError: list index out of range\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

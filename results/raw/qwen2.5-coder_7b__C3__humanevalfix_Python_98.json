@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/98",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 194,
+ "tokens_out": 49,
+ "seconds": 9.0,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def count_upper(s):\n    count = 0\n    for i in range(0,len(s),2):\n        if s[i] in \"AEIOU\":\n            count += 1\n    return count\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef count_upper(s):\n    count = 0\n    for i in range(0,len(s),2):\n        if s[i] in \"AEIOU\":\n            count += 2\n    return count\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(count_upper):\n    # Check some simple cases\n    assert count_upper('aBCdEf')  == 1\n    assert count_upper('abcdefg') == 0\n    assert count_upper('dBBE') == 0\n    # Check some edge cases that are easy to work out by hand.\n    assert True\ncheck(count_upper)\n```\n"
+  }
+ ]
+}

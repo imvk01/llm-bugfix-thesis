@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/55",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 119,
+ "tokens_out": 62,
+ "seconds": 6.3,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def fib(n: int):\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    if n == 2:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef fib(n: int):\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    if n == 2:\n        return 2\n    return fib(n - 1) + fib(n - 2)\n\n```\n"
+  }
+ ]
+}

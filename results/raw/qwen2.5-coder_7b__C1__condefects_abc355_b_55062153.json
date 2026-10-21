@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc355_b/55062153",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 198,
+ "tokens_out": 84,
+ "seconds": 9.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N, M = map(int, input().split())\nA = set(map(int, input().split()))\nB = set(map(int, input().split()))\nC = sorted(list(A | B))\nfor i in range(len(C) - 1):\n  if C[i] in A and C[i + 1] in A:\n    print('Yes')\n    exit()\nprint('No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN, M = map(int, input().split())\nA = set(map(int, input().split()))\nB = set(map(int, input().split()))\nC = sorted(list(A | B))\nfor i in range(N - 1):\n  if C[i] in A and C[i + 1] in A:\n    print('Yes')\n    exit()\nprint('No')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 2\n3 2 5\n4 1\nOutput:\nYes\n\n# Example\nInput:\n3 2\n3 1 5\n4 2\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

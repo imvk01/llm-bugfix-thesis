@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc259_c/45537510",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 268,
+ "tokens_out": 164,
+ "seconds": 24.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import itertools\n\nS = list(input()) \nT = list(input())\n\ns = [[key , len(list(group))] for key , group in itertools.groupby(S)] \nt = [[key , len(list(group))] for key , group in itertools.groupby(T)]\n\nif len(s) != len(t) :\n  print('No')\n  exit()\n  \nfor i in range(len(s)) :\n  if s[i][0] != t[i][0] :\n    print('No')\n    exit()\n  if s[i][1] > t[i][1] :\n    print('No')\n    exit()\n  if s[i][1] < t[i][1] :\n    if s[i][1] < 2 :\n      print('No')\n      exit()\n    \nprint('Yes')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport itertools\n\nS = list(input()) \nT = list(input())\n\ns = [[key , len(list(group))] for key , group in itertools.groupby(S)] \nt = [[key , len(list(group))] for key , group in itertools.groupby(T)]\n\nif len(s) != len(s) :\n  print('No')\n  exit()\n  \nfor i in range(len(s)) :\n  if s[i][0] != t[i][0] :\n    print('No')\n    exit()\n  if s[i][1] > t[i][1] :\n    print('No')\n    exit()\n  if s[i][1] < t[i][1] :\n    if s[i][1] < 2 :\n      print('No')\n      exit()\n    \nprint('Yes')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nabbaac\nabbbbaaac\nOutput:\nYes\n\n# Example\nInput:\nxyzz\nxyyzz\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

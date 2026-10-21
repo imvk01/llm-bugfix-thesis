@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/75",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 178,
+ "tokens_out": 431,
+ "seconds": 19.9,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def is_multiply_prime(a):\n    def is_prime(n):\n        if n <= 1:\n            return False\n        if n <= 3:\n            return True\n        if n % 2 == 0 or n % 3 == 0:\n            return False\n        i = 5\n        while i * i <= n:\n            if n % i == 0 or n % (i + 2) == 0:\n                return False\n            i += 6\n        return True\n\n    for i in range(2, 101):\n        if not is_prime(i):\n            continue\n        for j in range(i, 101):  # Start from i to avoid duplicate pairs\n            if not is_prime(j):\n                continue\n            for k in range(j, 101):  # Start from j to avoid duplicate triples\n                if not is_prime(k):\n                    continue\n                if i * j * k == a:\n                    return True\n    return False\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef is_multiply_prime(a):\n    def is_prime(n):\n        for j in range(0,n):\n            if n%j == 0:\n                return False\n        return True\n\n    for i in range(2,101):\n        if not is_prime(i): continue\n        for j in range(2,101):\n            if not is_prime(j): continue\n            for k in range(2,101):\n                if not is_prime(k): continue\n                if i*j*k == a: return True\n    return False\n\n```\n"
+  }
+ ]
+}

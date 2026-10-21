@@ -28,7 +28,7 @@ Context and Test-Feedback Strategies". Limits: 12 weeks, €50 API budget, MacBo
   Later: 2 cheap API models (Haiku-class and mini-class). API support is not in `src/run.py` yet.
 - **Core set (604 bugs):** QuixBugs 40, HumanEvalFix 164 and ConDefects 400 (`data/condefects_ids.txt`).
   Every model runs every config C0–C3, so 7,248 runs.
-- **Large set:** 5,000 RunBugRun bugs, run only on 1.5b and 3b, and only with C0 and C2.
+- **No large set.** RunBugRun (5,000 bugs) was dropped on 2026-10-19 to save about 4 days. Its code and data have been removed.
 - **Code:**
   - `src/tasks.py` loads the datasets and runs the tests.
   - `src/run.py` runs the experiment.
@@ -38,8 +38,12 @@ Context and Test-Feedback Strategies". Limits: 12 weeks, €50 API budget, MacBo
 ## Status (update this section when something changes)
 - 2026-10-18: Core run started. Command:
   `caffeinate -i python3 src/run.py --datasets quixbugs humanevalfix condefects`. It should take about 30–35 h.
-- Next, once the core run is done, start the large set (about 30 h):
-  `caffeinate -i python3 src/run.py --models qwen2.5-coder:1.5b qwen2.5-coder:3b --configs C0 C2 --datasets runbugrun`
+- 2026-10-21 03:42: all 7,248 local runs finished (about 49 h of compute). `results/summary.csv` was rebuilt.
+  Resolve rates for C0/C1/C2/C3:
+  - 1.5b: 11.8 / 11.8 / 14.2 / 13.9%
+  - 3b: 19.9 / 21.4 / 24.3 / 26.2%
+  - 7b: 32.9 / 36.6 / 42.9 / 42.5%
+- Total plan: 12,080 runs (7,248 local and 4,832 API). API models planned: Claude Haiku 5.5 and Gemini Flash. The user creates the keys.
 - Then:
   - API models (once the user buys credits).
   - Analysis script: resolve rates, McNemar's test, bootstrap CIs, charts.

@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/96",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 130,
+ "tokens_out": 192,
+ "seconds": 9.0,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "import math\n\ndef count_up_to(n):\n    primes = []\n    for i in range(2, n):\n        is_prime = True\n        for j in range(2, int(math.sqrt(i)) + 1):\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(i)\n    return primes\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef count_up_to(n):\n    primes = []\n    for i in range(2, n):\n        is_prime = True\n        for j in range(2, i):\n            if j % i == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(i)\n    return primes\n\n\n```\n"
+  }
+ ]
+}

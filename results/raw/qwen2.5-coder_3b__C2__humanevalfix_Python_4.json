@@ -1,0 +1,28 @@
+{
+ "task": "humanevalfix/Python/4",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 571,
+ "tokens_out": 238,
+ "seconds": 12.1,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / mean\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The provided code is already correct and does not contain any bugs. The function `mean_absolute_deviation` calculates the mean absolute deviation of a list of numbers. Here is the complete code:\n\n```python\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / mean\n```\n\nThis function works as intended by first calculating the mean of the input list, then computing the sum of the absolute differences between each number and the mean, and finally dividing by the mean to get the mean absolute deviation."
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTraceback (most recent call last):\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpd7sdwsdb/solution.py\", line 23, in <module>\n    check(mean_absolute_deviation)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpd7sdwsdb/solution.py\", line 19, in check\n    assert abs(mean_absolute_deviation([1.0, 2.0, 3.0]) - 2.0/3.0) < 1e-6\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

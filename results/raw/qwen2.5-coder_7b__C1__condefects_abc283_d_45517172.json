@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc283_d/45517172",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 235,
+ "tokens_out": 164,
+ "seconds": 17.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def job():\n    s = input()\n    a_set = set()\n    stack_kakko = []\n    stack_i = []\n    for i in range(len(s)):\n        stack_i.append(i)\n        c = s[i]\n        if c == '(':\n            stack_kakko.append(i)\n        elif c == ')':\n            if not stack_kakko:\n                exit(print('No'))\n            peak = stack_kakko.pop()\n            while stack_i[-1] > peak:\n                idx = stack_i.pop()\n                a_set.discard(s[idx])\n        else:\n            if c in a_set:\n                exit(print('No'))\n            else:\n                a_set.add(c)\n    if stack_kakko:\n        exit(print('No'))\n    print('Yes')\n\n\njob()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef job():\n    s = input()\n    a_set = set()\n    stack_kakko = []\n    stack_i = []\n    for i in range(len(s)):\n        stack_i.append(i)\n        c = s[i]\n        if c == '(':\n            stack_kakko.append(i)\n        elif c == ')':\n            peak = stack_kakko[-1]\n            while stack_i[-1] > peak:\n                idx = stack_i.pop()\n                a_set.discard(s[idx])\n        else:\n            if c in a_set:\n                exit(print('No'))\n            else:\n                a_set.add(c)\n    print('Yes')\n\n\njob()\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n((a)ba)\nOutput:\nYes\n\n# Example\nInput:\n(a(ba))\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

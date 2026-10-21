@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/41",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 76,
+ "tokens_out": 133,
+ "seconds": 6.0,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def car_race_collision(n: int):\n    return n**2\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef car_race_collision(n: int):\n    return n**3\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/136",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 151,
+ "tokens_out": 64,
+ "seconds": 6.0,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def largest_smallest_integers(lst):\n    smallest = list(filter(lambda x: x < 0, lst))\n    largest = list(filter(lambda x: x > 0, lst))\n    return (max(smallest) if smallest else None, min(largest) if largest else None)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef largest_smallest_integers(lst):\n    smallest = list(filter(lambda x: x < 0, lst))\n    largest = list(filter(lambda x: x > 0, lst))\n    largest = list(filter(lambda x: x > 0, smallest))\n    smallest = list(filter(lambda x: x > 0, largest))\n    return (max(smallest) if smallest else None, min(largest) if largest else None)\n\n```\n"
+  }
+ ]
+}

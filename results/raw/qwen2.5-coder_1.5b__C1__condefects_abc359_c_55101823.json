@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc359_c/55101823",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C1",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 257,
+ "tokens_out": 204,
+ "seconds": 4.7,
+ "bug_type": "",
+ "feedback": "Test 5/49 failed.\nInput:\n1658322730453427 427544064863111\n5414864693599393 3432727697673742\n\nExpected output:\n3380862797978298\n\nYour output:\n3756541963145965\n\n",
+ "patch": "Sx, Sy = map(int, input().split())\nTx, Ty = map(int, input().split())\n\n# S, T \u3068\u3082\u306b\u5de6\u5074\u57fa\u6e96\u306b\nif (Sx + Sy) % 2 == 1:\n    Sx -= 1\nif (Tx + Ty) % 2 == 1:\n    Tx -= 1\n\n# (Sx, Sy) = (0, 0) \u3068\u8003\u3048\u305f\u3068\u304d\u3001(Tx, Ty)\u3092\u7b2c\u4e00\u7b2c\u4e00\u8c61\u9650\u306b\u79fb\u52d5\u3055\u305b\u308b\nTx -= Sx\nTy -= Sy\nTx = abs(Tx)\nTy = abs(Ty)\n\n# Tx, Ty \u306e\u3046\u3061\u3001\u5927\u304d\u3044\u65b9\u3092 Tx \u306b\u3001\u5c0f\u3055\u3044\u65b9\u3092 Ty \u306b\u8a2d\u5b9a\u3059\u308b\nTx = max(Tx, Ty)\nTy = min(Tx, Ty)\n\nTx = abs(Tx)\nTy = abs(Ty)\n\nTx = max(Tx - Ty, 0)\nprint(Tx+Ty)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nSx, Sy = map(int, input().split())\nTx, Ty = map(int, input().split())\n\n# S, T \u3068\u3082\u306b\u5de6\u5074\u57fa\u6e96\u306b\nif (Sx + Sy) % 2 == 1:\n    Sx -= 1\nif (Tx + Ty) % 2 == 1:\n    Tx -= 1\n\n# (Sx, Sy) = (0, 0) \u3068\u8003\u3048\u305f\u3068\u304d\u3001(Tx, Ty)\u3092\u7b2c\u4e00\u7b2c\u4e00\u8c61\u9650\u306b\u79fb\u52d5\u3055\u305b\u308b\nTx -= Sx\nTy -= Sy\nTx = abs(Tx)\nTy = abs(Ty)\n\nTx = max(Tx - Ty, 0)\nprint(Tx+Ty)\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5 0\n2 5\nOutput:\n5\n\n# Example\nInput:\n3 1\n4 1\nOutput:\n0\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nSx, Sy = map(int, input().split())\nTx, Ty = map(int, input().split())\n\n# S, T \u3068\u3082\u306b\u5de6\u5074\u57fa\u6e96\u306b\nif (Sx + Sy) % 2 == 1:\n    Sx -= 1\nif (Tx + Ty) % 2 == 1:\n    Tx -= 1\n\n# (Sx, Sy) = (0, 0) \u3068\u8003\u3048\u305f\u3068\u304d\u3001(Tx, Ty)\u3092\u7b2c\u4e00\u7b2c\u4e00\u8c61\u9650\u306b\u79fb\u52d5\u3055\u305b\u308b\nTx -= Sx\nTy -= Sy\nTx = abs(Tx)\nTy = abs(Ty)\n\n# Tx, Ty \u306e\u3046\u3061\u3001\u5927\u304d\u3044\u65b9\u3092 Tx \u306b\u3001\u5c0f\u3055\u3044\u65b9\u3092 Ty \u306b\u8a2d\u5b9a\u3059\u308b\nTx = max(Tx, Ty)\nTy = min(Tx, Ty)\n\nTx = abs(Tx)\nTy = abs(Ty)\n\nTx = max(Tx - Ty, 0)\nprint(Tx+Ty)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 5/49 failed.\nInput:\n1658322730453427 427544064863111\n5414864693599393 3432727697673742\n\nExpected output:\n3380862797978298\n\nYour output:\n3756541963145965\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

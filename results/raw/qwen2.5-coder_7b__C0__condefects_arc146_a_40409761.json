@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc146_a/40409761",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 125,
+ "tokens_out": 70,
+ "seconds": 8.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "from itertools import permutations\nN = int(input())\nA = sorted([int(i) for i in input().split()])\nans = 0\nfor a in permutations(A[-3:],3):\n    tmp = int(\"\".join(map(str, a)))\n    if ans < tmp:\n        ans = tmp\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom itertools import permutations\nN = int(input())\nA = sorted([i for i in input().split()])\nans = 0\nfor a in permutations(A[-3:],3):\n    tmp = int(\"\".join(map(str, a)))\n    if ans < tmp:\n        ans = tmp\nprint(ans)\n```\n"
+  }
+ ]
+}

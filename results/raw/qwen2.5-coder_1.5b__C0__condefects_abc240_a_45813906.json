@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc240_a/45813906",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 94,
+ "tokens_out": 41,
+ "seconds": 1.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "a,b=map(int,input().split())\nif abs(a-b)== 1 or abs(a-b)== 9:\n    print(\"Yes\")\nelse:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\na,b=map(int,input().split())\nif abs(a-b)== 1 or 9:\n    print(\"Yes\")\nelse:\n    print(\"No\")\n\n```\n"
+  }
+ ]
+}

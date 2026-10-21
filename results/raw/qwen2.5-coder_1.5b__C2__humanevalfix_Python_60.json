@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/60",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 76,
+ "tokens_out": 22,
+ "seconds": 0.6,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def sum_to_n(n: int):\n    return sum(range(n + 1))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef sum_to_n(n: int):\n    return sum(range(n))\n\n```\n"
+  }
+ ]
+}

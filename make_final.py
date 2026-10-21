@@ -47,21 +47,22 @@ s += bullets([
     "RQ3: How do model size and type (1.5B / 3B / 7B open models vs. low-cost API models) change these effects?",
     "RQ4: What are the dominant failure modes of generated patches?"])
 
-s += [h("2. Benchmarks (two-tier design)")]
+s += [h("2. Benchmarks")]
 s += [p("All bugs are Python, have executable tests, and were verified before use: the buggy version fails its tests "
         "and the fixed version passes. Samples are drawn with a fixed seed (42) and stored as ID lists in the repository.")]
 s += [table([
-    ["Tier", "Benchmark", "Bugs", "Source / selection"],
-    ["Core", "QuixBugs", "40", "github.com/jkoppel/QuixBugs; all Python programs (pytest tests)"],
-    ["Core", "HumanEvalFix", "164", "Hugging Face bigcode/humanevalpack; all Python tasks"],
-    ["Core", "ConDefects", "400", "github.com/appmlk/ConDefects; AtCoder submissions Oct 2021 - Jun 2024 (after most models' training data). "
+    ["Benchmark", "Bugs", "Source / selection"],
+    ["QuixBugs", "40", "github.com/jkoppel/QuixBugs; all Python programs (pytest tests)"],
+    ["HumanEvalFix", "164", "Hugging Face bigcode/humanevalpack; all Python tasks"],
+    ["ConDefects", "400", "github.com/appmlk/ConDefects; AtCoder submissions Oct 2021 - Jun 2024 (after most models' training data). "
                                    "Random 400 of 1,874 Python bugs whose test data is at most 20 MB"],
-    ["Core total", "", "604", "Run on all 5 models and all 4 configs"],
-    ["Large", "RunBugRun", "5,000", "CodeNet-based; random 5,000 single-hunk Python bugs from the test split. "
-                                    "Local 1.5B and 3B models, configs C0 and C2 only (for statistical power on RQ2/RQ3)"],
-], [2.2, 2.8, 1.4, 10.4])]
+    ["Total", "604", "Run on all 5 models and all 4 configs"],
+], [3, 1.4, 12.4])]
 s += [Spacer(1, 4), p("BugsInPy was evaluated in week 1 and dropped: its projects need Python 3.7 and a separate "
-                      "environment per bug, which was too costly to set up reliably within 12 weeks.")]
+                      "environment per bug, which was too costly to set up reliably within 12 weeks. "
+                      "A second, larger tier (5,000 RunBugRun bugs on the local models) was also planned and dropped: "
+                      "on the available laptop it would have taken about 4 more days, while the core set already gives "
+                      "2,416 paired runs per model.")]
 
 s += [h("3. Models")]
 s += [p("Five models: three free open-weight models of increasing size from one family (isolates the effect of size) "
@@ -80,27 +81,25 @@ s += [h("4. Experimental Design")]
 s += [table([
     ["Config", "What the model gets"],
     ["C0 Baseline", "The buggy code only; one attempt."],
-    ["C1 + Context", "C0 + the task's own context: input/output examples (QuixBugs, HumanEvalFix, ConDefects) "
-                     "and the problem description (RunBugRun)."],
+    ["C1 + Context", "C0 + the task's own context: input/output examples."],
     ["C2 + Feedback", "C0 + up to 3 attempts; after a failed attempt the failing test (input, expected and actual output, error) is fed back."],
     ["C3 Combined", "C1 + C2."],
 ], [3.5, 13.3])]
 s += [Spacer(1, 4), p("C1 was originally planned as BM25 retrieval over a repository. Because all benchmarks are "
                       "single-file programs, there is no repository to retrieve from; the context is therefore the "
-                      "examples and description that come with each task.")]
+                      "examples that come with each task.")]
 s += [table([
     ["Experiment", "Calculation", "Runs"],
     ["Core, local models", "604 bugs x 4 configs x 3 models", "7,248"],
     ["Core, API models", "604 bugs x 4 configs x 2 models", "4,832"],
-    ["Large set", "5,000 bugs x 2 configs x 2 models", "20,000"],
-    ["Total", "", "about 32,000"],
+    ["Total", "", "12,080"],
 ], [5, 8.3, 3.5])]
 s += [Spacer(1, 4), p("A patch counts as resolved only if it passes all tests. Generated code runs in a temporary "
                       "directory with a time limit (60 s per test suite, 5 s per stdin/stdout test).")]
 
 s += [h("5. Budget (EUR 50, API credits only)")]
-s += [p("Local models are free; on a MacBook Air M1 (8 GB) the 1.5B model takes about 3 s per bug (measured), "
-        "the 7B model is expected to be about 5x slower. Only the two API models cost money.")]
+s += [p("Local models are free; on a MacBook Air M1 (8 GB) the 1.5B model takes about 6-17 s per run "
+        "depending on the config (measured), the 7B model is expected to be about 4-5x slower. Only the two API models cost money.")]
 s += [table([
     ["Item", "Estimate"],
     ["API calls per model", "2,416 runs, about 3,600 calls (C2/C3 average about 2 calls)"],
@@ -122,12 +121,10 @@ s += [Preformatted(
   README.md                 how to reproduce everything
   requirements.txt
   src/
-    tasks.py                loads the 4 benchmarks, runs their tests, sampling with seed 42
+    tasks.py                loads the 3 benchmarks, runs their tests, sampling with seed 42
     run.py                  models x configs x bugs, feedback loop, caching, summary
   data/
     condefects_ids.txt      the 400 sampled ConDefects bugs
-    runbugrun_ids.txt       the 5,000 sampled RunBugRun bugs
-    RunBugRun/runbugrun.db  the sampled RunBugRun bugs and tests (8.8 MB)
   results/
     raw/                    one JSON per run (prompt, answer, patch, tokens, time, feedback)
     summary.csv             one row per (model, config, bug)
@@ -138,7 +135,7 @@ s += [table([
     ["Comparison", "Metric", "Method"],
     ["Config vs. config (C0 vs C1/C2/C3), per model", "Resolve rate (%)", "Paired McNemar's test; 95% bootstrap confidence intervals"],
     ["Model vs. model, per config", "Resolve rate (%)", "Same tests; effect sizes"],
-    ["Size and type (RQ3)", "Resolve rate, cost per resolved bug", "1.5B vs 3B vs 7B vs API; large set confirms the trend at n=5,000"],
+    ["Size and type (RQ3)", "Resolve rate, cost per resolved bug", "1.5B vs 3B vs 7B vs API"],
     ["Efficiency (RQ2)", "Tokens, attempts, time, EUR per resolved bug", "Descriptive stats + cost/success trade-off plot"],
     ["Per benchmark", "Resolve rate", "Older benchmarks vs. ConDefects (post-2021) as a contamination check"],
     ["Failure analysis (RQ4)", "Category counts", "Manual labelling of a stratified sample of about 100 failed patches "
@@ -150,7 +147,7 @@ s += [table([
     ["Weeks", "Work", "Milestone"],
     ["1-2", "Topic and RQs; benchmarks downloaded and verified; pipeline built and tested on local models", "Working pipeline (done)"],
     ["2-3", "Supervisor sign-off; literature review", "Approved proposal, related-work draft"],
-    ["3-5", "Core runs on local models; large RunBugRun runs; API pilot, then API runs; write Methodology", "Complete results data"],
+    ["3-5", "Runs on local models; API pilot, then API runs; write Methodology", "Complete results data"],
     ["6-8", "Statistical analysis, figures, failure labelling", "Results tables and figures"],
     ["9-11", "Write Results, Discussion, Introduction, Conclusion", "Full draft"],
     ["12", "Supervisor feedback, revisions, formatting, submission", "Final thesis"],
@@ -173,7 +170,7 @@ s += [table([
     ["Benchmark contamination (bugs seen in training)", "ConDefects is from 2021-2024; compare its results with the older benchmarks"],
     ["Single-file programs only, no large projects", "Stated as a limitation; BugsInPy (project-level bugs) was too costly to set up"],
     ["ConDefects sample skips problems with very large tests", "Stated as a limitation (may favour easier problems); 1,874 of 2,864 bugs remain eligible"],
-    ["7B model is slow on 8 GB RAM", "Large set uses only 1.5B and 3B; runs are cached and resumable"],
+    ["7B model is slow on 8 GB RAM", "Runs are cached and resumable; heavy apps closed during 7B runs"],
     ["API cost overrun", "Spending caps, pilot first, response caching, reasoning modes off"],
     ["Model versions change or are retired", "Pin versions, log all raw outputs, open models stay available"],
     ["Running out of time", "Experiments run unattended while writing; week 12 kept as buffer"],

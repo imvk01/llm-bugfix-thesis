@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc177_a/53706270",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:3b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 427,
+ "tokens_out": 424,
+ "seconds": 20.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "A, B, C, D, E, F = map(int, input().split())\nN = int(input())\nX = list(map(int, input().split()))\n\nout = \"Yes\"\n\nfor i in range(N):\n  while(X[i] >= 500 and F > 0):\n    X[i] = X[i] - 500\n    F -= 1\n  while(X[i] >= 100 and E > 0):\n    X[i] = X[i] - 100\n    E -= 1\n  while(X[i] >= 50 and D > 0):\n    X[i] = X[i] - 50\n    D -= 1\n  while(X[i] >= 10 and C > 0):\n    X[i] = X[i] - 10\n    C -= 1\n  while(X[i] >= 5 and B > 0):\n    X[i] = X[i] - 5\n    B -= 1\n  while(X[i] >= 1 and A > 0):\n    X[i] = X[i] - 1\n    A -= 1\n  if(X[i] != 0):\n    out = \"No\"\n    break\n  \nprint(out)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nA, B, C, D, E, F = map(int, input().split())\nN = int(input())\nX = list(map(int, input().split()))\n\nout = \"Yes\"\n\nfor i in range(N):\n  while(X[i] >= 500 and F > 0):\n    X[i] = X[i] - 500\n    F = F - 1\n  while(X[i] >= 100 and E > 0):\n    X[i] = X[i] - 100\n    E = E - 1\n  while(X[i] >= 50 and D > 0):\n    X[i] = X[i] - 50\n    D = D - 1\n  while(X[i] >= 10 and C > 0):\n    X[i] = X[i] - 10\n    C = C - 1\n  while(X[i] >= 5 and B > 0):\n    X[i] = X[i] - 5\n    B =  - 1\n  while(X[i] >= 1 and A > 0):\n    X[i] = X[i] - 1\n    A = A - 1\n  if(X[i] != 0):\n    out = \"No\"\n    break\n  \nprint(out)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n0 0 6 3 4 1\n3\n700 250 160\nOutput:\nYes\n\n# Example\nInput:\n0 0 0 2 4 0\n3\n100 200 300\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

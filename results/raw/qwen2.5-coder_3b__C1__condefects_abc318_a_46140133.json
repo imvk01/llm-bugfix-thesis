@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc318_a/46140133",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:3b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 165,
+ "tokens_out": 159,
+ "seconds": 7.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "# \u30b9\u30bf\u30c3\u30af\u30b5\u30a4\u30ba\u306e\u5909\u66f4\nimport sys\nsys.setrecursionlimit(10**6)\n\na, b, c = map(int, input().split())\n\nif a - b >= 0:\n    print((a - b) // c + 1)\nelse:\n    print(0)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n# \u30b9\u30bf\u30c3\u30af\u30b5\u30a4\u30ba\u306e\u5909\u66f4\nimport sys\nsys.setrecursionlimit(10**6)\n\na, b ,c = map(int, input().split())\n\nif(a-b>0):\n    print((a-b)//c+1)\nelse:\n    print(0)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n13 3 5\nOutput:\n3\n\n# Example\nInput:\n5 6 6\nOutput:\n0\n\n```\n"
+  }
+ ]
+}

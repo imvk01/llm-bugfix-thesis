@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc277_b/46214171",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 240,
+ "tokens_out": 124,
+ "seconds": 3.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\n\none = [\"H\", \"D\", \"C\", \"S\"]\ntwo = [\"A\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"T\", \"J\", \"Q\", \"K\"]\n\nspawned = []\n\nfor i in range(n):\n    s = input()\n\n    if not s[0] in one or not s[1] in two or s in spawned:\n        print(\"No\")\n        exit(0)\n\n    else:\n        spawned.append(s)\n\nprint(\"Yes\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\n\none = [\"H\", \"D\", \"C\", \"S\"]\ntwo = [\"A\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"T\", \"J\", \"Q\", \"K\"]\n\nspawned = []\n\nfor i in range(n):\n    s = input()\n\n    if not s[0] in one or not s[1] in two or not s in spawned:\n        print(\"No\")\n        exit(0)\n\n    else:\n        spawned.append(s)\n\nprint(\"Yes\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\nH3\nDA\nD3\nSK\nOutput:\nYes\n\n# Example\nInput:\n5\nH3\nDA\nCK\nH3\nS7\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

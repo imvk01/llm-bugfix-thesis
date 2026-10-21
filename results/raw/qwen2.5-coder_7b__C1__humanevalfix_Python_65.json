@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/65",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 202,
+ "tokens_out": 45,
+ "seconds": 5.8,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "def circular_shift(x, shift):\n    s = str(x)\n    if shift > len(s):\n        return s[::-1]\n    else:\n        return s[-shift:] + s[:-shift]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef circular_shift(x, shift):\n    s = str(x)\n    if shift > len(s):\n        return s[::-1]\n    else:\n        return s[:len(s) - shift] + s[len(s) - shift:]\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(circular_shift):\n    # Check some simple cases\n    assert circular_shift(12, 2) == \"12\"\n    assert circular_shift(12, 1) == \"21\", \"This prints if this assert fails 1 (good for debugging!)\"\n    # Check some edge cases that are easy to work out by hand.\ncheck(circular_shift)\n```\n"
+  }
+ ]
+}

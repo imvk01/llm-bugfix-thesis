@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc276_a/45481761",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:3b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 142,
+ "tokens_out": 46,
+ "seconds": 3.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "s = input()\nfor i in range(len(s)):\n    if s[-i-1] == \"a\":\n        print(len(s) - i)\n        break\nelse:\n    print(-1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ns=input()\nfor i in range(len(s)):\n  if s[-i-1]==\"a\":\n    print((len(s))-i)\n    break\n    print(-1)\n    break\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nabcdaxayz\nOutput:\n7\n\n# Example\nInput:\nbcbbbz\nOutput:\n-1\n\n```\n"
+  }
+ ]
+}

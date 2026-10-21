@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc299_c/45334014",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 189,
+ "tokens_out": 80,
+ "seconds": 10.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n=int(input())\ns=input()\nok=False\ncnt=0\nans=0\nfor i in range(n):\n    if s[i]==\"o\":\n        cnt+=1\n    else:\n        ok=True\n        ans=max(ans,cnt)\n        cnt=0\nif ok:\n    ans=max(ans,cnt)\nprint(ans if ans>0 else -1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn=int(input())\ns=input()\nok=False\ncnt=0\nans=0\nfor i in range(n):\n    if s[i]==\"o\":\n        cnt+=1\n    else:\n        ok=True\n        ans=max(ans,cnt)\n        print(cnt)\n        cnt=0\nif ok:\n    ans=max(ans,cnt)\n    print(cnt)\nprint(ans if ans>0 else -1)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n10\no-oooo---o\nOutput:\n4\n\n# Example\nInput:\n1\n-\nOutput:\n-1\n\n```\n"
+  }
+ ]
+}

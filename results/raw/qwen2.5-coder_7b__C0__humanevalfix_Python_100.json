@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/100",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 85,
+ "tokens_out": 26,
+ "seconds": 2.7,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def make_a_pile(n):\n    return [n + 2*i for i in range(n)]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef make_a_pile(n):\n    return [n + 2*i + i for i in range(n)]\n\n```\n"
+  }
+ ]
+}

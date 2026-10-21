@@ -2,7 +2,6 @@
 data/QuixBugs/
 data/ConDefects/
 data/BugsInPy/
-data/RunBugRun/*.lrz
 *.zip
 __pycache__/
 .venv/

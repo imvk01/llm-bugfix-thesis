@@ -1,0 +1,28 @@
+{
+ "task": "quixbugs/kheapsort",
+ "dataset": "quixbugs",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C1",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 486,
+ "tokens_out": 299,
+ "seconds": 10.3,
+ "bug_type": "",
+ "feedback": "t\n    assert list(kheapsort(*input_data)) == expected\nE   assert [2, 2, 1, 3, 3, 4, ...] == [1, 2, 3, 4, 5]\nE     \nE     At index 0 diff: 2 != 1\nE     Left contains 2 more items, first extra item: 4\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED python_testcases/test_kheapsort.py::test_kheapsort[input_data1-expected1]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.02s\n",
+ "patch": "def kheapsort(arr, k):\n    import heapq\n\n    heap = arr[:k]\n    heapq.heapify(heap)\n\n    for x in arr:\n        yield heapq.heappushpop(heap, x)\n\n    while heap:\n        yield heapq.heappop(heap)\n\n\n\"\"\"\nK-Heapsort\nk-heapsort\n\nSorts an almost-sorted array, wherein every element is no more than k units from its sorted position, in O(n log k) time.\n\nInput:\n    arr: A list of ints\n    k: an int indicating the maximum displacement of an element in arr from its final sorted location\n\nPreconditions:\n    The elements of arr are unique.\n    Each element in arr is at most k places from its sorted position.\n\nOutput:\n    A generator that yields the elements of arr in sorted order\n\nExample:\n    >>> list(kheapsort([3, 2, 1, 5, 4], 2))\n    [1, 2, 3, 4, 5]\n    >>> list(kheapsort([5, 4, 3, 2, 1], 4))\n    [1, 2, 3, 4, 5]\n    >>> list(kheapsort([1, 2, 3, 4, 5], 0))\n    [1, 2, 3, 4, 5]\n\"\"\"\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef kheapsort(arr, k):\n    import heapq\n\n    heap = arr[:k]\n    heapq.heapify(heap)\n\n    for x in arr:\n        yield heapq.heappushpop(heap, x)\n\n    while heap:\n        yield heapq.heappop(heap)\n\n\n\"\"\"\nK-Heapsort\nk-heapsort\n\nSorts an almost-sorted array, wherein every element is no more than k units from its sorted position, in O(n log k) time.\n\nInput:\n    arr: A list of ints\n    k: an int indicating the maximum displacement of an element in arr from its final sorted location\n\nPreconditions:\n    The elements of arr are unique.\n    Each element in arr is at most k places from its sorted position.\n\nOutput:\n    A generator that yields the elements of arr in sorted order\n\nExample:\n    >>> list(kheapsort([3, 2, 1, 5, 4], 2))\n    [1, 2, 3, 4, 5]\n    >>> list(kheapsort([5, 4, 3, 2, 1], 4))\n    [1, 2, 3, 4, 5]\n    >>> list(kheapsort([1, 2, 3, 4, 5], 0))\n    [1, 2, 3, 4, 5]\n\"\"\"\n\n```\n\nThe correct code must satisfy these examples:\n```python\nkheapsort(*[[1, 2, 3, 4, 5], 0]) == [1, 2, 3, 4, 5]\nkheapsort(*[[3, 2, 1, 5, 4], 2]) == [1, 2, 3, 4, 5]\nkheapsort(*[[5, 4, 3, 2, 1], 4]) == [1, 2, 3, 4, 5]\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef kheapsort(arr, k):\n    import heapq\n\n    heap = arr[:k]\n    heapq.heapify(heap)\n\n    for x in arr:\n        yield heapq.heappushpop(heap, x)\n\n    while heap:\n        yield heapq.heappop(heap)\n\n\n\"\"\"\nK-Heapsort\nk-heapsort\n\nSorts an almost-sorted array, wherein every element is no more than k units from its sorted position, in O(n log k) time.\n\nInput:\n    arr: A list of ints\n    k: an int indicating the maximum displacement of an element in arr from its final sorted location\n\nPreconditions:\n    The elements of arr are unique.\n    Each element in arr is at most k places from its sorted position.\n\nOutput:\n    A generator that yields the elements of arr in sorted order\n\nExample:\n    >>> list(kheapsort([3, 2, 1, 5, 4], 2))\n    [1, 2, 3, 4, 5]\n    >>> list(kheapsort([5, 4, 3, 2, 1], 4))\n    [1, 2, 3, 4, 5]\n    >>> list(kheapsort([1, 2, 3, 4, 5], 0))\n    [1, 2, 3, 4, 5]\n\"\"\"\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\n.F\n=================================== FAILURES ===================================\n____________________ test_kheapsort[input_data1-expected1] _____________________\npython_testcases/test_kheapsort.py:15: in test_kheapsort\n    assert list(kheapsort(*input_data)) == expected\nE   assert [2, 2, 1, 3, 3, 4, ...] == [1, 2, 3, 4, 5]\nE     \nE     At index 0 diff: 2 != 1\nE     Left contains 2 more items, first extra item: 4\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED python_testcases/test_kheapsort.py::test_kheapsort[input_data1-expected1]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.02s\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

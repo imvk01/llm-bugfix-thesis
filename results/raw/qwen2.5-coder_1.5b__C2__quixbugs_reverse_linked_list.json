@@ -1,0 +1,20 @@
+{
+ "task": "quixbugs/reverse_linked_list",
+ "dataset": "quixbugs",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 170,
+ "tokens_out": 54,
+ "seconds": 2.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def reverse_linked_list(node):\n    prevnode = None\n    while node:\n        nextnode = node.successor\n        node.successor = prevnode\n        prevnode = node\n        node = nextnode\n    return prevnode\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef reverse_linked_list(node):\n    prevnode = None\n    while node:\n        nextnode = node.successor\n        node.successor = prevnode\n        node = nextnode\n    return prevnode\n\n\n\"\"\"\nReverse Linked List\n\nReverses a linked list and returns the new head.\n\nInput:\n    node: The head of a singly-linked list\n\nPrecondition:\n    The input is acyclic\n\nSide effect:\n    Mutates the list nodes' successor pointers\n\nOutput:\n    The head of the reversed linked list\n\"\"\"\n\n```\n"
+  }
+ ]
+}

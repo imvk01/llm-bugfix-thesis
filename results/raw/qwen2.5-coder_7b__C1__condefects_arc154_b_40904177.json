@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc154_b/40904177",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 226,
+ "tokens_out": 124,
+ "seconds": 13.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N=int(input())\nS=input()\nT=input()\nS1=list(S)\nT1=list(T)\nS1.sort()\nT1.sort()\nres=0\nif S1!=T1:\n    print(-1)\nelse:\n    S2=list(S)\n    T2=list(T)\n    i=N-1\n    while i>=0:\n        a=S2.pop()\n        while a!=T2[i]:\n            i-=1\n            if i<0:\n                break\n        if i>=0:\n            res+=1\n            i-=1\n    print(N-res)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN=int(input())\nS=input()\nT=input()\nS1=list(S)\nT1=list(T)\nS1.sort()\nT1.sort()\nres=0\nif S1!=T1:\n    print(-1)\nelse:\n    S2=list(S)\n    T2=list(T)\n    i=N-1\n    while i>=0:\n        a=S2.pop()\n        while a!=T[i]:\n            i-=1\n            if i<0:\n                break\n        i-=1\n        if i>=0:\n            res+=1\n    print(N-res)\n\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\nabab\nabba\nOutput:\n2\n\n# Example\nInput:\n3\narc\ncra\nOutput:\n2\n\n```\n"
+  }
+ ]
+}

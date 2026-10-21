@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/139",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 117,
+ "tokens_out": 55,
+ "seconds": 5.1,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def special_factorial(n):\n    fact_i = 1\n    special_fact = 1\n    for i in range(1, n+1):\n        fact_i *= i\n        special_fact *= fact_i\n    return special_fact\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef special_factorial(n):\n    fact_i = 1\n    special_fact = 1\n    for i in range(1, n+1):\n        i *= n\n        fact_i *= i\n        special_fact *= fact_i\n    return special_fact\n\n```\n"
+  }
+ ]
+}

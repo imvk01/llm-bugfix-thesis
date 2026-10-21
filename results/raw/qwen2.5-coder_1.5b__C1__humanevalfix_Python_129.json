@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/129",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 337,
+ "tokens_out": 275,
+ "seconds": 7.8,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def minPath(grid, k):\n    n = len(grid)\n    val = n * n + 1\n    for i in range(n):\n        for j in range(n):\n            if grid[i][j] == 1:\n                temp = []\n                if i != 0:\n                    temp.append(grid[i-1][j])\n\n                if j != 0:\n                    temp.append(grid[i][j-1])\n\n                if i != n - 1:\n                    temp.append(grid[i+1][j])\n\n                if j != n - 1:\n                    temp.append(grid[i][j+1])\n\n                val = min(temp)\n\n    ans = []\n    for i in range(k):\n        if i % 2 == 0:\n            ans.append(1)\n        else:\n            ans.append(val)\n    return ans\n\ndef check(minPath):\n    # Check some simple cases\n    print\n    assert minPath([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 3) == [1, 2, 1]\n    assert minPath([[5, 9, 3], [4, 1, 6], [7, 8, 2]], 1) == [1]\ncheck(minPath)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef minPath(grid, k):\n    n = len(grid)\n    val = n * n + 1\n    for i in range(n):\n        for j in range(n):\n            if grid[i][j] == 1:\n                temp = []\n                if i != 0:\n                    temp.append(grid[i][j])\n\n                if j != 0:\n                    temp.append(grid[i][j])\n\n                if i != n - 1:\n                    temp.append(grid[i][j])\n\n                if j != n - 1:\n                    temp.append(grid[i][j])\n\n                val = min(temp)\n\n    ans = []\n    for i in range(k):\n        if i % 2 == 0:\n            ans.append(1)\n        else:\n            ans.append(val)\n    return ans\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(minPath):\n    # Check some simple cases\n    print\n    assert minPath([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 3) == [1, 2, 1]\n    assert minPath([[5, 9, 3], [4, 1, 6], [7, 8, 2]], 1) == [1]\ncheck(minPath)\n```\n"
+  }
+ ]
+}

@@ -19,6 +19,7 @@ import csv
 import json
 import re
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -55,7 +56,14 @@ def chat(model, messages):
         "http://localhost:11434/api/chat",
         data=json.dumps({"model": model, "messages": messages, "stream": False, "options": OPTIONS}).encode(),
         headers={"Content-Type": "application/json"})
-    r = json.load(urllib.request.urlopen(req, timeout=900))
+    try:
+        r = json.load(urllib.request.urlopen(req, timeout=900))
+    except urllib.error.HTTPError as e:
+        err = e.read().decode(errors="replace")
+        if "repeat limit" not in err:
+            raise  # Ollama down / out of memory: stop instead of recording a fake failure
+        # the model got stuck repeating itself: a failed attempt, not a crash
+        return f"(no answer: Ollama aborted the generation: {err})", 0, 0
     return r["message"]["content"], r.get("prompt_eval_count", 0), r.get("eval_count", 0)
 
 
@@ -108,7 +116,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=MODELS)
     ap.add_argument("--configs", nargs="+", default=CONFIGS, choices=CONFIGS)
-    ap.add_argument("--datasets", nargs="+", default=["quixbugs", "humanevalfix"])
+    ap.add_argument("--datasets", nargs="+", default=["quixbugs", "humanevalfix", "condefects"])
     ap.add_argument("--limit", type=int, help="only the first N tasks per dataset (for quick tests)")
     ap.add_argument("--summary-only", action="store_true")
     a = ap.parse_args()

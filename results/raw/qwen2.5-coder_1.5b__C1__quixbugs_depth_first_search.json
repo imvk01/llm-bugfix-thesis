@@ -1,0 +1,28 @@
+{
+ "task": "quixbugs/depth_first_search",
+ "dataset": "quixbugs",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C1",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 174,
+ "tokens_out": 79,
+ "seconds": 3.1,
+ "bug_type": "",
+ "feedback": "de.successors\n    ^^^^^^^^^^^^^^^^^^^^^\npython_programs/depth_first_search.py:10: in search_from\n    return any(\n           ^^^\nE   RecursionError: maximum recursion depth exceeded\n!!! Recursion detected (same locals & position)\n=========================== short test summary info ============================\nFAILED python_testcases/test_depth_first_search.py::test5 - RecursionError: m...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 0.02s\n",
+ "patch": "def depth_first_search(startnode, goalnode):\n    nodesvisited = set()\n\n    def search_from(node):\n        if node in nodesvisited:\n            return False\n        elif node is goalnode:\n            return True\n        else:\n            return any(\n                search_from(nextnode) for nextnode in node.successors\n            )\n\n    return search_from(startnode)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef depth_first_search(startnode, goalnode):\n    nodesvisited = set()\n\n    def search_from(node):\n        if node in nodesvisited:\n            return False\n        elif node is goalnode:\n            return True\n        else:\n            return any(\n                search_from(nextnode) for nextnode in node.successors\n            )\n\n    return search_from(startnode)\n\n\n\n\"\"\"\nDepth-first Search\n\n\nInput:\n    startnode: A digraph node\n    goalnode: A digraph node\n\nOutput:\n    Whether goalnode is reachable from startnode\n\"\"\"\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef depth_first_search(startnode, goalnode):\n    nodesvisited = set()\n\n    def search_from(node):\n        if node in nodesvisited:\n            return False\n        elif node is goalnode:\n            return True\n        else:\n            return any(\n                search_from(nextnode) for nextnode in node.successors\n            )\n\n    return search_from(startnode)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\n>\n    search_from(nextnode) for nextnode in node.successors\n    ^^^^^^^^^^^^^^^^^^^^^\npython_programs/depth_first_search.py:10: in search_from\n    return any(\n           ^^^\npython_programs/depth_first_search.py:11: in <genexpr>\n    search_from(nextnode) for nextnode in node.successors\n    ^^^^^^^^^^^^^^^^^^^^^\npython_programs/depth_first_search.py:10: in search_from\n    return any(\n           ^^^\npython_programs/depth_first_search.py:11: in <genexpr>\n    search_from(nextnode) for nextnode in node.successors\n    ^^^^^^^^^^^^^^^^^^^^^\npython_programs/depth_first_search.py:10: in search_from\n    return any(\n           ^^^\nE   RecursionError: maximum recursion depth exceeded\n!!! Recursion detected (same locals & position)\n=========================== short test summary info ============================\nFAILED python_testcases/test_depth_first_search.py::test5 - RecursionError: m...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 0.02s\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

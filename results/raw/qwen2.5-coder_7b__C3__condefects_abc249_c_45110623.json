@@ -1,0 +1,44 @@
+{
+ "task": "condefects/abc249_c/45110623",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": false,
+ "rounds": 3,
+ "tokens_in": 1166,
+ "tokens_out": 316,
+ "seconds": 35.1,
+ "bug_type": "",
+ "feedback": "Test 3/19 failed.\nInput:\n5 2\nabpqxyz\naz\npq\nbc\ncy\n\nExpected output:\n7\n\nYour output:\n5\n\n",
+ "patch": "n,m=map(int,input().split())\ns=[input() for i in range(n)]\na=0\nfor i in range(1,(1<<n)-1):\n  c=[0]*26\n  for j in range(n):\n    if (i>>j)&1:\n      for k in range(26):\n        c[k]+=chr(k+ord(\"a\")) in s[j]\n  a=max(a,sum(1 for count in c if count==m))\nprint(a)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,m=map(int,input().split())\ns=[input() for i in range(n)]\na=0\nfor i in range(1,(1<<n)-1):\n  c=[0]*26\n  for j in range(n):\n    if (i>>j)&1:\n      for k in range(26):\n        c[k]+=chr(k+ord(\"a\")) in s[j]\n  a=max(a,c.count(m))\nprint(a)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 2\nabi\naef\nbc\nacg\nOutput:\n3\n\n# Example\nInput:\n2 2\na\nb\nOutput:\n0\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn,m=map(int,input().split())\ns=[input() for i in range(n)]\na=0\nfor i in range(1,(1<<n)-1):\n  c=[0]*26\n  for j in range(n):\n    if (i>>j)&1:\n      for k in range(26):\n        c[k]+=chr(k+ord(\"a\")) in s[j]\n  a=max(a,c.count(m))\nprint(a)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/19 failed.\nInput:\n5 2\nabpqxyz\naz\npq\nbc\ncy\n\nExpected output:\n7\n\nYour output:\n5\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn,m=map(int,input().split())\ns=[input() for i in range(n)]\na=0\nfor i in range(1,(1<<n)-1):\n  c=[0]*26\n  for j in range(n):\n    if (i>>j)&1:\n      for k in range(26):\n        c[k]+=chr(k+ord(\"a\")) in s[j]\n  a=max(a,sum(1 for count in c if count==m))\nprint(a)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/19 failed.\nInput:\n5 2\nabpqxyz\naz\npq\nbc\ncy\n\nExpected output:\n7\n\nYour output:\n5\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn,m=map(int,input().split())\ns=[input() for i in range(n)]\na=0\nfor i in range(1,(1<<n)-1):\n  c=[0]*26\n  for j in range(n):\n    if (i>>j)&1:\n      for k in range(26):\n        c[k]+=chr(k+ord(\"a\")) in s[j]\n  a=max(a,sum(1 for count in c if count==m))\nprint(a)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/19 failed.\nInput:\n5 2\nabpqxyz\naz\npq\nbc\ncy\n\nExpected output:\n7\n\nYour output:\n5\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

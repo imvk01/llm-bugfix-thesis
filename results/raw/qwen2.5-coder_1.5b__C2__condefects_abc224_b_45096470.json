@@ -1,0 +1,44 @@
+{
+ "task": "condefects/abc224_b/45096470",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C2",
+ "passed": false,
+ "rounds": 3,
+ "tokens_in": 1644,
+ "tokens_out": 345,
+ "seconds": 13.8,
+ "bug_type": "",
+ "feedback": "Test 4/30 failed.\nInput:\n50 50\n999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 9995\nExpected output:\nNo\n\nYour output:\nYes\n\n",
+ "patch": "H, W = map(int, input().split())\nA = [list(map(int, input().split())) for _ in range(H)]\n\nflag = True\n\nfor h in range(H):\n    for w in range(W):\n        for i in range(h+1, H):\n            for j in range(w+1, W):\n                if A[h][w] + A[i][j] < A[i][w] + A[h][j] : flag = False\n\nif flag : print(\"Yes\")\nelse : print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nH, W = map(int, input().split())\nA = [list(map(int, input().split())) for _ in range(H)]\n\nflag = True\n\nfor h in range(H):\n    for w in range(W):\n        for i in range(h+1, H):\n            for j in range(w+1, W):\n                if A[h][w] + A[i][j] < A[i][w] + A[h][j] : flag = False\n\nif flag : print(\"Yes\")\nelse : print(\"No\")\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nH, W = map(int, input().split())\nA = [list(map(int, input().split())) for _ in range(H)]\n\nflag = True\n\nfor h in range(H):\n    for w in range(W):\n        for i in range(h+1, H):\n            for j in range(w+1, W):\n                if A[h][w] + A[i][j] < A[i][w] + A[h][j] : flag = False\n\nif flag : print(\"Yes\")\nelse : print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 4/30 failed.\nInput:\n50 50\n999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 9995\nExpected output:\nNo\n\nYour output:\nYes\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nH, W = map(int, input().split())\nA = [list(map(int, input().split())) for _ in range(H)]\n\nflag = True\n\nfor h in range(H):\n    for w in range(W):\n        for i in range(h+1, H):\n            for j in range(w+1, W):\n                if A[h][w] + A[i][j] < A[i][w] + A[h][j] : flag = False\n\nif flag : print(\"Yes\")\nelse : print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 4/30 failed.\nInput:\n50 50\n999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 9995\nExpected output:\nNo\n\nYour output:\nYes\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nH, W = map(int, input().split())\nA = [list(map(int, input().split())) for _ in range(H)]\n\nflag = True\n\nfor h in range(H):\n    for w in range(W):\n        for i in range(h+1, H):\n            for j in range(w+1, W):\n                if A[h][w] + A[i][j] < A[i][w] + A[h][j] : flag = False\n\nif flag : print(\"Yes\")\nelse : print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 4/30 failed.\nInput:\n50 50\n999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 999579718 9995\nExpected output:\nNo\n\nYour output:\nYes\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/76",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 117,
+ "tokens_out": 154,
+ "seconds": 7.1,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "def is_simple_power(x, n):\n    if (n == 1): \n        return (x == 1) \n    power = 1\n    while (power < x): \n        power *= n \n    return (power == x) \n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef is_simple_power(x, n):\n    if (n == 1): \n        return (x == 1) \n    power = 1\n    while (n < x): \n        power = power * n \n    return (power == x) \n\n```\n"
+  }
+ ]
+}

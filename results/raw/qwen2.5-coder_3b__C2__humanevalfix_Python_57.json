@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/57",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 93,
+ "tokens_out": 212,
+ "seconds": 9.5,
+ "bug_type": "operator misuse",
+ "feedback": "",
+ "patch": "def monotonic(l: list):\n    if not l:\n        return True  # An empty list is considered monotonic\n\n    increasing = decreasing = True\n\n    for i in range(1, len(l)):\n        if l[i] > l[i - 1]:\n            decreasing = False\n        elif l[i] < l[i - 1]:\n            increasing = False\n\n    return increasing or decreasing\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef monotonic(l: list):\n    if l == sorted(l) or l == sorted(l, reverse=True):\n        return False\n    return True\n\n```\n"
+  }
+ ]
+}

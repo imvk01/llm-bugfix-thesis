@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/67",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 105,
+ "tokens_out": 191,
+ "seconds": 8.5,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def fruit_distribution(s, n):\n    lis = list()\n    for i in s.split(' '):\n        if i.isdigit():\n            lis.append(int(i))\n    return n - sum(lis)\n\n# Example usage:\ns = \"3 apples 2 oranges 1 banana\"\nn = 10\nprint(fruit_distribution(s, n))  # Output: 4\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef fruit_distribution(s,n):\n    lis = list()\n    for i in s.split(' '):\n        if i.isdigit():\n            lis.append(int(i))\n    return n - sum(lis) - 1\n\n```\n"
+  }
+ ]
+}

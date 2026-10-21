@@ -1,0 +1,20 @@
+{
+ "task": "quixbugs/flatten",
+ "dataset": "quixbugs",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 269,
+ "tokens_out": 173,
+ "seconds": 4.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def flatten(arr):\n    for x in arr:\n        if isinstance(x, list):\n            for y in flatten(x):\n                yield y\n        else:\n            yield x\n\n\"\"\"\nFlatten\n\nFlattens a nested list data structure into a single list.\n\n\nInput:\n    arr: A list\n\nPrecondition:\n    The input has no list containment cycles\n\nOutput:\n    A generator for the input's non-list objects\n\nExample:\n    >>> list(flatten([[1, [], [2, 3]], [[4]], 5]))\n    [1, 2, 3, 4, 5]\n    >>> list(flatten(*[[[], [], [], [], []]]))\n    []\n    >>> list(flatten(*[[[], [], 1, [], 1, [], []]]))\n    [1, 1]\n\"\"\"\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef flatten(arr):\n    for x in arr:\n        if isinstance(x, list):\n            for y in flatten(x):\n                yield y\n        else:\n            yield flatten(x)\n\n\n\n\"\"\"\nFlatten\n\nFlattens a nested list data structure into a single list.\n\n\nInput:\n    arr: A list\n\nPrecondition:\n    The input has no list containment cycles\n\nOutput:\n    A generator for the input's non-list objects\n\nExample:\n    >>> list(flatten([[1, [], [2, 3]], [[4]], 5]))\n    [1, 2, 3, 4, 5]\n\"\"\"\n\n```\n\nThe correct code must satisfy these examples:\n```python\nflatten(*[[[1, [], [2, 3]], [[4]], 5]]) == [1, 2, 3, 4, 5]\nflatten(*[[[], [], [], [], []]]) == []\nflatten(*[[[], [], 1, [], 1, [], []]]) == [1, 1]\n```\n"
+  }
+ ]
+}

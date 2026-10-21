@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/51",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 222,
+ "tokens_out": 44,
+ "seconds": 6.1,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def remove_vowels(text):\n    return \"\".join([s for s in text if s.lower() not in [\"a\", \"e\", \"i\", \"o\", \"u\"]])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef remove_vowels(text):\n    return \"\".join([s for s in text if s.lower() not in [\"a\", \"e\", \"i\", \"o\", \"u\", \"w\", \"y\"]])\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(remove_vowels):\n    assert remove_vowels('') == ''\n    assert remove_vowels(\"abcdef\\nghijklm\") == 'bcdf\\nghjklm'\n    assert remove_vowels('abcdef') == 'bcdf'\n    assert remove_vowels('aaaaa') == ''\n    assert remove_vowels('aaBAA') == 'B'\n    assert remove_vowels('zbcd') == 'zbcd'\ncheck(remove_vowels)\n```\n"
+  }
+ ]
+}

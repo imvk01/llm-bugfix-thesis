@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/135",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 112,
+ "tokens_out": 189,
+ "seconds": 8.9,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def can_arrange(arr):\n    ind = -1\n    i = 1\n    while i < len(arr):\n        if arr[i] < arr[i - 1]:\n            ind = i\n        i += 1\n    if ind != -1:\n        arr[ind], arr[ind - 1] = arr[ind - 1], arr[ind]\n    return ind\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef can_arrange(arr):\n    ind=-1\n    i=1\n    while i<len(arr):\n      if arr[i]<arr[i-1]:\n        ind=i\n      i+=1\n      ind-=1\n    return ind\n\n```\n"
+  }
+ ]
+}

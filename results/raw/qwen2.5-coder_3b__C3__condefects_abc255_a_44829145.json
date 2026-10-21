@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc255_a/44829145",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:3b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 175,
+ "tokens_out": 187,
+ "seconds": 9.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def main():\n    r, c = map(int, input().split())\n    a = [list(map(int, input().split())) for _ in range(2)]\n    print(a[r-1][c-1])\n\nif __name__ == '__main__':\n    main()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef main():\n    r, c = map(int, input().split())\n    a = [list(map(int, input().split()))  for _ in range(2) ]\n    print(a[c-1][r-1])\n\nif __name__ == '__main__':\n    main()\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n1 2\n1 0\n0 1\nOutput:\n0\n\n# Example\nInput:\n2 2\n1 2\n3 4\nOutput:\n4\n\n```\n"
+  }
+ ]
+}

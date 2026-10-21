@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/90",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 90,
+ "tokens_out": 33,
+ "seconds": 3.6,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def next_smallest(lst):\n    lst = sorted(set(lst))\n    return None if len(lst) < 2 else lst[1]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef next_smallest(lst):\n    lst = sorted(set(lst))\n    return None if len(lst) < 3 else lst[1]\n\n```\n"
+  }
+ ]
+}

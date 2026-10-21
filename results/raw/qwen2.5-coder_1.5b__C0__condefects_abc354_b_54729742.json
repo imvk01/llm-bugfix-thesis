@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc354_b/54729742",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 135,
+ "tokens_out": 78,
+ "seconds": 2.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nlist = []\nT = 0\nfor i in range(N):\n    S, C = input().split()\n    list.append([S, int(C)])\n    T += int(C)\nname = []\nfor j in range(N):\n    name.append(list[j])\nname.sort()\nm = T % N\nprint(name[m][0])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nlist = []\nT = 0\nfor i in range(N):\n    S, C = input().split()\n    list.append([S, int(C)])\n    T += int(C)\nname = []\nfor j in range(N):\n    name.append(list[j])\nname.sort()\nm = T % N\nprint(list[m][0])\n```\n"
+  }
+ ]
+}

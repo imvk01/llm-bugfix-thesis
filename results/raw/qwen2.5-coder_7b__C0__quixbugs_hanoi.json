@@ -1,0 +1,20 @@
+{
+ "task": "quixbugs/hanoi",
+ "dataset": "quixbugs",
+ "model": "qwen2.5-coder:7b",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 364,
+ "tokens_out": 307,
+ "seconds": 33.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def hanoi(height, start=1, end=3):\n    steps = []\n    if height > 0:\n        helper = ({1, 2, 3} - {start} - {end}).pop()\n        steps.extend(hanoi(height - 1, start, helper))\n        steps.append((start, end))\n        steps.extend(hanoi(height - 1, helper, end))\n\n    return steps\n\n\n\"\"\"\nTowers of Hanoi\nhanoi\n\n\nAn algorithm for solving the Towers of Hanoi puzzle.  Three pegs exist, with a stack of differently-sized\ndisks beginning on one peg, ordered from smallest on top to largest on bottom.  The goal is to move the\nentire stack to a different peg via a series of steps.  Each step must move a single disk from one peg to\nanother. At no point may a disk be placed on top of another smaller disk.\n\nInput:\n    height: The height of the initial stack of disks.\n    start: The numbered peg where the initial stack resides.\n    end: The numbered peg which the stack must be moved onto.\n\nPreconditions:\n    height >= 0\n    start in (1, 2, 3)\n    end in (1, 2, 3)\n\nOutput:\n    An ordered list of pairs (a, b) representing the shortest series of steps (each step moving\n    the top disk from peg a to peg b) that solves the puzzle.\n\"\"\"\n\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef hanoi(height, start=1, end=3):\n    steps = []\n    if height > 0:\n        helper = ({1, 2, 3} - {start} - {end}).pop()\n        steps.extend(hanoi(height - 1, start, helper))\n        steps.append((start, helper))\n        steps.extend(hanoi(height - 1, helper, end))\n\n    return steps\n\n\n\"\"\"\nTowers of Hanoi\nhanoi\n\n\nAn algorithm for solving the Towers of Hanoi puzzle.  Three pegs exist, with a stack of differently-sized\ndisks beginning on one peg, ordered from smallest on top to largest on bottom.  The goal is to move the\nentire stack to a different peg via a series of steps.  Each step must move a single disk from one peg to\nanother. At no point may a disk be placed on top of another smaller disk.\n\nInput:\n    height: The height of the initial stack of disks.\n    start: The numbered peg where the initial stack resides.\n    end: The numbered peg which the stack must be moved onto.\n\nPreconditions:\n    height >= 0\n    start in (1, 2, 3)\n    end in (1, 2, 3)\n\nOutput:\n    An ordered list of pairs (a, b) representing the shortest series of steps (each step moving\n    the top disk from peg a to peg b) that solves the puzzle.\n\"\"\"\n\n```\n"
+  }
+ ]
+}

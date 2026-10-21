@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc308_a/46000754",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 131,
+ "tokens_out": 74,
+ "seconds": 2.1,
+ "bug_type": "",
+ "feedback": "Test 1/20 failed.\nInput:\n125 175 250 300 400 525 600 650\n\nExpected output:\nYes\n\nYour output:\nNo\n\n",
+ "patch": "S = list(map(int, input().split()))\n\nN = len(S)\nfor i in range(N):\n    if sorted(S) == S or not(100 <= S[i] <= 675) or S[i]%25 != 0:\n        print('No')\n        exit()\nelse:\n    print('Yes')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS = list(map(int, input().split()))\n\nN = len(S)\nfor i in range(N):\n    if sorted(S) == S or not(100 <= S[i] <= 675) or S[i]%25 != 0:\n        print('No')\n        exit()\nelse:\n    print('Yes')\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nS = list(map(int, input().split()))\n\nN = len(S)\nfor i in range(N):\n    if sorted(S) == S or not(100 <= S[i] <= 675) or S[i]%25 != 0:\n        print('No')\n        exit()\nelse:\n    print('Yes')\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/20 failed.\nInput:\n125 175 250 300 400 525 600 650\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

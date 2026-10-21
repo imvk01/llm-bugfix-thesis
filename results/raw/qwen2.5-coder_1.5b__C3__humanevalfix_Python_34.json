@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/34",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 146,
+ "tokens_out": 17,
+ "seconds": 0.8,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "def unique(l: list):\n    return sorted(set(l))\n\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef unique(l: list):\n    return sorted(l)\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(unique):\n    assert unique([5, 3, 5, 2, 3, 3, 9, 0, 123]) == [0, 2, 3, 5, 9, 123]\ncheck(unique)\n```\n"
+  }
+ ]
+}

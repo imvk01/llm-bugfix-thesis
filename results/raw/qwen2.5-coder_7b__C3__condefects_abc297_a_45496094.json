@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc297_a/45496094",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 198,
+ "tokens_out": 65,
+ "seconds": 9.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, d = map(int, input().split())\nt = list(map(int, input().split()))\nfor i in range(n-1):\n  if t[i+1] - t[i] <= d:\n    print(t[i+1])\n    break\nelse:\n  print(-1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,d=map(int,input().split())\nt=list(map(int,input().split()))\nfor i in range(n-1):\n  if t[i+1]-t[i]<=d:\n    print(t[i])\n    break\nelse:\n  print(-1)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 500\n300 900 1300 1700\nOutput:\n1300\n\n# Example\nInput:\n5 99\n100 200 300 400 500\nOutput:\n-1\n\n```\n"
+  }
+ ]
+}

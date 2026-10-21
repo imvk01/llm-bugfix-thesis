@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/70",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 109,
+ "tokens_out": 159,
+ "seconds": 7.1,
+ "bug_type": "operator misuse",
+ "feedback": "",
+ "patch": "def strange_sort_list(lst):\n    res, switch = [], False\n    while lst:\n        if switch:\n            res.append(max(lst))\n        else:\n            res.append(min(lst))\n        lst.remove(res[-1])\n        switch = not switch\n    return res\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef strange_sort_list(lst):\n    res, switch = [], False\n    while lst:\n        res.append(min(lst) if switch else max(lst))\n        lst.remove(res[-1])\n        switch = not switch\n    return res\n\n```\n"
+  }
+ ]
+}

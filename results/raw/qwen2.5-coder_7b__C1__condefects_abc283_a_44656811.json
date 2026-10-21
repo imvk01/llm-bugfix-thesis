@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc283_a/44656811",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 121,
+ "tokens_out": 21,
+ "seconds": 3.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "A, B = map(int, input().split())\nprint(A**B)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nA, B = map(int, input().split())\nprint(A^B)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 3\nOutput:\n64\n\n# Example\nInput:\n5 5\nOutput:\n3125\n\n```\n"
+  }
+ ]
+}

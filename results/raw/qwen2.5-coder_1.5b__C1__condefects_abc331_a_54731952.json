@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc331_a/54731952",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:1.5b",
+ "config": "C1",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 247,
+ "tokens_out": 111,
+ "seconds": 3.6,
+ "bug_type": "",
+ "feedback": "Test 3/11 failed.\nInput:\n99 99\n2574 1 99\n\nExpected output:\n2574 2 1\n\nYour output:\n2574 1 1\n\n",
+ "patch": "def resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d += 1\n    if m + sm == M + 1:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d+=1\n    if m+sm == M+1:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n12 30\n2023 12 30\nOutput:\n2024 1 1\n\n# Example\nInput:\n36 72\n6789 23 45\nOutput:\n6789 23 46\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d += 1\n    if m + sm == M + 1:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/11 failed.\nInput:\n99 99\n2574 1 99\n\nExpected output:\n2574 2 1\n\nYour output:\n2574 1 1\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

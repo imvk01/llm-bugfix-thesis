@@ -1,0 +1,44 @@
+{
+ "task": "condefects/abc259_b/45346319",
+ "dataset": "condefects",
+ "model": "qwen2.5-coder:7b",
+ "config": "C2",
+ "passed": false,
+ "rounds": 3,
+ "tokens_in": 1037,
+ "tokens_out": 213,
+ "seconds": 24.9,
+ "bug_type": "",
+ "feedback": "Test 2/16 failed.\nInput:\n5 0 120\n\nExpected output:\n-2.49999999999999911182 4.33012701892219364908\n\nYour output:\n-2.5 -4.3301270189\n\n",
+ "patch": "import math\n\na, b, c = map(int, input().split())\n\nx = a * math.cos(math.radians(c)) + b * math.sin(math.radians(c))\ny = -a * math.sin(math.radians(c)) + b * math.cos(math.radians(c))\n\nprint(round(x, 10), round(y, 10))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport math\n\na, b, c = map(int, input().split())\n\n\nx = a * round(math.cos(math.radians(c)), 8) + b * round(math.sin(math.radians(c)), 8)\ny = a * round(math.sin(math.radians(c)), 8) + b * round(math.cos(math.radians(c)), 8)\n\nprint(x, y)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nimport math\n\na, b, c = map(int, input().split())\n\nx = a * math.cos(math.radians(c)) + b * math.sin(math.radians(c))\ny = -a * math.sin(math.radians(c)) + b * math.cos(math.radians(c))\n\nprint(x, y)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/16 failed.\nInput:\n5 0 120\n\nExpected output:\n-2.49999999999999911182 4.33012701892219364908\n\nYour output:\n-2.499999999999999 -4.330127018922194\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nimport math\n\na, b, c = map(int, input().split())\n\nx = a * math.cos(math.radians(c)) + b * math.sin(math.radians(c))\ny = -a * math.sin(math.radians(c)) + b * math.cos(math.radians(c))\n\nprint(round(x, 8), round(y, 8))\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/16 failed.\nInput:\n5 0 120\n\nExpected output:\n-2.49999999999999911182 4.33012701892219364908\n\nYour output:\n-2.5 -4.33012702\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nimport math\n\na, b, c = map(int, input().split())\n\nx = a * math.cos(math.radians(c)) + b * math.sin(math.radians(c))\ny = -a * math.sin(math.radians(c)) + b * math.cos(math.radians(c))\n\nprint(round(x, 10), round(y, 10))\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/16 failed.\nInput:\n5 0 120\n\nExpected output:\n-2.49999999999999911182 4.33012701892219364908\n\nYour output:\n-2.5 -4.3301270189\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

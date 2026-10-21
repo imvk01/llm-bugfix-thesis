@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/22",
+ "dataset": "humanevalfix",
+ "model": "qwen2.5-coder:3b",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 101,
+ "tokens_out": 44,
+ "seconds": 2.0,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    out = [x for x in values if isinstance(x, int)]\n    return out\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    out = [x for x in values if isinstance(x, int)]\n    return values\n\n```\n"
+  }
+ ]
+}
