@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc247_b/46048925",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 452,
+ "tokens_out": 236,
+ "seconds": 3.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "from collections import defaultdict\n\nn = int(input())\ns = [\"\"] * n\nt = [\"\"] * n\nd = defaultdict(int)\n\nfor i in range(n):\n    s[i], t[i] = input().split()\n    d[s[i]] += 1\n    d[t[i]] += 1\n\nfor i in range(n):\n    if s[i] != t[i] and d[s[i]] >= 2 and d[t[i]] >= 2:\n        print(\"No\")\n        break\nelse:\n    print(\"Yes\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom collections import defaultdict\nn = int(input())\ns = [\"\"] * n\nt = [\"\"] * n\nd = defaultdict(int)\nfor i in range(n):\n  s[i], t[i] = input().split()\n  d[s[i]] += 1\n  d[t[i]] += 1\nfor i in range(n):\n  if d[s[i]] >= 2 and d[t[i]] >= 2:\n    exit(print(\"No\"))\nprint(\"Yes\")\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nfrom collections import defaultdict\nn = int(input())\ns = [\"\"] * n\nt = [\"\"] * n\nd = defaultdict(int)\nfor i in range(n):\n  s[i], t[i] = input().split()\n  d[s[i]] += 1\n  d[t[i]] += 1\nfor i in range(n):\n  if d[s[i]] >= 2 and d[t[i]] >= 2:\n    print(\"No\")\n    break\nelse:\n  print(\"Yes\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 11/13 failed.\nInput:\n2\na a\nb c\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

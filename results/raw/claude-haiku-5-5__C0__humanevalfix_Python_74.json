@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/74",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 153,
+ "tokens_out": 105,
+ "seconds": 1.1,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "def total_match(lst1, lst2):\n    l1 = 0\n    for st in lst1:\n        l1 += len(st)\n    \n    l2 = 0\n    for st in lst2:\n        l2 += len(st)\n    \n    if l1 <= l2:\n        return lst1\n    else:\n        return lst2\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef total_match(lst1, lst2):\n    l1 = 0\n    for st in lst1:\n        l1 += len(st)\n    \n    l2 = 0\n    for st in lst2:\n        l2 += len(st)\n    \n    if l1 <= l2:\n        return lst2\n    else:\n        return lst1\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc242_a/45767519",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 281,
+ "tokens_out": 397,
+ "seconds": 2.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "from collections import Counter, defaultdict, deque\nfrom bisect import bisect_left, bisect_right\nfrom heapq import heapify, heappush, heappop\n\n\ndef solve():\n    A, B, C, X = map(int, input().split())\n\n    if X >= 1 and X <= A:\n        res = 1/1\n    elif X > A and X <= B:\n        N = B - A\n        res = C / N\n    else:\n        res = 0/1\n\n    print(f\"{res:.7f}\")\n\n\nsolve()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom collections import Counter, defaultdict, deque\nfrom bisect import bisect_left, bisect_right\nfrom heapq import heapify, heappush, heappop\n\n\ndef solve():\n    A, B, C, X = map(int, input().split())\n\n    if X >= 1 and X <= A:\n        res = 1/1\n    elif X > A and X <= C:\n        N = B - A\n        res = C / N\n    else:\n        res = 0/1\n\n    print(f\"{res:.7f}\")\n\n\nsolve()\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n30 500 20 103\nOutput:\n0.042553191489\n\n# Example\nInput:\n50 500 100 1\nOutput:\n1.000000000000\n\n```\n"
+  }
+ ]
+}

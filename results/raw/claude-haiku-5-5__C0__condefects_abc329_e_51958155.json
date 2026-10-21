@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc329_e/51958155",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 503,
+ "tokens_out": 524,
+ "seconds": 15.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "# -*- coding: utf-8 -*-\n\n\ndef match(sub: list[str]) -> bool:\n    if len(sub) != len(t):\n        return False\n    for e1, e2 in zip(sub, t):\n        if e1 != e2 and e1 != \"#\":\n            return False\n    return True\n\n\nn, m = map(int, input().split())\ns = list(input())\nt = input()\n\nque: list[int] = []\nfor i in range(n):\n    if match(s[i : i + m]):\n        s[i : i + m] = [\"#\"] * m\n        que.append(i)\n\nchecked = [False] * n\nfor i in que:\n    if checked[i]:\n        continue\n    checked[i] = True\n    # left side\n    for j in range(1, m + 1):\n        if i - j < 0:\n            break\n        if checked[i - j]:\n            continue\n        if match(s[i - j : i - j + m]):\n            s[i - j : i - j + m] = [\"#\"] * m\n            que.append(i - j)\n    # right side\n    for j in range(1, m + 1):\n        if i + j >= n:\n            break\n        if checked[i + j]:\n            continue\n        if match(s[i + j : i + j + m]):\n            s[i + j : i + j + m] = [\"#\"] * m\n            que.append(i + j)\n            checked[i + j] = True\n\nif all(e == \"#\" for e in s):\n    print(\"Yes\")\nelse:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n# -*- coding: utf-8 -*-\n\n\ndef match(sub: list[str]) -> bool:\n    if len(sub) != len(t):\n        return False\n    for e1, e2 in zip(sub, t):\n        if e1 != e2 and e1 != \"#\":\n            return False\n    return True\n\n\nn, m = map(int, input().split())\ns = list(input())\nt = input()\n\nque: list[int] = []\nfor i in range(n):\n    if match(s[i : i + m]):\n        s[i : i + m] = [\"#\"] * m\n        que.append(i)\n\nchecked = [False] * n\nfor i in que:\n    if checked[i]:\n        continue\n    checked[i] = True\n    # left side\n    for j in range(1, m + 1):\n        if i - j < 0:\n            break\n        if checked[i - j]:\n            continue\n        if match(s[i - i : i - j + m]):\n            s[i - j : i - j + m] = [\"#\"] * m\n            que.append(i - j)\n    # right side\n    for j in range(1, m + 1):\n        if i + j >= n:\n            break\n        if checked[i + j]:\n            continue\n        if match(s[i + j : i + j + m]):\n            s[i + j : i + j + m] = [\"#\"] * m\n            que.append(i + j)\n            checked[i + j] = True\n\nif all(e == \"#\" for e in s):\n    print(\"Yes\")\nelse:\n    print(\"No\")\n\n```\n"
+  }
+ ]
+}

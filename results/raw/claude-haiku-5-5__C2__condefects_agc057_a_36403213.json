@@ -1,0 +1,20 @@
+{
+ "task": "condefects/agc057_a/36403213",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 203,
+ "tokens_out": 159,
+ "seconds": 2.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "T = int(input())\nLR = [list(input().split()) for _ in range(T)]\n\ndef F(l, r):\n    if len(l) == len(r):\n        return int(r) - int(l) + 1\n    elif r[0] == \"1\":\n        return int(r) - max(int(r[1:]), int(l) - 1, int(r)//10)\n    else:\n        return int(r) - 10**(len(r)-1) + 1\n\nfor l, r in LR:\n    print(F(l, r))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nT = int(input())\nLR = [list(input().split()) for _ in range(T)]\n\ndef F(l, r):\n    if len(l) == len(r):\n        return int(r) - int(l) + 1\n    elif r[0] == \"1\":\n        return int(r) - max(int(r[1:]), int(l), int(r)//10)\n    else:\n        return int(r) - 10**(len(r)-1) + 1\n\nfor l, r in LR:\n    print(F(l, r))\n\n\n\n```\n"
+  }
+ ]
+}

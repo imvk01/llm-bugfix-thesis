@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc141_b/40574832",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 289,
+ "tokens_out": 296,
+ "seconds": 2.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n,m=map(int,input().split())\nbinm=bin(m)[2:]\nif n>len(binm):\n    print(0)\n    exit()\nnum=[0]*len(binm)\nnum[-1]=m-(1<<(len(binm)-1))+1\nfor i in range(len(binm)-1):\n    num[i]=1<<i\ndp=[[0]*len(binm) for i in range(n)]\ndp[0]=num\nfor i in range(n-1):\n    for j in range(len(binm)):\n        for k in range(j+1,len(binm)):\n            dp[i+1][k]+=dp[i][j]*num[k]\n            dp[i+1][k]%=998244353\nprint(sum(dp[-1])%998244353)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,m=map(int,input().split())\nbinm=bin(m)[2:]\nif n>len(binm):\n    print(0)\n    exit()\nnum=[0]*len(binm)\nnum[-1]=m-(1<<(len(binm)-1))+1\nfor i in range(len(binm)-1):\n    num[i]=1<<i\ndp=[[0]*len(binm) for i in range(n)]\ndp[0]=num\nfor i in range(n-1):\n    for j in range(len(binm)):\n        for k in range(j+1,len(binm)):\n            dp[i+1][k]+=dp[i][j]*num[k]\n            dp[i+1][k]%=998244353\nprint(sum(dp[-1])%988244353)\n```\n"
+  }
+ ]
+}

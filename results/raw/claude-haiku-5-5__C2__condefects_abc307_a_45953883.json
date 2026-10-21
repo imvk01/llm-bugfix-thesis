@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc307_a/45953883",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 150,
+ "tokens_out": 327,
+ "seconds": 2.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nA = list(map(int,input().split()))\n\nres = [0]*N\nSUM = 0\nfor i in range(len(A)):\n    SUM += A[i]\n    if (i + 1)%7==0:\n        res[i//7] = SUM\n        SUM = 0\n\nprint(*res)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nA = list(map(int,input().split()))\n\nres = [0]*N\nSUM = 0\nfor i in range(len(A)):\n    SUM += A[i]\n    if (i + 1)%7==0:\n        res[i//7] = SUM\n        SUM = 0\n\nprint(res)\n```\n"
+  }
+ ]
+}

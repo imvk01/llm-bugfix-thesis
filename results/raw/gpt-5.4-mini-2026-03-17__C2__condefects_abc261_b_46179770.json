@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc261_b/46179770",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 167,
+ "tokens_out": 135,
+ "seconds": 2.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\nkama = [list(input()) for i in range(n)]\nfor i in range(n):\n    for ipp in range(n):\n        if kama[i][ipp] == \"W\":\n            if kama[ipp][i] != \"L\":\n                print(\"incorrect\")\n                exit()\n        elif kama[i][ipp] == \"D\":\n            if kama[ipp][i] != \"D\":\n                print(\"incorrect\")\n                exit()\n        elif kama[i][ipp] == \"L\":\n            if kama[ipp][i] != \"W\":\n                print(\"incorrect\")\n                exit()\nprint(\"correct\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\nkama = [list(input()) for i in range(n)]\nfor i in range(n):\n    for ipp in range(n):\n        if kama[i][ipp] == \"W\":\n            if kama[ipp][i] != \"L\":\n                print(\"incorrect\")\n                exit()\n        elif kama[i][ipp] == \"D\":\n            if kama[ipp][i] != \"D\":\n                print(\"incorrect\")\n                exit()\n        elif kama[i][ipp] == \"L\":\n            if kama[ipp][i] == \"W\":\n                print(\"incorrect\")\n                exit()\nprint(\"correct\")\n```\n"
+  }
+ ]
+}

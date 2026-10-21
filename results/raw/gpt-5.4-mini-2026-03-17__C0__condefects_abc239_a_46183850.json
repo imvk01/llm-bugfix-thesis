@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc239_a/46183850",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 64,
+ "tokens_out": 38,
+ "seconds": 1.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import math\nC = 12800000\nh = int(input())\n\nprint(math.sqrt(h * (h + C)))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport math\nC = 12800000\nh = int(input())\n\nprint(math.sqrt(h + (h + C)))\n```\n"
+  }
+ ]
+}

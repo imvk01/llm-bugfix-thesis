@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc223_e/49036505",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 427,
+ "tokens_out": 692,
+ "seconds": 4.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "#\u9577\u65b9\u5f62\u306e\u8a2d\u7f6e\u306e\u4ed5\u65b9\u306f\u5ddd\u304b\u4ec1\u306e2\u3064\n\nimport itertools\n\nX,Y,A,B,C = map(int,input().split())\n\nfor i in range(2):\n  jls = list(itertools.permutations([A,B,C]))\n  #\u4ec1\u306e\u5b57\u578b\u30c1\u30a7\u30c3\u30af\n  for a,b,c in jls:\n    x1 = (a-1)//Y +1\n    if x1 < X:\n      y1 = (b-1)//(X-x1) +1\n      if y1 < Y:\n        if (X-x1)*(Y-y1) >= c:\n          print(\"Yes\")\n          exit()\n  #\u5ddd\u306e\u5b57\u578b\u30c1\u30a7\u30c3\u30af\n  for a,b,c in jls:\n    x1 = (a-1)//Y +1\n    x2 = (b-1)//Y +1\n    x3 = (c-1)//Y +1\n    if x1+x2+x3 <= X:\n      print(\"Yes\")\n      exit()\n  X,Y = Y,X\n\nprint(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n#\u9577\u65b9\u5f62\u306e\u8a2d\u7f6e\u306e\u4ed5\u65b9\u306f\u5ddd\u304b\u4ec1\u306e2\u3064\n\nimport itertools\n\nX,Y,A,B,C = map(int,input().split())\n\nfor i in range(2):\n  jls = list(itertools.permutations([A,B,C]))\n  #\u4ec1\u306e\u5b57\u578b\u30c1\u30a7\u30c3\u30af\n  for a,b,c in jls:\n    x1 = (a-1)//Y +1\n    if x1 < X:\n      y1 = (b-1)//(X-x1) +1\n      if y1 >= Y:\n        if (X-x1)*(Y-y1) >= c:\n          print(\"Yes\")\n          exit()\n  #\u5ddd\u306e\u5b57\u578b\u30c1\u30a7\u30c3\u30af\n  for a,b,c in jls:\n    x1 = (a-1)//Y +1\n    x2 = (b-1)//Y +1\n    x3 = (c-1)//Y +1\n    if x1+x2+x3 <= X:\n      print(\"Yes\")\n      exit()\n  X,Y = Y,X\n\nprint(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 3 2 2 3\nOutput:\nYes\n\n# Example\nInput:\n3 3 4 4 1\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

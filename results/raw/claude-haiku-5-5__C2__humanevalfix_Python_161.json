@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/161",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 173,
+ "tokens_out": 324,
+ "seconds": 2.1,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "def solve(s):\n    flg = 0\n    idx = 0\n    new_str = list(s)\n    for i in s:\n        if i.isalpha():\n            new_str[idx] = i.swapcase()\n            flg = 1\n        idx += 1\n    s = \"\"\n    for i in new_str:\n        s += i\n    if flg == 0:\n        return s[::-1]\n    return s\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef solve(s):\n    flg = 0\n    idx = 0\n    new_str = list(s)\n    for i in s:\n        if i.isalpha():\n            new_str[idx] = i\n            flg = 1\n        idx += 1\n    s = \"\"\n    for i in new_str:\n        s += i\n    if flg == 0:\n        return s[len(s)::-1]\n    return s\n\n```\n"
+  }
+ ]
+}

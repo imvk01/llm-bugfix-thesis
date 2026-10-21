@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/59",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 139,
+ "tokens_out": 107,
+ "seconds": 1.5,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "def largest_prime_factor(n: int):\n    def is_prime(k):\n        if k < 2:\n            return False\n        for i in range(2, k - 1):\n            if k % i == 0:\n                return False\n        return True\n    largest = 1\n    for j in range(2, n + 1):\n        if n % j == 0 and is_prime(j):\n            largest = max(largest, j)\n    return largest\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef largest_prime_factor(n: int):\n    def is_prime(k):\n        if k < 2:\n            return False\n        for i in range(2, k - 1):\n            if k % i == 0:\n                return False\n        return True\n    largest = 1\n    for j in range(2, n + 1):\n        if n % j == 0 and is_prime(n):\n            largest = max(largest, j)\n    return largest\n\n```\n"
+  }
+ ]
+}

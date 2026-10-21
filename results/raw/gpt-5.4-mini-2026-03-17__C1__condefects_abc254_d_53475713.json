@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc254_d/53475713",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 328,
+ "tokens_out": 262,
+ "seconds": 7.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "#\u7d20\u56e0\u6570\u5206\u89e3\u3092\u884c\u3046\u95a2\u6570\n#fc=[[prime,cnt], [prime, cnt]...]\u306e\u4e8c\u6b21\u5143\u914d\u5217\u3092\u8fd4\u3059\ndef factorization(n):\n    now_num = n\n    prime_cnt_list = []\n    for i in range(2, n + 1):\n        if i * i > now_num:\n            break\n        if now_num % i:\n            continue\n        cnt = 0\n        while not now_num % i:\n            now_num //= i\n            cnt += 1\n        prime_cnt_list.append((i, cnt))\n    if now_num != 1:\n        prime_cnt_list.append((now_num, 1))\n    return prime_cnt_list\n\nN = int(input())\nans = 0\n\nfor i in range(1, N + 1):\n    fc = factorization(i)\n    odd = 1  # i\u306b\u5bfe\u3057\u3066\u304b\u3051\u308b\u3068\u5e73\u65b9\u6570\u3068\u306a\u308b\u6570\u3092\n    for p, cnt in fc:\n        if cnt % 2 == 1:\n            odd *= p\n\n    j = 1\n    while odd * j * j <= N:\n        ans += 1\n        j += 1\n\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n#\u7d20\u56e0\u6570\u5206\u89e3\u3092\u884c\u3046\u95a2\u6570\n#fc=[[prime,cnt], [prime, cnt]...]\u306e\u4e8c\u6b21\u5143\u914d\u5217\u3092\u8fd4\u3059\ndef factorization(n):\n    now_num = n\n    prime_cnt_list = []\n    for i in range(2, n + 1):\n        if i * i > now_num:\n            break\n        if now_num % i:\n            continue\n        cnt = 0\n        while not now_num % i:\n            now_num //= i\n            cnt += 1\n        prime_cnt_list.append((i, cnt))\n    if now_num != 1:\n        prime_cnt_list.append((now_num, 1))\n    return prime_cnt_list\n\nN = int(input())\nans = 0\n\nfor i in range(1, N+1):\n    fc = factorization(i)\n    odd = 1 #i\u306b\u5bfe\u3057\u3066\u304b\u3051\u308b\u3068\u5e73\u65b9\u6570\u3068\u306a\u308b\u6570\u3092\n    for p, cnt in fc:\n        if cnt % 2 == 1:\n            odd *= p\n    \n    for j in range(1, N+1):\n        if odd*j*j <= N:\n            break\n        ans += 1\n\nprint(ans)\n\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\nOutput:\n6\n\n# Example\nInput:\n254\nOutput:\n896\n\n```\n"
+  }
+ ]
+}

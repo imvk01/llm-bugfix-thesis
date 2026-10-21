@@ -1,0 +1,36 @@
+{
+ "task": "condefects/abc261_b/45282531",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 3,
+ "tokens_in": 2046,
+ "tokens_out": 693,
+ "seconds": 7.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nA = [list(input()) for _ in range(N)]\n\nmirror = {'W': 'L', 'L': 'W', 'D': 'D'}\n\nfor i in range(N):\n  for j in range(N):\n    if i == j:\n      if A[i][j] != '-':\n        print('incorrect')\n        exit()\n    else:\n      if A[i][j] not in mirror or A[j][i] != mirror[A[i][j]]:\n        print('incorrect')\n        exit()\nprint('correct')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nA = [list(input()) for _ in range(N)]\n\nfor i in range(N):\n  for j in range(N):\n    if A[i][j] == 'W' and A[j][i] =='W' or A[i][j] == 'L' and A[j][i] =='L':\n      print('incorrect')\n      exit()\nprint('correct')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\n-WWW\nL-DD\nLD-W\nLDW-\nOutput:\nincorrect\n\n# Example\nInput:\n2\n-D\nD-\nOutput:\ncorrect\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nN = int(input())\nA = [list(input()) for _ in range(N)]\n\nfor i in range(N):\n  for j in range(N):\n    if i == j:\n      continue\n    if A[i][j] == 'W' and A[j][i] =='L' or A[i][j] == 'L' and A[j][i] =='W' or A[i][j] == 'W' and A[j][i] =='W' or A[i][j] == 'L' and A[j][i] =='L':\n      print('incorrect')\n      exit()\nprint('correct')\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/18 failed.\nInput:\n1000\n-DDLLLDWLWDLDWWDWLWLWWLLWLDLWWLWWWDWWWDWDWDWWWWLWWWWDWDWDDWLWDLDDDWLWLWLLWWDWLLLLWDWDDDDLDDDDDLDLDWLDWDLWWDDDLDDLDLWWLWLLLDLWLDLDLWDLWLWDDWLDDDLDWWDLDDDWWDWDDLDDDLDLLWWLDWLWLDWDWDWDDDWLWWDWDWDLWW\nExpected output:\ncorrect\n\nYour output:\nincorrect\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nN = int(input())\nA = [list(input()) for _ in range(N)]\n\nfor i in range(N):\n  for j in range(N):\n    if A[i][j] == 'W' and A[j][i] =='W' or A[i][j] == 'L' and A[j][i] =='L':\n      print('incorrect')\n      exit()\nprint('correct')\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 10/18 failed.\nInput:\n503\n-WLWWDWWDWLWWLWDWLLDLLWDDLDLDLLWDDWWDLLDDDWWDWDLLWDWLWWDWLDWWDDDWLDWDWDWDDWWWLDDWLWWWDDWWDWDDDWDDDDWDLDDDLLDWWDDWLDLDDWDWLWWDWWLDLLDLDDWDLDDLDDWLWWLWWWDDLWDDDWWLLWWWDLDWLLWLWWWDWWDWLDWLDLDWWDLWLWW\nExpected output:\nincorrect\n\nYour output:\ncorrect\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

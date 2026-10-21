@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc233_c/45317107",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 247,
+ "tokens_out": 199,
+ "seconds": 1.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def dfs(pos, seki, n, x, a):\n    global ans\n    if pos == n:\n        if seki == x:\n            ans += 1\n        return\n\n    for c in a[pos]:\n        if seki > x // c:\n            continue\n        dfs(pos+1, seki*c, n, x, a)\n\nn, x = map(int, input().split())\nL = []\na = []\n\nfor _ in range(n):\n    ball = list(map(int, input().split()))\n    L.append(ball[0])\n    a.append(ball[1:])\n\nans = 0\ndfs(0, 1, n, x, a)\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef dfs(pos, seki, n, x, a):\n    global ans\n    if pos == n:\n        if seki == x:\n            ans += 1\n        return\n\n    for c in a[pos]:\n        if seki > x / c:\n            continue\n        dfs(pos+1, seki*c, n, x, a)\n\nn, x = map(int, input().split())\nL = []\na = []\n\nfor _ in range(n):\n    ball = list(map(int, input().split()))\n    L.append(ball[0])\n    a.append(ball[1:])\n\nans = 0\ndfs(0, 1, n, x, a)\nprint(ans)\n```\n"
+  }
+ ]
+}

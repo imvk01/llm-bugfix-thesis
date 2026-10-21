@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc249_a/44441991",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 164,
+ "tokens_out": 140,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def d(a, b, c, x):\n    t = x // (a + c)\n    return t * (a * b) + min(a, x - ((a + c) * t)) * b\n\n\nA, B, C, D, E, F, X = map(int, input().split())\n\nif d(A, B, C, X) > d(D, E, F, X):\n    print(\"Takahashi\")\nelif d(A, B, C, X) < d(D, E, F, X):\n    print(\"Aoki\")\nelse:\n    print(\"Draw\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef d(a, b, c, x):\n    t = x // (a + c)\n    return t * (a * b) + (x - ((a + c) * t)) * b\n\n\nA, B, C, D, E, F, X = map(int, input().split())\n\nif d(A, B, C, X) > d(D, E, F, X):\n    print(\"Takahashi\")\nelif d(A, B, C, X) < d(D, E, F, X):\n    print(\"Aoki\")\nelse:\n    print(\"Draw\")\n```\n"
+  }
+ ]
+}

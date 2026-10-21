@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc338_a/54708656",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 133,
+ "tokens_out": 304,
+ "seconds": 2.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "print(\"YNeos\"[1-input().istitle()::2])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nprint(\"YNeos\"[input().istitle()::2])\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nCapitalized\nOutput:\nYes\n\n# Example\nInput:\nAtCoder\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

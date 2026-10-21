@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc251_b/45515530",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 293,
+ "tokens_out": 186,
+ "seconds": 5.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "from itertools import combinations\n\ndef ans_count(num_list, num, W, ans):\n    combinations_list = list(combinations(num_list, num))\n    for combination in combinations_list:\n        s = sum(combination)\n        if s <= W:\n            ans.append(s)\n\n    return ans\n\n\nN, W = map(int, input().split())\nnum_map = map(int, input().split())\nnum_list = list(num_map)\nans = []\n\nif len(num_list) >= 1:\n    ans = ans_count(num_list, 1, W, ans)\nif len(num_list) >= 2:\n    ans = ans_count(num_list, 2, W, ans)\nif len(num_list) >= 3:\n    ans = ans_count(num_list, 3, W, ans)\n    \nnum_set = set(ans)\nprint(len(num_set))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom itertools import combinations\n\ndef ans_count(num_list, num, W, ans):\n    result = 0\n    combinations_list = list(combinations(num_list, num))\n    for combination in combinations_list:\n        # print(combination)\n        if sum(combination) < W:\n            ans.append(sum(combination))\n\n    return ans\n\n\nN,W = map(int,input().split())\nnum_map = map(int,input().split())\nnum_list = list(num_map)\nans = []\n\nif len(num_list) >= 1:\n    ans = ans_count(num_list,1,W,ans)\n    # print(str(1) + str(ans))\nif len(num_list) >= 2:\n    ans = ans_count(num_list,2,W,ans)\n    # print(str(2) + str(ans))\nif len(num_list) >= 3:\n    ans = ans_count(num_list,3,W,ans)\n    # print(str(3) + str(ans))\n    \nnum_set = set(ans)\nprint(len(num_set))\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n2 10\n1 3\nOutput:\n3\n\n# Example\nInput:\n2 1\n2 3\nOutput:\n0\n\n```\n"
+  }
+ ]
+}

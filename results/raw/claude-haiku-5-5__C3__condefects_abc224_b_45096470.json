@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc224_b/45096470",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 283,
+ "tokens_out": 1472,
+ "seconds": 10.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "H, W = map(int, input().split())\nA = [list(map(int, input().split())) for _ in range(H)]\n\nflag = True\n\nfor h in range(H):\n    for w in range(W):\n        for i in range(h+1, H):\n            for j in range(w+1, W):\n                if A[h][w] + A[i][j] > A[i][w] + A[h][j] : flag = False\n\nif flag : print(\"Yes\")\nelse : print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nH, W = map(int, input().split())\nA = [list(map(int, input().split())) for _ in range(H)]\n\nflag = True\n\nfor h in range(H):\n    for w in range(W):\n        for i in range(h+1, H):\n            for j in range(w+1, W):\n                if A[h][w] + A[i][j] < A[i][w] + A[h][j] : flag = False\n\nif flag : print(\"Yes\")\nelse : print(\"No\")\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 3\n2 1 4\n3 1 3\n6 4 1\nOutput:\nYes\n\n# Example\nInput:\n2 4\n4 3 2 1\n5 6 7 8\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

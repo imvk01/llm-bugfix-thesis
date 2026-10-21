@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc331_a/54744974",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 150,
+ "tokens_out": 108,
+ "seconds": 1.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "M,D = map(int,input().split())\ny,m,d = map(int,input().split())\n\nif d+1 > D:\n  d = 1\n  if m+1 > M:\n    m = 1\n    y = y+1\n  else:\n    m = m+1\nelse:\n  d = d+1\n\nprint(f\"{y} {m} {d}\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nM,D = map(int,input().split())\ny,m,d = map(int,input().split())\n\nif d+1 > D:\n  d = 1\n  if m+1 > M:\n    m = 1\n    y = y+1\n  else:\n    m = m+1\nelse:\n  d = d+1\n\nprint(f\"y m d\")\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc342_b/54862037",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 352,
+ "tokens_out": 594,
+ "seconds": 3.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N=int(input())\nP=list(map(int,input().split()))\npos=[0]*(N+1)\nfor idx,v in enumerate(P):\n\tpos[v]=idx\nQ=int(input())\nfor i in range(Q):\n\tA,B=map(int,input().split())\n\tif pos[A]<pos[B]:\n\t\tprint(A)\n\telse:\n\t\tprint(B)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN=int(input())\nP=list(map(int,input().split()))\nflg=[[False]*N for i in range(N)]\nfor i in range(1,N):\n\tfor j in range(i):\n\t\tflg[j][i]=True\nQ=int(input())\nfor i in range(Q):\n\tA,B=map(int,input().split())\n\tif flg[A-1][B-1]:\n\t\tprint(A)\n\telse:\n\t\tprint(B)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\n2 1 3\n3\n2 3\n1 2\n1 3\nOutput:\n2\n2\n1\n\n# Example\nInput:\n7\n3 7 2 1 6 5 4\n13\n2 3\n1 2\n1 3\n3 6\n3 7\n2 4\n3 7\n1 3\n4 7\n1 6\n2 4\n1 3\n1 3\nOutput:\n3\n2\n3\n3\n3\n2\n3\n3\n7\n1\n2\n3\n3\n\n```\n"
+  }
+ ]
+}

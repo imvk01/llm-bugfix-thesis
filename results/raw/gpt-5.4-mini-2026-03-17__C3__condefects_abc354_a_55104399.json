@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc354_a/55104399",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 113,
+ "tokens_out": 52,
+ "seconds": 1.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "h = int(input())\n\ncnt = 0\nplant = 0\nwhile plant <= h:\n    plant = plant + 2**cnt\n    cnt += 1\n\nprint(cnt)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nh = int(input())\n\ncnt = 0\nplant = 0\nwhile plant < h:\n    plant = plant + 2**cnt\n    cnt += 1\n\nprint(cnt)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n54\nOutput:\n6\n\n# Example\nInput:\n7\nOutput:\n4\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc303_c/46045444",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 458,
+ "tokens_out": 310,
+ "seconds": 3.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "# import math\n# import sys\n# sys.setrecursionlimit(10**9)\n# from itertools import permutations\n# from itertools import combinations\n# from functools import lru_cache\n# import heapq\n\n# DIV = 10**9+7\n\n#data(yyyy-mm-dd):\n#recursion\u4f7f\u3046\u6642\u306fCpython\u3067\u51fa\u3059\uff0e\u305d\u308c\u4ee5\u5916\u306f\u57fa\u672cPypy\ndef main():\n    n, m, hit_point, k = map(int, input().split())\n    s = list(input())\n    item = dict()\n    for i in range(m):\n        x, y = map(int, input().split())\n        item[(x, y)] = 0\n\n    x = 0\n    y = 0\n    for i in range(n):\n        char = s[i]\n        if char == \"R\":\n            x += 1\n        elif char == \"L\":\n            x -= 1\n        elif char == \"U\":\n            y += 1\n        elif char == \"D\":\n            y -= 1\n\n        hit_point -= 1\n        if hit_point < 0:\n            print(\"No\")\n            return\n\n        if (x, y) in item and hit_point < k:\n            if item[(x, y)] == 0:\n                hit_point = k\n                item[(x, y)] = 1\n\n    print(\"Yes\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n# import math\n# import sys\n# sys.setrecursionlimit(10**9)\n# from itertools import permutations\n# from itertools import combinations\n# from functools import lru_cache\n# import heapq\n\n# DIV = 10**9+7\n\n#data(yyyy-mm-dd):\n#recursion\u4f7f\u3046\u6642\u306fCpython\u3067\u51fa\u3059\uff0e\u305d\u308c\u4ee5\u5916\u306f\u57fa\u672cPypy\ndef main():\n    n,m,hit_point,k = map(int,input().split(\" \"))\n    s = list(input())\n    item = dict()\n    for i in range(m):\n        x,y = map(int,input().split(\" \"))\n        item[(x,y)] = m\n    \n    # print(item)\n    flag = True\n    x = 0\n    y = 0\n    for i in range(n):\n        # print(i,x,y,hit_point,item[x][y])\n        #\u79fb\u52d5\u7d4c\u8def\n        char = s[i]\n        if char == \"R\":\n            x += 1\n        elif char == \"L\":\n            x -= 1\n        elif char == \"U\":\n            y += 1\n        elif char == \"D\":\n            y -= 1\n        #\u79fb\u52d5\u3059\u308b\n        hit_point -= 1\n        if hit_point < 0:\n            print(\"No\")\n            return 1\n        if hit_point < k and (x,y) in item:\n            # print(\"recoverd\")\n            if item[(x,y)] > 0:\n                hit_point = k\n                item[(x,y)] -= 1\n    print(\"Yes\")\n    return 1\n\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 2 3 1\nRUDL\n-1 -1\n1 0\nOutput:\nYes\n\n# Example\nInput:\n5 2 1 5\nLDRLD\n0 0\n-1 -1\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/91",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 118,
+ "tokens_out": 92,
+ "seconds": 1.2,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def is_bored(S):\n    import re\n    sentences = re.split(r'[.?!]\\s*', S)\n    return sum(sentence.lstrip()[0:2] == 'I ' or sentence.lstrip() == 'I' for sentence in sentences)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef is_bored(S):\n    import re\n    sentences = re.split(r'[.?!]\\s*', S)\n    return sum(sentence[0:2] == ' I' for sentence in sentences)\n\n```\n"
+  }
+ ]
+}

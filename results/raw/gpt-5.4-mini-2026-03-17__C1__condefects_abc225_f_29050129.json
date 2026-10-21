@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc225_f/29050129",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 204,
+ "tokens_out": 121,
+ "seconds": 2.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N,K = map(int,input().split())\nS = [input() for _ in range(N)]\n\nimport functools\nS.sort(key=functools.cmp_to_key(lambda x,y:-1 if x+y>y+x else (1 if x+y<y+x else 0)))\n\ndp = ['|']*(K+1)\ndp[0]= ''\nfor i in range(N):\n\tfor k in range(min(i+1,K),0,-1):\n\t\tdp[k] = min(dp[k],S[i]+dp[k-1])\n\nprint(dp[K])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN,K = map(int,input().split())\nS = [input() for _ in range(N)]\n\nimport functools\nS.sort(key=functools.cmp_to_key(lambda x,y:-1 if x+y>y+x else 1))\n\ndp = ['|']*(K+1)\ndp[0]= ''\nfor i in range(N):\n\tfor k in range(min(i,K),0,-1):\n\t\tdp[k] = min(dp[k],S[i]+dp[k-1])\n\nprint(dp[K])\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 3\node\nzaaa\nr\natc\nOutput:\natcoder\n\n# Example\nInput:\n5 2\nz\nz\nzzz\nz\nzzzzzz\nOutput:\nzz\n\n```\n"
+  }
+ ]
+}

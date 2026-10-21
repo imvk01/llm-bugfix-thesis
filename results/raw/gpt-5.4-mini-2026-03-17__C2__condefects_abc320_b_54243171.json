@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc320_b/54243171",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 103,
+ "tokens_out": 90,
+ "seconds": 1.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "s = list(input())\nmax_len = 0\nfor i in range(len(s)):\n    for j in range(i + 1, len(s) + 1):\n        x = s[i:j]\n        x.reverse()\n        if s[i:j] == x and max_len < j - i:\n            max_len = j - i\nprint(\"{}\".format(max_len))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ns = list(input())\nmax = 0\nfor i in range(len(s)):\n    for j in range(i+1,len(s)):\n        x = s[i:j]\n        x.reverse()\n        if s[i:j]==x and max<j-i:\n            max = j-i\nprint(\"{}\".format(max))\n\n```\n"
+  }
+ ]
+}

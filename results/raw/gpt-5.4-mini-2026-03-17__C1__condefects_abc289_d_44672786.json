@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc289_d/44672786",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 287,
+ "tokens_out": 184,
+ "seconds": 3.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import bisect\nimport collections\nimport copy\nimport heapq\nimport itertools\nimport math\nimport string\nimport sys\ndef I(): return int(sys.stdin.readline().rstrip())\ndef LI(): return list(map(int, sys.stdin.readline().rstrip().split()))\ndef S(): return sys.stdin.readline().rstrip()\ndef LS(): return list(sys.stdin.readline().rstrip().split())\n\n\nn = I()\nA = LI()\nm = I()\nB = set(LI())\nx = I()\n\ndp = [False for _ in range(x+1)]\ndp[0] = True\n\nfor now in range(x+1):\n    if dp[now] and (now not in B):\n        for a in A:\n            if now + a < x+1:\n                dp[now+a] = True\nans = \"Yes\" if dp[x] else \"No\"\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport bisect\nimport collections\nimport copy\nimport heapq\nimport itertools\nimport math\nimport string\nimport sys\ndef I(): return int(sys.stdin.readline().rstrip())\ndef LI(): return list(map(int, sys.stdin.readline().rstrip().split()))\ndef S(): return sys.stdin.readline().rstrip()\ndef LS(): return list(sys.stdin.readline().rstrip().split())\n\n\nn = I()\nA = LI()\nm = I()\nB = set(LI())\nx = I()\n\ndp = [False for _ in range(x+1)]\ndp[0] = True\n\nfor now in range(x+1):\n    if now and (not now in B):\n        for a in A:\n            if now + a < x+1:\n                dp[now+a] = True\nans = \"Yes\" if dp[x] else \"No\"\nprint(ans)\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\n3 4 5\n4\n4 5 6 8\n15\nOutput:\nYes\n\n# Example\nInput:\n4\n2 3 4 5\n4\n3 4 5 6\n8\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

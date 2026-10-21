@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc232_e/46187377",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 456,
+ "tokens_out": 472,
+ "seconds": 11.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "h,w,k = map(int, input().split())\nx1,y1,x2,y2 = map(int, input().split())\nMOD = 998244353\n\ndp = [0 for _ in range(4)]\ndp[0] = 1\n\nfor _ in range(k):\n    \n    dp = [\n        dp[1]*(w-1) + dp[2]*(h-1),\n        dp[1]*(w-2) + dp[0] + dp[3]*(h-1),\n        dp[2]*(h-2) + dp[0] + dp[3]*(w-1),\n        dp[1] + dp[2] + dp[3]*(h+w-4),\n    ]\n    dp = [x%MOD for x in dp]\n\nif x1==x2 and y1==y2:\n    ans = dp[0]\nelif y1==y2:\n    ans = dp[2]\nelif x1==x2:\n    ans = dp[1]\nelse:\n    ans = dp[3]\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nh,w,k = map(int, input().split())\nx1,y1,x2,y2 = map(int, input().split())\nMOD = 998244353\n\ndp = [0 for _ in range(4)]\ndp[0] = 1\n\nfor _ in range(1):\n    \n    dp = [\n        dp[1]*(w-1) + dp[2]*(h-1),\n        dp[1]*(w-2) + dp[0] + dp[3]*(h-1),\n        dp[2]*(h-2) + dp[0] + dp[3]*(w-1),\n        dp[1] + dp[2] + dp[3]*(h+w-4),\n    ]\n    dp = [x%MOD for x in dp]\n\nif x1==x2 and y1==y2:\n    ans = dp[0]\nelif y1==y2:\n    ans = dp[2]\nelif x1==x2:\n    ans = dp[1]\nelse:\n    ans = dp[3]\nprint(ans)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n2 2 2\n1 2 2 1\nOutput:\n2\n\n# Example\nInput:\n1000000000 1000000000 1000000\n1000000000 1000000000 1000000000 1000000000\nOutput:\n24922282\n\n```\n"
+  }
+ ]
+}

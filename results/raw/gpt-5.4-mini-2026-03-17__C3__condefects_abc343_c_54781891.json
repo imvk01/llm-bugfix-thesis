@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc343_c/54781891",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 137,
+ "tokens_out": 77,
+ "seconds": 2.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "#1603\n\nN = int(input())\n\nA = []\n\nfor i in range(0, 10**6 + 1):\n    B = i**3\n    if B > N:\n        break\n    elif str(B) == str(B)[::-1]:\n        A.append(B)\n\nprint(max(A))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n#1603\n\nN = int(input())\n\nA = []\n\nfor i in range(0, 10**6+1):\n    B = i**3\n    if B >= N:\n        break\n    elif str(B) == str(B)[::-1]:\n        A.append(B)\n\nprint(max(A))\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n345\nOutput:\n343\n\n# Example\nInput:\n6\nOutput:\n1\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc249_c/45110623",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 184,
+ "tokens_out": 390,
+ "seconds": 8.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n,m=map(int,input().split())\ns=[input() for i in range(n)]\na=0\nfor i in range(1,(1<<n)):\n  c=[0]*26\n  for j in range(n):\n    if (i>>j)&1:\n      for k in range(26):\n        c[k]+=chr(k+ord(\"a\")) in s[j]\n  a=max(a,c.count(m))\nprint(a)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,m=map(int,input().split())\ns=[input() for i in range(n)]\na=0\nfor i in range(1,(1<<n)-1):\n  c=[0]*26\n  for j in range(n):\n    if (i>>j)&1:\n      for k in range(26):\n        c[k]+=chr(k+ord(\"a\")) in s[j]\n  a=max(a,c.count(m))\nprint(a)\n```\n"
+  }
+ ]
+}

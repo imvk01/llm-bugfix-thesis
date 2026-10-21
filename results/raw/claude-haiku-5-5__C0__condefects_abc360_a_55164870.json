@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc360_a/55164870",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 100,
+ "tokens_out": 51,
+ "seconds": 1.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "S = input()\nif S in ('RSM', 'RMS', 'SRM'):\n    print('Yes')\nelse:\n    print('No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS = input()\nif S == 'RSM' or 'RMS' or 'SRM':\n    print('Yes')\nelse:\n    print('No')\n```\n"
+  }
+ ]
+}

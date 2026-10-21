@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/19",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 148,
+ "tokens_out": 125,
+ "seconds": 1.5,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    value_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n    return ' '.join(sorted([x for x in numbers.split(' ') if x], key=lambda x: value_map[x]))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    value_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n    return ' '.join([x for x in numbers.split(' ') if x])\n\n```\n"
+  }
+ ]
+}

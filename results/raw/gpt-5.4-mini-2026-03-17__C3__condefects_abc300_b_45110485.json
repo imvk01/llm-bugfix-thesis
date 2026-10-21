@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc300_b/45110485",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 373,
+ "tokens_out": 280,
+ "seconds": 2.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def fprint(arys):\n    for i in range(len(arys)):\n        print(*arys[i])\n    print(\"-\"*len(arys)*5)\n    return\n\nh, w = map(int, input().split())\ntableA = [[] for i in range(h)]\ntableB = [[] for i in range(h)]\nmp1 = [[\"\"]*w for i in range(h)]\nmp2 = [[\"\"]*w for i in range(h)]\nfor i in range(h):\n    s = list(input())\n    tableA[i].extend(s)\nfor i in range(h):\n    s = list(input())\n    tableB[i].extend(s)\n\nif tableA == tableB:\n    print(\"Yes\")\n    exit()\n\nfor dy in range(h):\n    for dx in range(w):\n        if dy == 0 and dx == 0:\n            continue\n        for i in range(h):\n            for j in range(w):\n                k = (j-dx)%w\n                mp1[i][k] = tableA[i][j]\n        for j in range(w):\n            for i in range(h):\n                k = (i-dy)%h\n                mp2[k][j] = mp1[i][j]\n        if mp2 == tableB:\n            print(\"Yes\")\n            exit()\nelse:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef fprint(arys):\n    for i in range(len(arys)):\n        print(*arys[i])\n    print(\"-\"*len(arys)*5)\n    return\n\nh, w = map(int, input().split())\ntableA = [[] for i in range(h)]\ntableB = [[] for i in range(h)]\nmp1 = [[\"\"]*w for i in range(h)]\nmp2 = [[\"\"]*w for i in range(h)]\nfor i in range(h):\n    s = list(input())\n    tableA[i].extend(s)\nfor i in range(h):\n    s = list(input())\n    tableB[i].extend(s)\n\nfor dy in range(h):\n    for dx in range(w):\n        if dy == 0 and dx == 0:\n            continue\n        for i in range(h):\n            for j in range(w):\n                k = (j-dx)%w\n                mp1[i][k] = tableA[i][j]\n        for j in range(w):\n            for i in range(h):\n                k = (i-dy)%h\n                mp2[k][j] = mp1[i][j]\n        #print(dy, dx)\n        #fprint(mp2)\n        if mp2 == tableB:\n            print(\"Yes\")\n            exit()\nelse:\n    print(\"No\")\n\n\n\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 3\n..#\n...\n.#.\n...\n#..\n...\n.#.\n...\nOutput:\nYes\n\n# Example\nInput:\n3 2\n##\n##\n#.\n..\n#.\n#.\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

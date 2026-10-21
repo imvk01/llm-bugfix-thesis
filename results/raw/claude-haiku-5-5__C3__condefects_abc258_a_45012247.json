@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc258_a/45012247",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 138,
+ "tokens_out": 38,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "k = int(input())\nprint(f\"{21 + k // 60}:{k % 60:02d}\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nk = int(input())\nprint(f\"{21 + k // 60}:{k % 60}\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n63\nOutput:\n22:03\n\n# Example\nInput:\n45\nOutput:\n21:45\n\n```\n"
+  }
+ ]
+}

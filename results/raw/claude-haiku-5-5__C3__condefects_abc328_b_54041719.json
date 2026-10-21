@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc328_b/54041719",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 345,
+ "tokens_out": 205,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "INT =lambda: int(input())\nMI = lambda: map(int,input().split())\nMI_DEC = lambda: map(lambda x: int(x) -1, input().split())\nLI = lambda: list(map(int, input().split()))\ndef main() -> None:\n    n = INT()\n    s = LI()\n    count = 0\n    for m, di in enumerate(s, start=1):\n        for d in range(1, di + 1):\n            ss = set(str(m)).union(set(str(d)))\n            if  len(ss) == 1:\n                count += 1\n    print(count)\nif __name__ == '__main__':\n    main()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nINT =lambda: int(input())\nMI = lambda: map(int,input().split())\nMI_DEC = lambda: map(lambda x: int(x) -1, input().split())\nLI = lambda: list(map(int, input().split()))\ndef main() -> None:\n    n = INT()\n    s = LI()\n    count = 0\n    for m, di in enumerate(s, start=1):\n        for d in range(1, di):\n            ss = set(str(m)).union(set(str(d)))\n            if  len(ss) == 1:\n                count += 1\n    print(count)\nif __name__ == '__main__':\n    main()\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n12\n31 29 31 30 31 30 31 31 30 31 30 31\nOutput:\n13\n\n# Example\nInput:\n10\n10 1 2 3 4 5 6 7 8 100\nOutput:\n1\n\n```\n"
+  }
+ ]
+}

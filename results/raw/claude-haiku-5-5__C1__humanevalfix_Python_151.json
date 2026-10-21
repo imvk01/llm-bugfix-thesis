@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/151",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 326,
+ "tokens_out": 49,
+ "seconds": 1.0,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "def double_the_difference(lst):\n    return sum([i**2 for i in lst if i > 0 and i % 2 == 1])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef double_the_difference(lst):\n    return sum([i**2 for i in lst if i > 0 and \".\" not in str(i)])\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(double_the_difference):\n    # Check some simple cases\n    assert double_the_difference([1,3,2,0]) == 10 , \"This prints if this assert fails 1 (good for debugging!)\"\n    assert double_the_difference([-1,-2,0]) == 0 , \"This prints if this assert fails 2 (good for debugging!)\"\n    assert double_the_difference([9,-2]) == 81 , \"This prints if this assert fails 3 (good for debugging!)\"\n    assert double_the_difference([0]) == 0 , \"This prints if this assert fails 4 (good for debugging!)\"\ncheck(double_the_difference)\n```\n"
+  }
+ ]
+}

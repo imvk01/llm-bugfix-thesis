@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc358_a/55031522",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 168,
+ "tokens_out": 50,
+ "seconds": 1.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "S,T = input().split()\n\nif S == \"AtCoder\" and T == \"Land\":\n    print('Yes')\nelse:\n    print('No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS,T = list(input().split())\n\nif S == \"Atcoder\" and T == \"Land\":\n    print('Yes')\nelse:\n    print('No')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nAtCoder Land\nOutput:\nYes\n\n# Example\nInput:\nCodeQUEEN Land\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

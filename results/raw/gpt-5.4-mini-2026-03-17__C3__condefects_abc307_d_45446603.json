@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc307_d/45446603",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 233,
+ "tokens_out": 149,
+ "seconds": 2.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "#\u518d\u5e30\u306fCpython,\u305d\u306e\u4ed6\u306fpypy\nimport sys\nsys.setrecursionlimit(1000000)\nfrom collections import deque\nfrom collections import defaultdict\n\nn = int(input())\ns = str(input())\ns = list(s)\n\nsakuzyo = deque([])\nans = []\n\nfor i, mozi in enumerate(s):\n    if mozi == \"(\":\n        sakuzyo.append(len(ans))\n        ans.append(mozi)\n\n    elif mozi == \")\":\n        if sakuzyo:\n            del ans[sakuzyo.pop():]\n        else:\n            ans.append(mozi)\n    else:\n        ans.append(mozi)\n\nprint(\"\".join(ans))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n#\u518d\u5e30\u306fCpython,\u305d\u306e\u4ed6\u306fpypy\nimport sys\nsys.setrecursionlimit(1000000)\nfrom collections import deque\nfrom collections import defaultdict\n\nn = int(input())\ns = str(input())\ns = list(s)\n\nsakuzyo = deque([])\nans = []\n\nfor i,mozi in enumerate(s):\n    #print(sakuzyo)\n    if mozi == \"(\":\n        sakuzyo.append(i)\n        ans.append(mozi)\n\n    elif mozi == \")\":\n        if sakuzyo:\n\n            del ans[sakuzyo.pop():]\n\n        else:\n            ans.append(mozi)\n    else:\n        ans.append(mozi)\n\nprint(\"\".join(ans))\n\n\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n8\na(b(d))c\nOutput:\nac\n\n# Example\nInput:\n5\na(b)(\nOutput:\na(\n\n```\n"
+  }
+ ]
+}

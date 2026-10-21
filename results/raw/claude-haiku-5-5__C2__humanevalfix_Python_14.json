@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/14",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 116,
+ "tokens_out": 66,
+ "seconds": 2.0,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "from typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    result = []\n\n    for i in range(len(string)):\n        result.append(string[:i+1])\n    return result\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    result = []\n\n    for i in range(len(string)-1):\n        result.append(string[:i+1])\n    return result\n\n```\n"
+  }
+ ]
+}

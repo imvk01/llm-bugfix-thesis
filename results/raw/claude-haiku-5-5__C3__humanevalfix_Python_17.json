@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/17",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 232,
+ "tokens_out": 85,
+ "seconds": 1.2,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    note_map = {'o': 4, 'o|': 2, '.|': 1}\n    return [note_map[x] for x in music_string.split(' ') if x]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    note_map = {'o': 3, 'o|': 2, '.|': 1}\n    return [note_map[x] for x in music_string.split(' ') if x]\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(parse_music):\n    assert parse_music('o o| .| o| o| .| .| .| .| o o') == [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\ncheck(parse_music)\n```\n"
+  }
+ ]
+}

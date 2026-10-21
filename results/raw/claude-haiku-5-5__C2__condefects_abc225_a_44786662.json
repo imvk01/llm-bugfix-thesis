@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc225_a/44786662",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 178,
+ "tokens_out": 447,
+ "seconds": 2.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "S = input()\nif S[0]==S[1] and S[0]==S[2]:\n    print(\"1\")\nelif S[0]!=S[1] and S[0]==S[2]:\n    print(\"3\")\nelif S[0]==S[1] and S[0]!=S[2]:\n    print(\"3\")\nelif S[0]!=S[1] and S[0]!=S[2] and S[1]!=S[2]:\n    print(\"6\")\nelse:\n    print(\"3\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS = input()\nif S[0]==S[1] and S[0]==S[2]:\n    print(\"1\")\nelif S[0]!=S[1] and S[0]==S[2]:\n    print(\"3\")\nelif S[0]==S[1] and S[0]!=S[2]:\n    print(\"3\")\nelif S[0]!=S[1] and S[0]!=S[2]:\n    print(\"6\")\n\n```\n"
+  }
+ ]
+}

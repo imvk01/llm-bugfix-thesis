@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc251_b/44443990",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 256,
+ "tokens_out": 215,
+ "seconds": 5.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, w = map(int, input().split())\na = list(map(int, input().split()))\nsum_set = set()\n\n# 1\u500b\u306e\u548c\nfor x in a:\n    if x <= w:\n        sum_set.add(x)\n\n# 2\u500b\u306e\u548c\nfor i in range(0, n - 1):\n    for j in range(i + 1, n):\n        s = a[i] + a[j]\n        if s <= w:\n            sum_set.add(s)\n\n# 3\u500b\u306e\u548c\nfor i in range(0, n - 2):\n    for j in range(i + 1, n - 1):\n        for k in range(j + 1, n):\n            s = a[i] + a[j] + a[k]\n            if s <= w:\n                sum_set.add(s)\n\ncnt = 0\nfor i in range(1, w + 1):\n    if i in sum_set:\n        cnt += 1\n\nprint(cnt)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn, w = map(int, input().split())\na = list(map(int, input().split()))\nsum_set = set(a)\n\n#2\u500b\u306e\u548c\nfor i in range(0, n-1):\n    for j in range(i+1, n):\n        s = a[i] + a[j]\n        if s<=w:\n            sum_set.add(s)\n\n#3\u500b\u306e\u548c\nfor i in range(0, n-2):\n    for j in range(i+1, n-1):\n        for k in range(j+1, n):\n            s = a[i] + a[j] + a[k]\n            if s<=w:\n                sum_set.add(s)\n\ncnt = 0\nfor i in range(w):\n    if i in sum_set:\n        cnt+=1\n\nprint(cnt)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n2 10\n1 3\nOutput:\n3\n\n# Example\nInput:\n2 1\n2 3\nOutput:\n0\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "task": "condefects/abc307_d/45471496",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": false,
+ "rounds": 3,
+ "tokens_in": 1266,
+ "tokens_out": 378,
+ "seconds": 3.6,
+ "bug_type": "",
+ "feedback": "Test 8/48 failed.\nInput:\n6\na(b(c)\n\nExpected output:\na(b\n\nYour output:\na(\n\n",
+ "patch": "N = int(input())\nS = input()\n\nres = []\nstack = []\nfor s in S:\n    if s == \"(\":\n        stack.append(len(res))\n        res.append(s)\n    elif s == \")\":\n        if stack:\n            start = stack.pop()\n            res = res[:start]\n        else:\n            res.append(s)\n    else:\n        if not stack:\n            res.append(s)\n\nprint(\"\".join(res))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom collections import deque\nN = int(input())\nS = input()\n\nL = deque()\ntemp = []\nfor s in S:\n    if s != \"(\" and s != \")\":\n        temp.append(s)\n    elif s == \"(\":\n        if temp:\n            L.append(\"\".join(temp))\n        temp.clear()\n        temp.append(\"(\")\n    elif s == \")\":\n        if temp:\n            L.append(\"\".join(temp))\n            temp.clear()\n        if L and L[-1][0] == \"(\":\n            L.pop()\n        else:\n            L.append(\")\")\n\nif temp:\n    L.append(\"\".join(temp))\n\nprint(\"\".join(L))\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n8\na(b(d))c\nOutput:\nac\n\n# Example\nInput:\n5\na(b)(\nOutput:\na(\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nfrom collections import deque\n\nN = int(input())\nS = input()\n\nL = deque()\ntemp = []\nfor s in S:\n    if s != \"(\" and s != \")\":\n        temp.append(s)\n    elif s == \"(\":\n        if temp:\n            L.append(\"\".join(temp))\n        temp.clear()\n        L.append(\"(\")\n    elif s == \")\":\n        if temp:\n            L.append(\"\".join(temp))\n            temp.clear()\n        if L and L[-1] == \"(\":\n            L.pop()\n        else:\n            L.append(\")\")\n\nif temp:\n    L.append(\"\".join(temp))\n\nprint(\"\".join(L))\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/48 failed.\nInput:\n6\n(c)d)e\n\nExpected output:\nd)e\n\nYour output:\n(c)d)e\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nfrom collections import deque\nN = int(input())\nS = input()\n\nL = deque()\ntemp = []\ndepth = 0\n\nfor s in S:\n    if s == \"(\":\n        if depth == 0 and temp:\n            L.append(\"\".join(temp))\n            temp.clear()\n        depth += 1\n    elif s == \")\":\n        if depth > 0:\n            depth -= 1\n        else:\n            if temp:\n                L.append(\"\".join(temp))\n                temp.clear()\n            L.append(\")\")\n    else:\n        if depth == 0:\n            temp.append(s)\n\nif temp:\n    L.append(\"\".join(temp))\n\nprint(\"\".join(L))\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 8/48 failed.\nInput:\n6\na(b(c)\n\nExpected output:\na(b\n\nYour output:\na\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nN = int(input())\nS = input()\n\nres = []\nstack = []\nfor s in S:\n    if s == \"(\":\n        stack.append(len(res))\n        res.append(s)\n    elif s == \")\":\n        if stack:\n            start = stack.pop()\n            res = res[:start]\n        else:\n            res.append(s)\n    else:\n        if not stack:\n            res.append(s)\n\nprint(\"\".join(res))\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 8/48 failed.\nInput:\n6\na(b(c)\n\nExpected output:\na(b\n\nYour output:\na(\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

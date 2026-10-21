@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc257_b/45964870",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 373,
+ "tokens_out": 635,
+ "seconds": 5.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n,k,q=map(int,input().split())\na=list(map(int,input().split()))\nl=list(map(int,input().split()))\n\nmasu=[ 0 for _ in range(n)]\n\nfor i in range(k):\n    masu[a[i] -1] = 1\n\nfor i in range(q):\n    c=0\n    for j in range(n):\n        if masu[j] == 1:\n            c+=1\n\n        if c==l[i]:\n            if j+1>=n:\n                break\n\n            if masu[j+1]==0:\n                masu[j+1]=masu[j]\n                masu[j]=0\n            break\n\n\nfor i in range(n):\n    if masu[i] ==1:\n        print(i+1 , end=' ')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n\n\nn,k,q=map(int,input().split())\na=list(map(int,input().split()))\nl=list(map(int,input().split()))\n\nmasu=[ 0 for _ in range(n)]\n\nfor i in range(k):\n    masu[a[i] -1] = 1\n\nprint(masu)\n\nfor i in range(q):\n    c=0\n    for j in range(n):\n        if masu[j] == 1:\n            c+=1\n\n        if c==l[i]:\n            if j+1>=n:\n                continue \n\n            if masu[j+1]==0:\n                masu[j+1]=masu[j]\n                masu[j]=0\n                continue\n\n\nfor i in range(n):\n    if masu[i] ==1:\n        print(i+1 , end=' ')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5 3 5\n1 3 4\n3 3 1 1 2\nOutput:\n2 4 5\n\n# Example\nInput:\n2 2 2\n1 2\n1 2\nOutput:\n1 2\n\n```\n"
+  }
+ ]
+}

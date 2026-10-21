@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/0",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 110,
+ "tokens_out": 79,
+ "seconds": 1.4,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n\n    return False\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = elem - elem2\n                if distance < threshold:\n                    return True\n\n    return False\n\n```\n"
+  }
+ ]
+}

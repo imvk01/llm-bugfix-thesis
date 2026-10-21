@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc261_a/45791113",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 134,
+ "tokens_out": 116,
+ "seconds": 2.6,
+ "bug_type": "",
+ "feedback": "Test 2/11 failed.\nInput:\n0 1 4 5\n\nExpected output:\n0\n\nYour output:\n\n",
+ "patch": "L1, R1, L2, R2 = map(int, input().split())\nif L1 <= L2 <= R1 <= R2:\n    print(R1 - L2)\nelif L2 <= L1 <= R2 <= R1:\n    print(R2 - L1)\nelif L2 <= L1 <= R1 <= R2:\n    print(R1 - L1)\nelif L1 <= L2 <= R2 <= R1:\n    print(R2 - L2)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nL1,R1,L2,R2 = map(int,input().split())\nif L1 <= L2 <= R1 <= R2:\n    print(R1-L2)\nelif L2 <= L1 <= R2 <= R1:\n    print(R2-L1)\nelif L2 <= L1 <= R1 <= R2:\n    print(R1-L1)\nelif L1 <= L2 <= R2 <= R1:\n    print(R2-L2)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nL1, R1, L2, R2 = map(int, input().split())\nif L1 <= L2 <= R1 <= R2:\n    print(R1 - L2)\nelif L2 <= L1 <= R2 <= R1:\n    print(R2 - L1)\nelif L2 <= L1 <= R1 <= R2:\n    print(R1 - L1)\nelif L1 <= L2 <= R2 <= R1:\n    print(R2 - L2)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/11 failed.\nInput:\n0 1 4 5\n\nExpected output:\n0\n\nYour output:\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

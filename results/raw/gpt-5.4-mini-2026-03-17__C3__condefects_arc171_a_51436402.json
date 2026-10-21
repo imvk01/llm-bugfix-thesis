@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc171_a/51436402",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 272,
+ "tokens_out": 172,
+ "seconds": 3.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "T = int(input())\nfor _ in range(T):\n    N, A, B = map(int, input().split())\n    if N < A:\n        print(\"No\")\n        continue\n    if N // 2 >= A:\n        tate = (N - 2 * A + 1) // 2 + A\n        yoko = N - A\n        if tate * yoko >= B:\n            print(\"Yes\")\n        else:\n            print(\"No\")\n    else:\n        yoko = N - A\n        A -= N // 2\n        tate = N // 2 - A + (N % 2)\n        if tate * yoko >= B:\n            print(\"Yes\")\n        else:\n            print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nT = int(input())\nfor _ in range(T):\n    N, A, B = map(int,input().split())\n    if N < A:\n        print(\"No\")\n        continue\n    if N//2 >= A:\n        tate = (N - 2*A + 1)//2 + A\n        yoko = N - A\n        if tate*yoko >= B:\n            print(\"Yes\")\n        else:\n            print(\"No\")\n    else:\n        yoko = N - A\n        A -= N // 2\n        tate = N // 2 - A\n        if tate*yoko >= B:\n            print(\"Yes\")\n        else:\n            print(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n8\n5 2 3\n6 5 8\n3 2 2\n11 67 40\n26 22 16\n95 91 31\n80 46 56\n998 2 44353\nOutput:\nYes\nNo\nNo\nNo\nYes\nNo\nYes\nYes\n\n```\n"
+  }
+ ]
+}

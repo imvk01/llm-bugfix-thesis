@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc324_b/54903435",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 114,
+ "tokens_out": 66,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\n\nwhile n % 3 == 0:\n    n //= 3\n\nwhile n % 2 == 0:\n    n //= 2\n\nprint(\"Yes\" if n == 1 else \"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\n\nwhile n % 3 == 0:\n    n //= 3\n\nwhile n % 2 == 0:\n    n //= 2\n\nprint(\"Yes\" if n == 0 else \"No\")\n\n```\n"
+  }
+ ]
+}

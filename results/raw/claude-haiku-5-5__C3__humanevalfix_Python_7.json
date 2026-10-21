@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/7",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 218,
+ "tokens_out": 57,
+ "seconds": 1.0,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    return [x for x in strings if substring in x]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    return [x for x in strings if x in substring]\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(filter_by_substring):\n    assert filter_by_substring([], 'a') == []\n    assert filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a') == ['abc', 'bacd', 'array']\ncheck(filter_by_substring)\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc359_c/55043442",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 203,
+ "tokens_out": 159,
+ "seconds": 2.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "Sx, Sy = map(int, input().split())\nTx, Ty = map(int, input().split())\n\nif (Sx + Sy) % 2 == 1: \n  Sx -= 1\nif (Tx + Ty) % 2 == 1: \n  Tx -= 1  \n\nx = abs(Sx - Tx) \ny = abs(Sy - Ty)\n\nif y >= x:\n  print(y)\nelse:\n  print(y + (x - y) // 2)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n\nSx, Sy = map(int, input().split())\nTx, Ty = map(int, input().split())\n\nif (Sx + Sy) % 2 == 1: \n  Sx -= 1\nif (Tx + Ty) % 2 == 1: \n  Tx -= 1  \n\nx = abs(Sx - Tx) \ny = abs(Sy - Ty)\n\nif y >= x:\n  print(y)\nelse:\n  print(y + x // 2)\n\n\n\n\n```\n"
+  }
+ ]
+}

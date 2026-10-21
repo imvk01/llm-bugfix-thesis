@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc271_a/46000119",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 154,
+ "tokens_out": 136,
+ "seconds": 1.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "a = int(input())\nb = format(a,\"X\")\nb = str(b)\n\nif a < 16:\n  b = \"0\"+ b\n  \nprint(b)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\na = int(input())\nb = format(a,\"x\")\nb = str(b)\n\nif a < 16:\n  b = \"0\"+ b\n  \nprint(b)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n99\nOutput:\n63\n\n# Example\nInput:\n12\nOutput:\n0C\n\n```\n"
+  }
+ ]
+}

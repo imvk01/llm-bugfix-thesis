@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc280_c/45722893",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 193,
+ "tokens_out": 493,
+ "seconds": 4.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "S = list(input())\nT = list(input())\nfor i in range(len(T)):\n    if i == len(T)-1:\n        ans = i+1\n        break\n    if S[i] != T[i]:\n        ans = i+1\n        break\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS = list(input())\nT = list(input())\nfor i in range(len(T)):\n    if i == len(T)-1:\n        ans = i\n        break\n    if S[i] != T[i]:\n        ans = i+1\n        break\nprint(ans)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\natcoder\natcorder\nOutput:\n5\n\n# Example\nInput:\nmillion\nmilllion\nOutput:\n5\n\n```\n"
+  }
+ ]
+}

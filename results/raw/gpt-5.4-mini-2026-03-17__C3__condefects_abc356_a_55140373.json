@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc356_a/55140373",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 146,
+ "tokens_out": 54,
+ "seconds": 1.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N, L, R = list(map(int, input().split()))\nA = list(range(1, N + 1))\nL -= 1\nA[L:R] = A[L:R][::-1]\nprint(*A)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n\nN, L, R = list(map(int, input().split()))\nA = list(range(1, N+1))\nL-=1\n\nA[L:R] = A[L:R][::-1]\nprint(A)\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5 2 3\nOutput:\n1 3 2 4 5\n\n# Example\nInput:\n7 1 1\nOutput:\n1 2 3 4 5 6 7\n\n```\n"
+  }
+ ]
+}

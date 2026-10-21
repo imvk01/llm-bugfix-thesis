@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/128",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 275,
+ "tokens_out": 211,
+ "seconds": 1.6,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def prod_signs(arr):\n    if not arr: return None\n    prod = 0 if 0 in arr else (-1) ** len(list(filter(lambda x: x < 0, arr)))\n    return prod * sum([abs(i) for i in arr])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef prod_signs(arr):\n    if not arr: return None\n    prod = 0 if 0 in arr else (-1) ** 2 * len(list(filter(lambda x: x < 0, arr)))\n    return prod * sum([abs(i) for i in arr])\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(prod_signs):\n    # Check some simple cases\n    assert True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert prod_signs([1, 2, 2, -4]) == -9\n    assert prod_signs([0, 1]) == 0\n    assert prod_signs([]) == None\ncheck(prod_signs)\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "task": "humanevalfix/Python/46",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 500,
+ "tokens_out": 176,
+ "seconds": 2.6,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def fib4(n: int):\n    results = [0, 0, 2, 0]\n    if n < 4:\n        return results[n]\n\n    for _ in range(4, n + 1):\n        results.append(results[-1] + results[-2] + results[-3] + results[-4])\n        results.pop(0)\n\n    return results[-1]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef fib4(n: int):\n    results = [0, 0, 2, 0]\n    if n < 4:\n        return results[n]\n\n    for _ in range(4, n + 1):\n        results.append(results[-1] + results[-2] + results[-3] + results[-4])\n        results.pop(0)\n\n    return results[-2]\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef fib4(n: int):\n    results = [0, 0, 0, 2]\n    if n < 4:\n        return results[n]\n\n    for _ in range(4, n + 1):\n        results.append(results[-1] + results[-2] + results[-3] + results[-4])\n        results.pop(0)\n\n    return results[-1]\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTraceback (most recent call last):\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp_alvq4zm/solution.py\", line 25, in <module>\n    check(fib4)\n    ~~~~~^^^^^^\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp_alvq4zm/solution.py\", line 21, in check\n    assert fib4(8) == 28\n           ^^^^^^^^^^^^^\nAssertionError\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

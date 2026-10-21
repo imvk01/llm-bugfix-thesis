@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/23",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 138,
+ "tokens_out": 27,
+ "seconds": 0.8,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def strlen(string: str) -> int:\n    return len(string)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef strlen(string: str) -> int:\n    return len(string) - 1\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(strlen):\n    assert strlen('') == 0\n    assert strlen('abc') == 3\ncheck(strlen)\n```\n"
+  }
+ ]
+}

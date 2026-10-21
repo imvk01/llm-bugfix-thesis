@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc299_c/45797933",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 284,
+ "tokens_out": 235,
+ "seconds": 1.5,
+ "bug_type": "",
+ "feedback": "Test 6/29 failed.\nInput:\n2\n-o\n\nExpected output:\n1\n\nYour output:\n-1\n\n",
+ "patch": "N=int(input())\nS=input()\n\nans=0\nflg=False\ntmp=0\nfor i in range(N):\n    if flg:\n        if S[i]==\"o\":\n            tmp+=1\n        else:\n            ans=max(ans,tmp)\n            tmp=0\n    else:\n        if S[i]==\"-\":\n            flg=True\n\nflg=False\ntmp=0\nfor i in range(N-1,-1,-1):\n    if flg:\n        if S[i]==\"o\":\n            tmp+=1\n        else:\n            ans=max(ans,tmp)\n            tmp=0\n    else:\n        if S[i]==\"-\":\n            flg=True\n\nif ans==0:\n    print(-1)\nelse:\n    print(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN=int(input())\nS=input()\n\nans=0\nflg=False\ntmp=0\nfor i in range(N):\n    if flg:\n        if S[i]==\"o\":\n            tmp+=1\n        else:\n            ans=max(ans,tmp)\n            tmp=0\n    else:\n        if S[i]==\"-\":\n            flg=True\n\nflg=False\ntmp=0\nfor i in range(N-1,-1,-1):\n    if flg:\n        if S[i]==\"o\":\n            tmp+=1\n        else:\n            ans=max(ans,tmp)\n            tmp=0\n    else:\n        if S[i]==\"-\":\n            flg=True     \n\nif ans==0:\n    print(-1)\nelse:\n    print(ans)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nN=int(input())\nS=input()\n\nans=0\nflg=False\ntmp=0\nfor i in range(N):\n    if flg:\n        if S[i]==\"o\":\n            tmp+=1\n        else:\n            ans=max(ans,tmp)\n            tmp=0\n    else:\n        if S[i]==\"-\":\n            flg=True\n\nflg=False\ntmp=0\nfor i in range(N-1,-1,-1):\n    if flg:\n        if S[i]==\"o\":\n            tmp+=1\n        else:\n            ans=max(ans,tmp)\n            tmp=0\n    else:\n        if S[i]==\"-\":\n            flg=True\n\nif ans==0:\n    print(-1)\nelse:\n    print(ans)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 6/29 failed.\nInput:\n2\n-o\n\nExpected output:\n1\n\nYour output:\n-1\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

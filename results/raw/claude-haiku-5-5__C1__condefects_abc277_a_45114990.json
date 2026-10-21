@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc277_a/45114990",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 163,
+ "tokens_out": 176,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, x = map(int, input().split())\np = list(map(int, input().split()))\nprint(p.index(x) + 1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn, x = map(int, input().split())\np = list(map(int, input().split()))\nprint(p.index(x))\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 3\n2 3 1 4\nOutput:\n2\n\n# Example\nInput:\n5 2\n3 5 1 4 2\nOutput:\n5\n\n```\n"
+  }
+ ]
+}

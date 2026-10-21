@@ -1,0 +1,44 @@
+{
+ "task": "condefects/abc239_a/45807134",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": false,
+ "rounds": 3,
+ "tokens_in": 468,
+ "tokens_out": 100,
+ "seconds": 2.9,
+ "bug_type": "",
+ "feedback": "Test 1/10 failed.\nInput:\n100000\n\nExpected output:\n1135781.669160055\n\nYour output:\n6450.0\n\n",
+ "patch": "H = int(input())\nprint((H * (12800000 + H)) / 2 / 100000000)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nH = int(input())\nprint((H*(12800000+H))*0.5)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nH = int(input())\nprint((H * (12800000 + H)) / 2)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/10 failed.\nInput:\n100000\n\nExpected output:\n1135781.669160055\n\nYour output:\n645000000000.0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nH = int(input())\nprint((H * (12800000 + H)) / 12800000)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/10 failed.\nInput:\n100000\n\nExpected output:\n1135781.669160055\n\nYour output:\n100781.25\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nH = int(input())\nprint((H * (12800000 + H)) / 2 / 100000000)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/10 failed.\nInput:\n100000\n\nExpected output:\n1135781.669160055\n\nYour output:\n6450.0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

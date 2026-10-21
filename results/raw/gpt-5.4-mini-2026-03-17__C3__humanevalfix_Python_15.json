@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/15",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 118,
+ "tokens_out": 41,
+ "seconds": 0.8,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def string_sequence(n: int) -> str:\n    return ' '.join([str(x) for x in range(n + 1)])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef string_sequence(n: int) -> str:\n    return ' '.join([str(x) for x in range(n)])\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(string_sequence):\n    assert string_sequence(0) == '0'\n    assert string_sequence(5) == '0 1 2 3 4 5'\ncheck(string_sequence)\n```\n"
+  }
+ ]
+}

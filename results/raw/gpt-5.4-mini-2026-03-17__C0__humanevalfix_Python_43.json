@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/43",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 86,
+ "tokens_out": 63,
+ "seconds": 1.1,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def pairs_sum_to_zero(l):\n    for i, l1 in enumerate(l):\n        for j in range(i + 1, len(l)):\n            if l1 + l[j] == 0:\n                return True\n    return False\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef pairs_sum_to_zero(l):\n    for i, l1 in enumerate(l):\n        for j in range(i, len(l)):\n            if l1 + l[j] == 0:\n                return True\n    return False\n\n```\n"
+  }
+ ]
+}

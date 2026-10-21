@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc310_b/45953433",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 239,
+ "tokens_out": 603,
+ "seconds": 3.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N, M = map(int, input().split())\nI = [list(map(int, input().split())) for _ in range(N)]\n\nfor i in range(N):\n    for j in range(N):\n        if i == j:\n            continue\n        if I[i][0] >= I[j][0]:\n            fj = set(I[j][2:])\n            fi = set(I[i][2:])\n            if len((fj | fi)) == len(fj):\n                if I[i][0] > I[j][0] or len(fj) - len(fi) > 0:\n                    print('Yes')\n                    exit()\nprint('No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN, M = map(int, input().split())\nI = [list(map(int, input().split())) for _ in range(N)]\n\nfor i in range(N):\n    for j in range(N):\n        if i == j:\n            continue\n        if I[i][0] >= I[j][0]:\n            fj = set(I[j][2:])\n            fi = set(I[i][2:])\n            if len((fj | fi)) == len(fj):\n                if I[i][0] > I[j][0] or len((fj | fi)) - len(fj) > 0:\n                    print('Yes')\n                    exit()\nprint('No')\n```\n"
+  }
+ ]
+}

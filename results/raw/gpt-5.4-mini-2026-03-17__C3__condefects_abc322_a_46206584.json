@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc322_a/46206584",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 169,
+ "tokens_out": 94,
+ "seconds": 1.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nS = list(input())\ncount = 0\ncheck = False\n\nfor i in range(len(S)-2):\n  count += 1\n  if S[i] == \"A\" and S[i+1] == \"B\" and S[i+2] == \"C\":\n    check = True\n    break\n\nif check == True:\n  print(count)\nelse:\n  print(-1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nS = list(input())\ncount = 0\ncheck = False\n\nfor i in range(len(S)-2):\n  count += 1\n  if S[i] == \"A\" and S[i+1] == \"B\" and S[i+2] == \"C\":\n    check == True\n    break\n\nif check == True:\n  print(count)\nelse:\n  print(-1)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n8\nABABCABC\nOutput:\n3\n\n# Example\nInput:\n3\nACB\nOutput:\n-1\n\n```\n"
+  }
+ ]
+}

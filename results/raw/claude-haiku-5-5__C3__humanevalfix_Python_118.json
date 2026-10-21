@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/118",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 333,
+ "tokens_out": 298,
+ "seconds": 1.9,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def get_closest_vowel(word):\n    if len(word) < 3:\n        return \"\"\n\n    vowels = {\"a\", \"e\", \"i\", \"o\", \"u\", \"A\", \"E\", \"O\", \"U\", \"I\"}\n    for i in range(len(word)-2, 0, -1):\n        if word[i] in vowels:\n            if (word[i+1] not in vowels) and (word[i-1] not in vowels):\n                return word[i]\n    return \"\"\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef get_closest_vowel(word):\n    if len(word) < 3:\n        return \" \"\n\n    vowels = {\"a\", \"e\", \"i\", \"o\", \"u\", \"A\", \"E\", 'O', 'U', 'I'}\n    for i in range(len(word)-2, 0, -1):\n        if word[i] in vowels:\n            if (word[i+1] not in vowels) and (word[i-1] not in vowels):\n                return word[i]\n    return \" \"\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(get_closest_vowel):\n    # Check some simple cases\n    assert get_closest_vowel(\"yogurt\") == \"u\"\n    assert get_closest_vowel(\"FULL\") == \"U\"\n    assert get_closest_vowel(\"ab\") == \"\"\n    assert get_closest_vowel(\"quick\") == \"\"\ncheck(get_closest_vowel)\n```\n"
+  }
+ ]
+}

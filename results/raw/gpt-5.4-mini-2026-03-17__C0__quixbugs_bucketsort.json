@@ -1,0 +1,20 @@
+{
+ "task": "quixbugs/bucketsort",
+ "dataset": "quixbugs",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 165,
+ "tokens_out": 140,
+ "seconds": 4.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def bucketsort(arr, k):\n    counts = [0] * k\n    for x in arr:\n        counts[x] += 1\n\n    sorted_arr = []\n    for i, count in enumerate(counts):\n        sorted_arr.extend([i] * count)\n\n    return sorted_arr\n\n\n\n\"\"\"\nBucket Sort\n\n\nInput:\n    arr: A list of small ints\n    k: Upper bound of the size of the ints in arr (not inclusive)\n\nPrecondition:\n    all(isinstance(x, int) and 0 <= x < k for x in arr)\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef bucketsort(arr, k):\n    counts = [0] * k\n    for x in arr:\n        counts[x] += 1\n\n    sorted_arr = []\n    for i, count in enumerate(arr):\n        sorted_arr.extend([i] * count)\n\n    return sorted_arr\n\n\n\n\"\"\"\nBucket Sort\n\n\nInput:\n    arr: A list of small ints\n    k: Upper bound of the size of the ints in arr (not inclusive)\n\nPrecondition:\n    all(isinstance(x, int) and 0 <= x < k for x in arr)\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n\n```\n"
+  }
+ ]
+}

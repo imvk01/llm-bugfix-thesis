@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc145_b/41219575",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 129,
+ "tokens_out": 541,
+ "seconds": 3.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N,A,B=map(int,input().split())\n\nif A<=B:\n    print(max(N-A+1,0))\n    exit()\n\nanswer=B*(N//A-1)\nanswer+=min(N%A+1,B)\n\nprint(max(answer,0))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN,A,B=map(int,input().split())\n\nif A<=B:\n    print(max(N-A+1,0))\n    exit()\n\nanswer=B*(N//A-1)\nanswer+=min(N%A+1,B)\n\nprint(answer)\n```\n"
+  }
+ ]
+}

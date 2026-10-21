@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc294_b/46002739",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 230,
+ "tokens_out": 182,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "Test 1/13 failed.\nInput:\n2 3\n0 1 2\n0 0 3\n\nExpected output:\n.AB\n..C\n\nYour output:\n. A B\n. . C\n\n",
+ "patch": "H,W = map(int,input().split())\nA = [[int(i) for i in input().split()]for j in range(H)]\nans = [[\".\" for w in range(W)] for h in range(H)]\n\nfor i in range(H):\n    for j in range(W):\n        if A[i][j] == 0:\n            continue\n        ans[i][j] = chr(64 + A[i][j])\n\nfor i in range(H):\n    for j in range(W):\n        if W - 1 == j:\n            print(ans[i][j])\n        else:\n            print(ans[i][j],end=\" \")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nH,W = map(int,input().split())\nA = [[int(i) for i in input().split()]for j in range(H)]\nans = [[\".\" for h in range(W)] for w in range(H)]\n\nfor i in range(H):\n    for j in range(W):\n        if A[i][j] == 0:\n            continue\n        ans[i][j] = chr(64 + A[i][j])\n\nfor i in range(H):\n    for j in range(W):\n        if W - 1 == j:\n            print(ans[i][j])\n        else:\n            print(ans[i][j],end=\" \")\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nH,W = map(int,input().split())\nA = [[int(i) for i in input().split()]for j in range(H)]\nans = [[\".\" for w in range(W)] for h in range(H)]\n\nfor i in range(H):\n    for j in range(W):\n        if A[i][j] == 0:\n            continue\n        ans[i][j] = chr(64 + A[i][j])\n\nfor i in range(H):\n    for j in range(W):\n        if W - 1 == j:\n            print(ans[i][j])\n        else:\n            print(ans[i][j],end=\" \")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/13 failed.\nInput:\n2 3\n0 1 2\n0 0 3\n\nExpected output:\n.AB\n..C\n\nYour output:\n. A B\n. . C\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc230_a/44828138",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 475,
+ "tokens_out": 118,
+ "seconds": 2.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\n\nif N >= 42:\n    print(f\"AGC{N + 1:03}\")\nelse:\n    print('AGC' + f\"{N:03}\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\n\nif N >= 42:\n    print(f\"AGC{N + 1:03}\")\nelse:\n    print('AGC' + '0' + str(N))\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n42\nOutput:\nAGC043\n\n# Example\nInput:\n19\nOutput:\nAGC019\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nN = int(input())\n\nif N >= 42:\n    print(f\"AGC{N + 1:03}\")\nelse:\n    print('AGC' + '0' + str(N))\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/11 failed.\nInput:\n1\n\nExpected output:\nAGC001\n\nYour output:\nAGC01\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

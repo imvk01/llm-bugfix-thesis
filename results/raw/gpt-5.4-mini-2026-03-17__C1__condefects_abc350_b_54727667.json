@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc350_b/54727667",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 164,
+ "tokens_out": 73,
+ "seconds": 1.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, q = map(int, input().split())\nT = list(map(int, input().split()))\nhanuke = [0] * (n + 1)\n\nfor t in T:\n    hanuke[t - 1] ^= 1\n\nprint(n - hanuke.count(1))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn, q = map(int,input().split())\nT = list(map(int,input().split()))\nhanuke = [0] * (n + 1)\n\nfor t in T:\n  hanuke[t] ^= 1\n\nprint(n - hanuke.count(1))\nprint(hanuke)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n30 6\n2 9 18 27 18 9\nOutput:\n28\n\n# Example\nInput:\n1 7\n1 1 1 1 1 1 1\nOutput:\n0\n\n```\n"
+  }
+ ]
+}

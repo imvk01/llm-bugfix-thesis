@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/51",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 109,
+ "tokens_out": 55,
+ "seconds": 1.2,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def remove_vowels(text):\n    return \"\".join([s for s in text if s.lower() not in [\"a\", \"e\", \"i\", \"o\", \"u\"]])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef remove_vowels(text):\n    return \"\".join([s for s in text if s.lower() not in [\"a\", \"e\", \"i\", \"o\", \"u\", \"w\", \"y\"]])\n\n```\n"
+  }
+ ]
+}

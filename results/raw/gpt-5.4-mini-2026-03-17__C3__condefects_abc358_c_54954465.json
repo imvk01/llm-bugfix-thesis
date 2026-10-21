@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc358_c/54954465",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 241,
+ "tokens_out": 163,
+ "seconds": 1.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "from itertools import combinations\n\nN, M = list(map(int, input().split()))\nflavors_of_stands = []\nfor _ in range(N):\n    s = int(\"\".join(map(lambda x: '1' if x == 'o' else '0', input().strip())), base=2)\n    flavors_of_stands.append(s)\ntotal = 2 ** M - 1\n\nfor i in range(1, N + 1):\n    all_cases = combinations(range(N), i)\n    for case in all_cases:\n        cur_ans = 0\n        for idx in case:\n            cur_ans |= flavors_of_stands[idx]\n        if cur_ans == total:\n            print(len(case))\n            exit(0)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom itertools import combinations\n\nN, M = list(map(int, input().split()))\nflavors_of_stands = []\nfor _ in range(N):\n    s = int(\"\".join(list(map(lambda x: '1' if x == 'o' else '0', input()))), base=2)\n    flavors_of_stands.append(s)\ntotal = 2 ** M - 1\nfor i in range(1, N):\n    all_cases = combinations(range(N), i)\n    for case in all_cases:\n        cur_ans = 0\n        for idx in case:\n            cur_ans |= flavors_of_stands[idx]\n        if cur_ans == total:\n            print(len(case))\n            exit(0)\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 5\noooxx\nxooox\nxxooo\nOutput:\n2\n\n# Example\nInput:\n3 2\noo\nox\nxo\nOutput:\n1\n\n```\n"
+  }
+ ]
+}

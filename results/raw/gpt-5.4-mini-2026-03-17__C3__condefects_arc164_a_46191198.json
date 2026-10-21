@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc164_a/46191198",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 180,
+ "tokens_out": 89,
+ "seconds": 3.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "t = int(input())\nfor _ in range(t):\n    n, k = map(int, input().split())\n    l = 0\n    while n > 0:\n        l += n % 3\n        n //= 3\n    if k >= l and (k - l) % 2 == 0:\n        print(\"Yes\")\n    else:\n        print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nt = int(input())\nfor i in range(t):\n    n, k = map(int, input().split())\n    l = 0\n    for i in range(12):\n        l += (n // 3**i) % 3\n    if k >= l and (k - l) % 2 == 0:\n        print(\"Yes\")\n    else:\n        print(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\n5 3\n17 2\n163 79\n1000000000000000000 1000000000000000000\nOutput:\nYes\nNo\nYes\nYes\n\n```\n"
+  }
+ ]
+}

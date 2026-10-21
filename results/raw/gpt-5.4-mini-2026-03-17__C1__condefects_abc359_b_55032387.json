@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc359_b/55032387",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 138,
+ "tokens_out": 62,
+ "seconds": 1.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nA = input().split()\ncount = 0\nfor i in range(2 * N - 2):\n  if A[i] == A[i + 2]:\n    count += 1\nprint(count)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nA = input()\ncount = 0\nfor i in range(2*N-2):\n  if A[i] == A[i+2]:\n    count += 1\nprint(count)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\n1 2 1 3 2 3\nOutput:\n2\n\n# Example\nInput:\n2\n1 1 2 2\nOutput:\n0\n\n```\n"
+  }
+ ]
+}

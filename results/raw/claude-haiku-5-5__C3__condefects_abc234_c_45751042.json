@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc234_c/45751042",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 137,
+ "tokens_out": 167,
+ "seconds": 2.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n=int(input())\ns=bin(n).replace('0b','').replace('1','2')\nprint(s)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn=11\ns=bin(n).replace('0b','').replace('1','2')\nprint(s)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\nOutput:\n22\n\n# Example\nInput:\n11\nOutput:\n2022\n\n```\n"
+  }
+ ]
+}

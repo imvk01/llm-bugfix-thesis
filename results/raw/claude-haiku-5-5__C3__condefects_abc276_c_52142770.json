@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc276_c/52142770",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 309,
+ "tokens_out": 1137,
+ "seconds": 5.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\nP = list(map(int,input().split()))\n\nl = n - 2\nr = n - 1\n\nwhile P[l] < P[r] :\n  l -= 1\n  r -= 1\n\nr = n - 1\n\nwhile P[l] < P[r] :\n  r -= 1\n  \nP[l] , P[r] = P[r] , P[l]\n\nL = P[: l + 1]\nR = P[l + 1 :]\n\nR = sorted(R , reverse = True)\n\nprint(*(L + R))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\nP = list(map(int,input().split()))\n\nl = n - 2\nr = n - 1\n\nwhile P[l] < P[r] :\n  l -= 1\n  r -= 1\n\nr = n - 1\n\nwhile P[l] < P[r] :\n  r -= 1\n  \nP[l] , P[r] = P[r] , P[l]\n\nL = P[: l + 1]\nR = P[r - 1 :]\n\nR = sorted(R , reverse = True)\n\nprint(*(L + R))\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\n3 1 2\nOutput:\n2 3 1\n\n# Example\nInput:\n10\n9 8 6 5 10 3 1 2 4 7\nOutput:\n9 8 6 5 10 2 7 4 3 1\n\n```\n"
+  }
+ ]
+}

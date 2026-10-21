@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc239_c/46171405",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 787,
+ "tokens_out": 377,
+ "seconds": 4.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "p, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (2, 4, 10, 16, 18, 20):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\np, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (2, 4, 10, 16, 20):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n0 0 3 3\nOutput:\nYes\n\n# Example\nInput:\n0 1 2 3\nOutput:\nNo\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug is in the set of allowed squared distances. The check should match the problem's condition. Looking at the examples: (0,0) to (3,3) has squared distance 18, expected \"Yes\"; (0,1) to (2,3) has squared distance 8, expected \"No\". The set (2, 4, 10, 16, 20) does not include 18, so the first example fails. The valid set of squared distances for a knight-like or chessboard-adjacent condition here is the one including 18, so the tuple should contain 18 rather than 10 (and the rest kept consistent with the intended values of 2, 4, 16, 18, 20).\n\n```python\np, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (2, 4, 16, 18, 20):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 9/20 failed.\nInput:\n-6884882 649878191 -6884885 649878190\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

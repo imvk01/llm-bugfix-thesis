@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc332_a/54647006",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 163,
+ "tokens_out": 67,
+ "seconds": 2.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, s, k = map(int, input().split())\ntotal = 0\nfor i in range(n):\n    p, q = map(int, input().split())\n    total += p * q\n\nif s <= total:\n    print(total)\nelse:\n    print(total + k)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,s,k=map(int, input().split())\nsum=0\nfor i in range(n):\n  p,q=map(int, input().split())\n  sum+=p*q\n\nif s<sum:\n  print(sum)\nelse:\n  print(sum+k)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n2 2000 500\n1000 1\n100 6\nOutput:\n2100\n\n# Example\nInput:\n3 2000 500\n1000 1\n100 6\n5000 1\nOutput:\n6600\n\n```\n"
+  }
+ ]
+}

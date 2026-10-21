@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc308_a/46023709",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 1077,
+ "tokens_out": 580,
+ "seconds": 4.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "S=list(map(int,input().split()))\ncheck=\"True\"\ncheck_num=0\nfor i in range (len(S)):\n    if check_num<=S[i] and 100<=S[i]<=675 and S[i]%25==0:\n        check_num=S[i]\n    else:\n        check=\"False\"\nif check==\"True\":\n    print(\"Yes\")\nelse:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS=list(map(int,input().split()))\ncheck_S=sorted(S)\ncheck=\"True\"\ncheck_num=0\nfor i in range (len(S)):\n    if check_num<S[i] and 100<=S[i]<=675 and S[i]%25==0:\n        check_num=S[i]\n    else:\n        check=\"False\"\nif check==\"True\":\n    print(\"Yes\")\nelse:\n    print(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n125 175 250 300 400 525 600 650\nOutput:\nYes\n\n# Example\nInput:\n100 250 300 400 325 575 625 675\nOutput:\nNo\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug is in the `check_num` update logic: `check_num` should track the previous value, and the condition checks `check_num<S[i]`, which is fine, but the real issue is that `check_num` starts at 0 and the condition is correct only if the input is strictly increasing. Looking at the second example, 325 comes after 400, so the sequence is not increasing, and the expected output is \"No\". The code already handles that via `check_num<S[i]`. However, the `check` flag is compared as a string, which works. Tracing the first example: all values are in range, divisible by 25, and strictly increasing, so \"Yes\" is printed. The second example: 400 then 325 fails `check_num<S[i]`, so \"No\" is printed. So the code logic is consistent with the examples, but the \"else\" branch never resets `check`-independent state correctly, and the strict-increase check should be sorted-order check. The bug is that the `check_S` variable is computed but never used; the intended check is whether `S` equals its sorted version.\n\n```python\nS=list(map(int,input().split()))\ncheck_S=sorted(S)\ncheck=\"True\"\ncheck_num=0\nfor i in range (len(S)):\n    if check_num<S[i] and 100<=S[i]<=675 and S[i]%25==0:\n        check_num=S[i]\n    else:\n        check=\"False\"\nif check==\"True\" and S==check_S:\n    print(\"Yes\")\nelse:\n    print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 11/20 failed.\nInput:\n275 275 300 325 325 575 625 675\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/97",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 285,
+ "tokens_out": 165,
+ "seconds": 1.7,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def multiply(a, b):\n    return abs(a % 10) * abs(b % 10)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef multiply(a, b):\n    return abs(a % 10) * abs(b % 10) * a * b\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(multiply):\n    # Check some simple cases\n    assert multiply(148, 412) == 16, \"First test error: \" + str(multiply(148, 412))                    \n    assert multiply(19, 28) == 72, \"Second test error: \" + str(multiply(19, 28))           \n    assert multiply(2020, 1851) == 0, \"Third test error: \" + str(multiply(2020, 1851))\n    assert multiply(14,-15) == 20, \"Fourth test error: \" + str(multiply(14,-15))      \ncheck(multiply)\n```\n"
+  }
+ ]
+}

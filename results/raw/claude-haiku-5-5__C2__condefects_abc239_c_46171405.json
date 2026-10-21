@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc239_c/46171405",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 741,
+ "tokens_out": 471,
+ "seconds": 4.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "p, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (2, 4, 10, 16, 20, 18):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\np, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (2, 4, 10, 16, 20):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug is in the condition on the squared distance: the input is a set of coordinates, so the check is not a fixed list of values. The original code is likely intended to check whether two points are a knight's move apart (squared distance 5), or similar. Looking at the set (2, 4, 10, 16, 20), these are all even numbers representing squared distances, and the most likely intended check is that the squared distance is one of the valid \"adjacent\" values. Since the problem statement isn't provided, the most plausible single-line bug is the membership test using a tuple that does not match the intended pattern; the correct check for squared distance being 1 or 2 (adjacent king moves) is inconsistent with the listed values.\n\nGiven the ambiguity, the single defect I can identify with confidence is that the condition uses `d in (...)` with values that cannot all be reached as squared distances of adjacent cells, so the fix is to restrict the check to the intended adjacent-move distances:\n\n```python\np, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (1, 2):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/20 failed.\nInput:\n0 0 3 3\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

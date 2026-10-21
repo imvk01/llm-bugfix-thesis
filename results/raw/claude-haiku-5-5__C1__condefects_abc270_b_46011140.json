@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc270_b/46011140",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 378,
+ "tokens_out": 1030,
+ "seconds": 5.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "INT = lambda : int(input())\nMI = lambda : map(int, input().split())\nMI_DEC = lambda : map(lambda x : int(x)-1, input().split())\nLI = lambda : list(map(int, input().split()))\nLI_DEC = lambda : list(map(lambda x : int(x)-1, input().split()))\nINF = float('inf')\n\nX, Y, Z = MI()\n\nif X * Y > 0:\n    if abs(X) < abs(Y):\n        print(abs(X))\n        exit(0)\n\n    elif Z * Y < 0:\n        print(abs(X) + 2 * abs(Z))\n        exit(0)\n\n    elif abs(Y) < abs(Z):\n        print(-1)\n        exit(0)\n\n    else:\n        print(abs(X))\n        \nelse:\n    print(abs(X))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nINT = lambda : int(input())\nMI = lambda : map(int, input().split())\nMI_DEC = lambda : map(lambda x : int(x)-1, input().split())\nLI = lambda : list(map(int, input().split()))\nLI_DEC = lambda : list(map(lambda x : int(x)-1, input().split()))\nINF = float('inf')\n\nX, Y, Z = MI()\n\nif X * Y > 0:\n    if abs(X) < abs(Y):\n        print(abs(X))\n        exit(0)\n\n    elif Z * Y < 0:\n        print(abs(X) + 2 * abs(Z))\n        exit(0)\n\n    elif Y < Z:\n        print(-1)\n        exit(0)\n\n    else:\n        print(abs(X))\n        \nelse:\n    print(abs(X))\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n10 -10 1\nOutput:\n10\n\n# Example\nInput:\n20 10 -10\nOutput:\n40\n\n```\n"
+  }
+ ]
+}

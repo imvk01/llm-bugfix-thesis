@@ -1,0 +1,20 @@
+{
+ "task": "condefects/agc062_a/43015792",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 209,
+ "tokens_out": 265,
+ "seconds": 2.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import sys\n\nread = sys.stdin.read\nreadline = sys.stdin.readline\nreadlines = sys.stdin.readlines\n\n\nT = int(readline())\n\nfor _ in range(T):\n    N = int(readline())\n    S = readline().rstrip()\n\n    if not 'B' in S:\n        print('A')\n        continue\n\n    index_ = S.index('B')\n    if S == 'A' * index_ + 'B' * (N - index_):\n        print('B')\n    else:\n        print('A')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport sys\n\nread = sys.stdin.read\nreadline = sys.stdin.readline\nreadlines = sys.stdin.readlines\n\n\nT = int(readline())\n\nfor _ in range(T):\n    N = int(readline())\n    S = readline().rstrip()\n\n    if not 'B' in S:\n        print('A')\n        continue\n\n    index_ = S.index('B')\n    if S == 'A' * index_ and 'B' * (N - index_):\n        print('B')\n    else:\n        print('A')\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc297_a/46009520",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 534,
+ "tokens_out": 200,
+ "seconds": 2.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, d = map(int, input().split())\nl = list(map(int, input().split()))\ns = 0\nh = 0\n\nfor i in range(n - 1):\n    s = l[i + 1] - l[i]\n    if s <= d:\n        print(l[i + 1])\n        h += 1\n        break\n\nif h == 0:\n    print(\"-1\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,d = map(int,input().split())\nl = []\nl =list(map(int,input().split()))\ns = 0\nh = 0\n\nfor i in range(n-1):\n  s = l[i+1]-l[i]\n  if s < d:\n    print(l[i+1])\n    h += 1\n    break\n\nif h == 0:\n  print(\"-1\")\n    \n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 500\n300 900 1300 1700\nOutput:\n1300\n\n# Example\nInput:\n5 99\n100 200 300 400 500\nOutput:\n-1\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn, d = map(int, input().split())\nl = list(map(int, input().split()))\ns = 0\nh = 0\n\nfor i in range(n - 1):\n    s = l[i + 1] - l[i]\n    if s > d:\n        print(l[i + 1])\n        h += 1\n        break\n\nif h == 0:\n    print(\"-1\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/15 failed.\nInput:\n4 500\n300 900 1300 1700\n\nExpected output:\n1300\n\nYour output:\n900\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc300_e/45250612",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 407,
+ "tokens_out": 394,
+ "seconds": 2.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\ncnt = [0] * 3\ndiv = [2, 3, 5]\n\nfor i in range(3):\n    x = div[i]\n    while True:\n        if N % x:\n            break\n        cnt[i] += 1\n        N //= x\n\nif N > 1:\n    print(0)\nelse:\n    a, b, c = cnt\n    dp = [[[0] * (c + 1) for j in range(b + 1)] for i in range(a + 1)]\n    mod = 998244353\n    dp[0][0][0] = 1\n    inv = pow(5, mod - 2, mod)\n\n    for i in range(a + 1):\n        for j in range(b + 1):\n            for k in range(c + 1):\n                dp[i][j][k] %= mod\n                if i + 1 <= a:\n                    dp[i + 1][j][k] += dp[i][j][k] * inv % mod\n                if j + 1 <= b:\n                    dp[i][j + 1][k] += dp[i][j][k] * inv % mod\n                if i + 2 <= a:\n                    dp[i + 2][j][k] += dp[i][j][k] * inv % mod\n                if k + 1 <= c:\n                    dp[i][j][k + 1] += dp[i][j][k] * inv % mod\n                if i + 1 <= a and j + 1 <= b:\n                    dp[i + 1][j + 1][k] += dp[i][j][k] * inv % mod\n\n    print(dp[a][b][c] % mod)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN=int(input())\ncnt=[0]*3\ndiv=[2,3,5]\nfor i in range(3):\n    x=div[i]\n    while True:\n        if N%x:\n            break\n        cnt[i]+=1\n        N//=x\nif N>1:\n    print(0)\n    \nelse:\n    a,b,c=cnt\n    dp=[[[0]*(c+1) for j in range(b+1)] for i in range(a+1)]\n    mod=998244353\n    dp[0][0][0]=1\n    inv=pow(5,mod-2,mod)\n    for i in range(a+1):\n        for j in range(b+1):\n            for k in range(c+1):\n                dp[i][j][k]%=mod\n                if i+1<=a:\n                    dp[i+1][j][k]+=dp[i][j][k]*inv%mod\n                if j+1<=b:\n                    dp[i][j+1][k]+=dp[i][j][k]*inv%mod\n                if i+2<=a:\n                    dp[i+2][j][k]+=dp[i][j][k]*inv%mod\n                if k+1<=c:\n                    dp[i][j][k+1]=dp[i][j][k]*inv%mod\n                if i+1<=a and j+1<=b:\n                    dp[i+1][j+1][k]+=dp[i][j][k]*inv%mod\n    print(dp[a][b][c])\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n6\nOutput:\n239578645\n\n# Example\nInput:\n7\nOutput:\n0\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/agc061_a/38921956",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 362,
+ "tokens_out": 801,
+ "seconds": 4.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def ans(n,k,bit):\n  b=1<<bit\n  if n&b==0: return ans(n,k,bit-1)\n  if n==b:\n    if k%2==0: return k-1\n    else: return k+1\n  elif n==b+1:\n    if k==1: return 2\n    elif k==n-1: return n\n    elif k%2==1: return k-2\n    else: return k+2\n  else:\n    if k<=n-b: return ans(n-b,k,bit-1)\n    elif k>=b+1: return ans(n-b,k-b,bit-1)+b\n    else: return k\n    \nT=int(input())\nfor _ in range(T):\n  N,K=map(int,input().split())\n  print(ans(N,K,60))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef ans(n,k,bit):\n  b=1<<bit\n  if n&b==0: return ans(n,k,bit-1)\n  if n==b:\n    if k%2==0: return k-1\n    else: return k+1\n  elif n==b+1:\n    if k==1: return 2\n    elif k==n-1: return n\n    elif k%2==1: return k-2\n    else: return k+2\n  else:\n    if k<=n-b: return ans(n-b,k,bit-1)\n    elif k>=b+1: return ans(n-b,k,bit-1)+b\n    else: return k\n    \nT=int(input())\nfor _ in range(T):\n  N,K=map(int,input().split())\n  print(ans(N,K,60))\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n7\n2 1\n2 2\n5 1\n5 2\n5 3\n5 4\n5 5\nOutput:\n2\n1\n2\n4\n1\n5\n3\n\n```\n"
+  }
+ ]
+}

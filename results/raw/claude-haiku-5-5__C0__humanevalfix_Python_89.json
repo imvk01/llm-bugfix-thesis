@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/89",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 144,
+ "tokens_out": 96,
+ "seconds": 1.1,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def encrypt(s):\n    d = 'abcdefghijklmnopqrstuvwxyz'\n    out = ''\n    for c in s:\n        if c in d:\n            out += d[(d.index(c)+2*2) % 26]\n        else:\n            out += c\n    return out\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef encrypt(s):\n    d = 'abcdefghijklmnopqrstuvwxyz'\n    out = ''\n    for c in s:\n        if c in d:\n            out += d[(d.index(c)+2*2) % 24]\n        else:\n            out += c\n    return out\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/76",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 436,
+ "tokens_out": 242,
+ "seconds": 2.0,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "def is_simple_power(x, n):\n    if (n == 1): \n        return (x == 1) \n    power = 1\n    while (power < x): \n        power = power * n \n    return (power == x) \n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef is_simple_power(x, n):\n    if (n == 1): \n        return (x == 1) \n    power = 1\n    while (n < x): \n        power = power * n \n    return (power == x) \n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(is_simple_power):\n    # Check some simple cases\n    assert is_simple_power(1, 4)== True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert is_simple_power(2, 2)==True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert is_simple_power(8, 2)==True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert is_simple_power(3, 2)==False, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert is_simple_power(3, 1)==False, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert is_simple_power(5, 3)==False, \"This prints if this assert fails 1 (good for debugging!)\"\n    # Check some edge cases that are easy to work out by hand.\ncheck(is_simple_power)\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/102",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 192,
+ "tokens_out": 64,
+ "seconds": 1.0,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "def choose_num(x, y):\n    if x > y:\n        return -1\n    if y % 2 == 0:\n        return y\n    if x == y:\n        return -1\n    return y - 1\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef choose_num(x, y):\n    if x > y:\n        return -1\n    if y % 2 == 0:\n        return y\n    if x == y:\n        return -1\n    return x - 1\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(choose_num):\n    # Check some simple cases\n    assert choose_num(12, 15) == 14\n    assert choose_num(13, 12) == -1\ncheck(choose_num)\n```\n"
+  }
+ ]
+}

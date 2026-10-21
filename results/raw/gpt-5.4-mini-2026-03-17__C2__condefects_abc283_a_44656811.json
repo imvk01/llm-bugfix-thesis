@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc283_a/44656811",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 194,
+ "tokens_out": 52,
+ "seconds": 1.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "A, B = map(int, input().split())\nprint(A ** B)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nA, B = map(int, input().split())\nprint(A^B)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nA, B = map(int, input().split())\nprint(A & B)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/10 failed.\nInput:\n4 3\n\nExpected output:\n64\n\nYour output:\n0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

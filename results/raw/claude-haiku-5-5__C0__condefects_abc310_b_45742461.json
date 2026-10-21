@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc310_b/45742461",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 223,
+ "tokens_out": 470,
+ "seconds": 3.0,
+ "bug_type": "",
+ "feedback": "Test 2/19 failed.\nInput:\n4 4\n3 1 1\n3 1 2\n3 1 2\n4 2 2 3\n\nExpected output:\nNo\n\nYour output:\nYes\n\n",
+ "patch": "n,m=map(int,input().split())\ns=[]\nfor i in range(n):\n  p,c,*f=map(int,input().split())\n  s.append([p,c,f])\nfor i in range(n):\n  for j in range(n):\n    if i!=j and s[j][0]>=s[i][1] and set(s[j][2])>=set(s[i][2]) \\\n            and (s[i][0]>s[j][0] or set(s[j][2])-set(s[i][2])):\n      print(\"Yes\")\n      exit()\nprint(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,m=map(int,input().split())\ns=[]\nfor i in range(n):\n  p,c,*f=map(int,input().split())\n  s.append([p,c,f])\nfor i in range(n):\n  for j in range(n):\n    if i!=j and s[i][0]>=s[j][1] and set(s[j][2])>=set(s[i][2]) \\\n            and (s[i][0]>s[j][0] or set(s[j][2])-set(s[i][2])):\n      print(\"Yes\")\n      exit()\nprint(\"No\")\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "Looking at the code, the bug is in the comparison `s[i][0]>=s[j][1]`: the loop is checking whether product i's price is at least product j's cost, but the logic is inverted for the dominance check. The intended condition (based on the surrounding logic, where j must be able to replace i by costing no more and offering at least the features, with a strict improvement) should use `s[j][1]` compared against `s[i][1]`, i.e., `s[j][1] <= s[i][1]` ... but the minimal single-token bug is the price-vs-cost comparison in the first clause. The original problem is a \"can someone sell better\" check where product i is dominated: j must satisfy `s[j][0]>=s[i][1]` (price of j at least cost of i) and feature superset, with strict improvement in price or features.\n\nSo the bug is that the first condition uses `s[i][0]` where it should use `s[j][0]`.\n\n```python\nn,m=map(int,input().split())\ns=[]\nfor i in range(n):\n  p,c,*f=map(int,input().split())\n  s.append([p,c,f])\nfor i in range(n):\n  for j in range(n):\n    if i!=j and s[j][0]>=s[i][1] and set(s[j][2])>=set(s[i][2]) \\\n            and (s[i][0]>s[j][0] or set(s[j][2])-set(s[i][2])):\n      print(\"Yes\")\n      exit()\nprint(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/19 failed.\nInput:\n4 4\n3 1 1\n3 1 2\n3 1 2\n4 2 2 3\n\nExpected output:\nNo\n\nYour output:\nYes\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

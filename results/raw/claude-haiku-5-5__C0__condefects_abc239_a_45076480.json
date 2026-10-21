@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc239_a/45076480",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 85,
+ "tokens_out": 37,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "h=int(input())\na=(h*(12800000+h))**(1/2)\nprint(a)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nh=int(input())\na=(h*(12800000+h))**(1//2)\nprint(a)\n```\n"
+  }
+ ]
+}

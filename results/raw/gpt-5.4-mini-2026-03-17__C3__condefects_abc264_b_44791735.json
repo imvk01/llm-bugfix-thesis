@@ -1,0 +1,44 @@
+{
+ "task": "condefects/abc264_b/44791735",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": false,
+ "rounds": 3,
+ "tokens_in": 675,
+ "tokens_out": 144,
+ "seconds": 3.6,
+ "bug_type": "",
+ "feedback": "Test 11/17 failed.\nInput:\n10 15\n\nExpected output:\nblack\n\nYour output:\nwhite\n\n",
+ "patch": "R, C = map(int, input().split())\nans = 'black' if (R % 2 == 1 and C % 2 == 1) else 'white'\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nR,C = map(int,input().split())\nt = min(R,C)\nans = 'white'\nif t % 2 == 1:\n  ans = 'black'\nprint(ans)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 5\nOutput:\nblack\n\n# Example\nInput:\n4 5\nOutput:\nwhite\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nR, C = map(int, input().split())\nt = max(R, C)\nans = 'white'\nif t % 2 == 1:\n    ans = 'black'\nprint(ans)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 17/17 failed.\nInput:\n4 5\n\nExpected output:\nwhite\n\nYour output:\nblack\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nR, C = map(int, input().split())\nt = min(R, C)\nans = 'white'\nif t % 2 == 1:\n    ans = 'black'\nprint(ans)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 7/17 failed.\nInput:\n14 7\n\nExpected output:\nwhite\n\nYour output:\nblack\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nR, C = map(int, input().split())\nans = 'black' if (R % 2 == 1 and C % 2 == 1) else 'white'\nprint(ans)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 11/17 failed.\nInput:\n10 15\n\nExpected output:\nblack\n\nYour output:\nwhite\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

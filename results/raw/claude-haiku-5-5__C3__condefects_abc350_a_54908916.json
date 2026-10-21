@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc350_a/54908916",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 648,
+ "tokens_out": 303,
+ "seconds": 3.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "s=input()\nt=int(s[3:])\nif t==0 or t==316 or t>349:\n    print(\"No\")\nelse:\n    print(\"Yes\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ns=input()\nt=int(s[3:])\nif t==316 or t>349:\n    print(\"No\")\nelse:\n    print(\"Yes\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nABC349\nOutput:\nYes\n\n# Example\nInput:\nABC350\nOutput:\nNo\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug is the condition `t==316`, which should be `t<316`. The intended logic is: contest numbers from 001 to 315 are \"Yes\", 316 to 349 are \"No\"... let me check against the examples: ABC349 \u2192 Yes, ABC350 \u2192 No. So the valid range is up to 349 inclusive, and 350 and above are \"No\". The condition `t==316` incorrectly rejects 316 only, so it should be `t<316` for a range check instead... but the examples show 349 is Yes and 350 is No, meaning the \"No\" condition should be `t>349` alone, with `t==316` being the erroneous extra clause.\n\n```python\ns=input()\nt=int(s[3:])\nif t>349:\n    print(\"No\")\nelse:\n    print(\"Yes\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/10 failed.\nInput:\nABC000\n\nExpected output:\nNo\n\nYour output:\nYes\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

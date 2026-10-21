@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc352_a/54864046",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 188,
+ "tokens_out": 131,
+ "seconds": 1.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N, X, Y, Z = map(int, input().split())\n\nstart = min(X, Y)\nend = max(X, Y)\n\nresult = \"No\"\nif start <= Z and end >= Z:\n    result = \"Yes\"\n\nprint(result)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN, X, Y, Z = input().split()\n\nstart = min(X, Y)\nend = max(X, Y)\n\nresult = \"No\"\nif start <= Z and end >= Z:\n    result = \"Yes\"\n\nprint(result)\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n7 6 1 3\nOutput:\nYes\n\n# Example\nInput:\n10 3 2 9\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

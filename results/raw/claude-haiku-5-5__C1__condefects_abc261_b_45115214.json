@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc261_b/45115214",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 320,
+ "tokens_out": 654,
+ "seconds": 6.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nA = [list(input()) for _ in range(N)]\ncount = 0\nfor i in range(N):\n  for k in range(N):\n    if (i == k) and (A[i][k] == '-') :\n      count += 1\n    if (i != k) and (A[i][k] == 'W') and (A[k][i] == 'L'):\n      count += 1\n    if (i != k) and (A[k][i] == 'W') and (A[i][k] == 'L'):\n      count += 1\n    if (i != k) and (A[i][k] == 'D') and (A[k][i] == 'D'):\n      count += 1\nif count == N**2:\n  print(\"correct\")\nelse:\n  print(\"incorrect\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nA = [list(input()) for _ in range(N)]\ncount = 0\nfor i in range(N):\n  for k in range(N):\n    if (i == k) and (A[i][k] == '-') :\n      count += 1\n    if (i != k) and (A[i][k] == 'W') and (A[k][i] == 'L'):\n      count += 1\n    if (i != k) and (A[k][i] == 'W') and (A[i][k] == 'L'):\n      count += 1\nif count == N**2:\n  print(\"correct\")\nelse:\n  print(\"incorrect\")\n  \n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\n-WWW\nL-DD\nLD-W\nLDW-\nOutput:\nincorrect\n\n# Example\nInput:\n2\n-D\nD-\nOutput:\ncorrect\n\n```\n"
+  }
+ ]
+}

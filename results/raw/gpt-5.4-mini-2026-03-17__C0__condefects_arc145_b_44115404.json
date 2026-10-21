@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc145_b/44115404",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 93,
+ "tokens_out": 61,
+ "seconds": 1.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, a, b = map(int, input().split())\n\n\ndef f(x):\n    return x // a * min(a, b) + min(x % a, b - 1)\n\n\nprint(max(f(n) - f(a - 1), 0))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn, a, b = map(int, input().split())\n\n\ndef f(x):\n    return x // a * min(a, b) + min(n % a, b - 1)\n\n\nprint(max(f(n) - f(a - 1), 0))\n\n```\n"
+  }
+ ]
+}

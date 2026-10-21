@@ -1,0 +1,28 @@
+{
+ "task": "humanevalfix/Python/66",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 371,
+ "tokens_out": 82,
+ "seconds": 2.0,
+ "bug_type": "function misuse",
+ "feedback": "",
+ "patch": "def digitSum(s):\n    if s == \"\":\n        return 0\n    return sum(ord(char) if char.isupper() else 0 for char in s)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef digitSum(s):\n    if s == \"\": return 0\n    return sum(ord(char) if char.islower() else 0 for char in s)\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef digitSum(s):\n    if s == \"\": return 0\n    return sum(int(char) if char.isdigit() else 0 for char in s)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTraceback (most recent call last):\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpl3pp3pwe/solution.py\", line 23, in <module>\n    check(digitSum)\n    ~~~~~^^^^^^^^^^\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpl3pp3pwe/solution.py\", line 12, in check\n    assert digitSum(\"abAB\") == 131, \"Error\"\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Error\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

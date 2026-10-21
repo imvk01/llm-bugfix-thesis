@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc297_a/45496094",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 324,
+ "tokens_out": 140,
+ "seconds": 2.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, d = map(int, input().split())\nt = list(map(int, input().split()))\nfor i in range(n - 1):\n    if t[i + 1] - t[i] <= d:\n        print(t[i + 1])\n        break\nelse:\n    print(-1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,d=map(int,input().split())\nt=list(map(int,input().split()))\nfor i in range(n-1):\n  if t[i+1]-t[i]<=d:\n    print(t[i])\n    break\nelse:\n  print(-1)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn, d = map(int, input().split())\nt = list(map(int, input().split()))\nfor i in range(n - 1):\n    if t[i + 1] - t[i] < d:\n        print(t[i + 1])\n        break\nelse:\n    print(-1)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/15 failed.\nInput:\n4 500\n100 600 1100 1600\n\nExpected output:\n600\n\nYour output:\n-1\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

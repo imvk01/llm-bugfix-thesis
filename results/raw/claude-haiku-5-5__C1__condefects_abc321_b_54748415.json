@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc321_b/54748415",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 227,
+ "tokens_out": 817,
+ "seconds": 5.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n,x = map(int, input().split())\nalist = list(map(int, input().split()))\ns = sum(alist)\nmx = max(alist)\nmn = min(alist)\nfor i in range(101):\n    if s + i - min(mn, i) - max(mx, i) >= x:\n        print(i)\n        exit()\nprint(-1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,x = map(int, input().split())\nalist = list(map(int, input().split()))\ns = sum(alist)\nmx = max(alist)\nmn = min(alist)\nfor i in range(100):\n    if s + i - min(mn, i) - max(mx, i) >= x:\n        print(i)\n        exit()\nprint(-1)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5 180\n40 60 80 50\nOutput:\n70\n\n# Example\nInput:\n3 100\n100 100\nOutput:\n0\n\n```\n"
+  }
+ ]
+}

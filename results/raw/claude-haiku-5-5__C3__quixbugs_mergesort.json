@@ -1,0 +1,28 @@
+{
+ "task": "quixbugs/mergesort",
+ "dataset": "quixbugs",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 1875,
+ "tokens_out": 675,
+ "seconds": 4.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def mergesort(arr):\n    def merge(left, right):\n        result = []\n        i = 0\n        j = 0\n        while i < len(left) and j < len(right):\n            if left[i] <= right[j]:\n                result.append(left[i])\n                i += 1\n            else:\n                result.append(right[j])\n                j += 1\n        result.extend(left[i:])\n        result.extend(right[j:])\n        return result\n\n    if len(arr) <= 1:\n        return arr\n    else:\n        middle = len(arr) // 2\n        left = mergesort(arr[:middle])\n        right = mergesort(arr[middle:])\n        return merge(left, right)\n\n\n\n\"\"\"\nMerge Sort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n\ndef mergesort(arr):\n    def merge(left, right):\n        result = []\n        i = 0\n        j = 0\n        while i < len(left) and j < len(right):\n            if left[i] <= right[j]:\n                result.append(left[i])\n                i += 1\n            else:\n                result.append(right[j])\n                j += 1\n        result.extend(left[i:] or right[j:])\n        return result\n\n    if len(arr) == 0:\n        return arr\n    else:\n        middle = len(arr) // 2\n        left = mergesort(arr[:middle])\n        right = mergesort(arr[middle:])\n        return merge(left, right)\n\n\n\n\"\"\"\nMerge Sort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n\n```\n\nThe correct code must satisfy these examples:\n```python\nmergesort(*[[]]) == []\nmergesort(*[[1, 2, 6, 72, 7, 33, 4]]) == [1, 2, 4, 6, 7, 33, 72]\nmergesort(*[[3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3]]) == [1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 8, 9, 9, 9]\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug is in the merge step: `left[i:] or right[j:]` picks only one remainder. If `left[i:]` is non-empty, the remaining elements of `right` are dropped. The fix is to extend with both remainders.\n\n```python\n\ndef mergesort(arr):\n    def merge(left, right):\n        result = []\n        i = 0\n        j = 0\n        while i < len(left) and j < len(right):\n            if left[i] <= right[j]:\n                result.append(left[i])\n                i += 1\n            else:\n                result.append(right[j])\n                j += 1\n        result.extend(left[i:])\n        result.extend(right[j:])\n        return result\n\n    if len(arr) == 0:\n        return arr\n    else:\n        middle = len(arr) // 2\n        left = mergesort(arr[:middle])\n        right = mergesort(arr[middle:])\n        return merge(left, right)\n\n\n\n\"\"\"\nMerge Sort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\n2: in mergesort\n    right = mergesort(arr[middle:])\n            ^^^^^^^^^^^^^^^^^^^^^^^\npython_programs/mergesort.py:22: in mergesort\n    right = mergesort(arr[middle:])\n            ^^^^^^^^^^^^^^^^^^^^^^^\npython_programs/mergesort.py:22: in mergesort\n    right = mergesort(arr[middle:])\n            ^^^^^^^^^^^^^^^^^^^^^^^\npython_programs/mergesort.py:22: in mergesort\n    right = mergesort(arr[middle:])\n            ^^^^^^^^^^^^^^^^^^^^^^^\npython_programs/mergesort.py:22: in mergesort\n    right = mergesort(arr[middle:])\n            ^^^^^^^^^^^^^^^^^^^^^^^\npython_programs/mergesort.py:21: in mergesort\n    left = mergesort(arr[:middle])\n           ^^^^^^^^^^^^^^^^^^^^^^^\nE   RecursionError: maximum recursion depth exceeded\n=========================== short test summary info ============================\nFAILED python_testcases/test_mergesort.py::test_mergesort[input_data1-expected1]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.27s\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

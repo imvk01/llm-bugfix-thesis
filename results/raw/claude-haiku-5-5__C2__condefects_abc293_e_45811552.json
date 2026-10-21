@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc293_e/45811552",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 220,
+ "tokens_out": 1231,
+ "seconds": 7.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "a,x,m = map(int,input().split())\nA = [[a,1]]\nfor i in range(60):\n    t = A[-1]\n    A.append([(t[0] ** 2) % m,(t[0]*t[1] + t[1]) % m])\nx = bin(x - 1)\nx = list(x[2:])\nx.reverse()\nans = 1\nfor i,v in enumerate(x):\n    if v == \"1\":\n        ans = (A[i][0] * ans + A[i][1]) % m\nprint(ans % m)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\na,x,m = map(int,input().split())\nA = [[a,1]]\nfor i in range(60):\n    t = A[-1]\n    A.append([(t[0] ** 2) % m,(t[0]*t[1] + t[1]) % m])\nx = bin(x - 1)\nx = list(x[2:])\nx.reverse()\nans = 1\nfor i,v in enumerate(x):\n    if v == \"1\":\n        ans = (ans * A[i][0] + A[i][1]) % m\nprint(ans)\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc307_a/45953883",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 317,
+ "tokens_out": 103,
+ "seconds": 1.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nA = list(map(int,input().split()))\n\nres = [0]*N\nSUM = 0\nfor i in range(len(A)):\n    SUM += A[i]\n    if (i + 1)%7==0:\n        res[i//7] = SUM\n        SUM = 0\n\nprint(*res)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nA = list(map(int,input().split()))\n\nres = [0]*N\nSUM = 0\nfor i in range(len(A)):\n    SUM += A[i]\n    if (i + 1)%7==0:\n        res[i//7] = SUM\n        SUM = 0\n\nprint(res)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n2\n1000 2000 3000 4000 5000 6000 7000 2000 3000 4000 5000 6000 7000 8000\nOutput:\n28000 35000\n\n# Example\nInput:\n3\n14159 26535 89793 23846 26433 83279 50288 41971 69399 37510 58209 74944 59230 78164 6286 20899 86280 34825 34211 70679 82148\nOutput:\n314333 419427 335328\n\n```\n"
+  }
+ ]
+}

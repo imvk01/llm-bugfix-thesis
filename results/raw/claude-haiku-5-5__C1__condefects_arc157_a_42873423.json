@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc157_a/42873423",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 199,
+ "tokens_out": 625,
+ "seconds": 4.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, a, b, c, d = map(int, input().split())\n\nif abs(b-c) >= 2:\n    print(\"No\")\nelif b + c == 0 and a*d != 0:\n    print(\"No\")\nelse:\n    print(\"Yes\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn, a, b, c, d = map(int, input().split())\n\nif abs(b-c) >= 2:\n    print(\"No\")\nelif b + c == 0 and a*b != 0:\n    print(\"No\")\nelse:\n    print(\"Yes\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5 1 1 1 1\nOutput:\nYes\n\n# Example\nInput:\n5 1 2 1 0\nOutput:\nYes\n\n```\n"
+  }
+ ]
+}

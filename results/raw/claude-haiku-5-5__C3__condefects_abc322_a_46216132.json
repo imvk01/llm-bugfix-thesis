@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc322_a/46216132",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 137,
+ "tokens_out": 185,
+ "seconds": 2.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "print((lambda i: i + 1 if i >= 0 else -1)([*open(0)][1].find('ABC')))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nprint([*open(0)][1].find('ABC')+1)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n8\nABABCABC\nOutput:\n3\n\n# Example\nInput:\n3\nACB\nOutput:\n-1\n\n```\n"
+  }
+ ]
+}

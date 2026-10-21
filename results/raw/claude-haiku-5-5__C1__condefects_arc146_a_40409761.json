@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc146_a/40409761",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 229,
+ "tokens_out": 196,
+ "seconds": 2.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "from itertools import permutations\nN = int(input())\nA = sorted([int(i) for i in input().split()])\nans = 0\nfor a in permutations(A[-3:],3):\n    tmp = int(\"\".join(map(str, a)))\n    if ans < tmp:\n        ans = tmp\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom itertools import permutations\nN = int(input())\nA = sorted([i for i in input().split()])\nans = 0\nfor a in permutations(A[-3:],3):\n    tmp = int(\"\".join(map(str, a)))\n    if ans < tmp:\n        ans = tmp\nprint(ans)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5\n1 4 3 5 8\nOutput:\n854\n\n# Example\nInput:\n8\n813 921 481 282 120 900 555 409\nOutput:\n921900813\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc146_a/44240762",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 345,
+ "tokens_out": 652,
+ "seconds": 5.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "from itertools import permutations\n\nN = int(input())\nA = list(map(int, input().split()))\n\nres = [[] for _ in range(10)]\nfor i in range(N):\n    res[len(str(A[i]))].append(A[i])\n\nfor i in range(10):\n    res[i].sort(reverse=True)\n\nres2 = []\nfor i in range(10):\n    for j in range(min(3, len(res[i]))):\n        res2.append(res[i][j])\n    \nres3 = []\nfor i, j, k in permutations(res2, 3):\n    res3.append(str(i)+str(j)+str(k))\n\nres3.sort(key=lambda s: int(s), reverse=True)\nprint(res3[0])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom itertools import permutations\n\nN = int(input())\nA = list(map(int, input().split()))\n\nres = [[] for _ in range(10)]\nfor i in range(N):\n    res[len(str(A[i]))].append(A[i])\n\nfor i in range(10):\n    res[i].sort(reverse=True)\n\nres2 = []\nfor i in range(10):\n    for j in range(min(3, len(res[i]))):\n        res2.append(res[i][j])\n    \nres3 = []\nfor i, j, k in permutations(res2, 3):\n    res3.append(str(i)+str(j)+str(k))\n\nres3.sort(reverse=True)\nprint(res3[0])\n    \n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5\n1 4 3 5 8\nOutput:\n854\n\n# Example\nInput:\n8\n813 921 481 282 120 900 555 409\nOutput:\n921900813\n\n```\n"
+  }
+ ]
+}

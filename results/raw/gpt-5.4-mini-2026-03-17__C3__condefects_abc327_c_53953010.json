@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc327_c/53953010",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 565,
+ "tokens_out": 184,
+ "seconds": 2.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n, m = 9, 3\na = [list(map(int, input().split())) for _ in range(n)]\n\nrow = [set() for _ in range(n)]\ncol = [set() for _ in range(n)]\nblock = [[set() for j in range(m)] for i in range(m)]\nfor i in range(n):\n    for j in range(n):\n        row[i].add(a[i][j])\n        col[j].add(a[i][j])\n        block[i // m][j // m].add(a[i][j])\n\nif (\n    all(len(r) == 9 for r in row)\n    and all(len(c) == 9 for c in col)\n    and all(len(b) == 9 for row_blocks in block for b in row_blocks)\n):\n    print(\"Yes\")\nelse:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn, m = 9, 3\na = [list(map(int, input().split())) for _ in range(n)]\n\nrow = [set() for _ in range(n)]\ncol = [set() for _ in range(n)]\nblock = [[set() for j in range(m)] for i in range(m)]\nfor i in range(n):\n    for j in range(n):\n        row[i].add(a[i][j])\n        col[j].add(a[i][j])\n        block[i//m][j//m].add(a[i][j])\n\nif (\n    all(len(r) == 9 for r in row)\n    and all(len(c) == 9 for c in col)\n    and all(len(b) == 9 for b in block)\n):\n    print(\"Yes\")\nelse:\n    print(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n1 2 3 4 5 6 7 8 9\n4 5 6 7 8 9 1 2 3\n7 8 9 1 2 3 4 5 6\n2 3 4 5 6 7 8 9 1\n5 6 7 8 9 1 2 3 4\n8 9 1 2 3 4 5 6 7\n3 4 5 6 7 8 9 1 2\n6 7 8 9 1 2 3 4 5\n9 1 2 3 4 5 6 7 8\nOutput:\nYes\n\n# Example\nInput:\n1 2 3 4 5 6 7 8 9\n2 3 4 5 6 7 8 9 1\n3 4 5 6 7 8 9 1 2\n4 5 6 7 8 9 1 2 3\n5 6 7 8 9 1 2 3 4\n6 7 8 9 1 2 3 4 5\n7 8 9 1 2 3 4 5 6\n8 9 1 2 3 4 5 6 7\n9 1 2 3 4 5 6 7 8\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc242_a/45767519",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 160,
+ "tokens_out": 136,
+ "seconds": 1.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "from collections import Counter, defaultdict, deque\nfrom bisect import bisect_left, bisect_right\nfrom heapq import heapify, heappush, heappop\n\n\ndef solve():\n    A, B, C, X = map(int, input().split())\n\n    if X >= 1 and X <= A:\n        res = 1 / 1\n    elif X > A and X <= B:\n        N = B - A\n        res = C / N\n    else:\n        res = 0 / 1\n\n    print(f\"{res:.7f}\")\n\n\nsolve()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom collections import Counter, defaultdict, deque\nfrom bisect import bisect_left, bisect_right\nfrom heapq import heapify, heappush, heappop\n\n\ndef solve():\n    A, B, C, X = map(int, input().split())\n\n    if X >= 1 and X <= A:\n        res = 1/1\n    elif X > A and X <= C:\n        N = B - A\n        res = C / N\n    else:\n        res = 0/1\n\n    print(f\"{res:.7f}\")\n\n\nsolve()\n\n```\n"
+  }
+ ]
+}

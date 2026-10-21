@@ -1,0 +1,28 @@
+{
+ "task": "humanevalfix/Python/79",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 510,
+ "tokens_out": 78,
+ "seconds": 2.1,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "def decimal_to_binary(decimal):\n    return \"db\" + bin(decimal)[2:] + \"db\"\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef decimal_to_binary(decimal):\n    return \"db\" + bin(decimal)[2:] + \"d\"\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef decimal_to_binary(decimal):\n    return bin(decimal)[2:]\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTraceback (most recent call last):\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpopkbs5u5/solution.py\", line 17, in <module>\n    check(decimal_to_binary)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpopkbs5u5/solution.py\", line 9, in check\n    assert decimal_to_binary(0) == \"db0db\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

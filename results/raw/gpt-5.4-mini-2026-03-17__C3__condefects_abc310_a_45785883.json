@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc310_a/45785883",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 187,
+ "tokens_out": 95,
+ "seconds": 1.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def getIntMap():\n    return map(int, input().split())\n\n\ndef getIntList():\n    return list(map(int, input().split()))\n\n\ndef main():\n    n, p, q = getIntMap()\n    a = getIntList()\n    b = min([q + a[i] for i in range(n)])\n\n    print(b if b < p else p)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef getIntMap():\n    return map(int, input().split())\n\n\ndef getIntList():\n    return list(map(int, input().split()))\n\n\ndef main():\n    n, p, q = getIntMap()\n    a = getIntList()\n    b = min([p - q + a[i] for i in range(n)])\n\n    print(b if b < p else p)\n\n\nif __name__ == \"__main__\":\n    main()\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 100 50\n60 20 40\nOutput:\n70\n\n# Example\nInput:\n3 100 50\n60000 20000 40000\nOutput:\n100\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/42",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 208,
+ "tokens_out": 32,
+ "seconds": 1.1,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def incr_list(l: list):\n    return [(e + 1) for e in l]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef incr_list(l: list):\n    return [(e + 2) for e in l]\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(incr_list):\n    assert incr_list([1, 2, 3]) == [2, 3, 4]\n    assert incr_list([5, 2, 5, 2, 3, 3, 9, 0, 123]) == [6, 3, 6, 3, 4, 4, 10, 1, 124]\ncheck(incr_list)\n```\n"
+  }
+ ]
+}

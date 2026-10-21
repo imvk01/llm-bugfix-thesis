@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc329_c/54412437",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 195,
+ "tokens_out": 173,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "Test 6/20 failed.\nInput:\n175763\neqnokokvwhstuqkebkipwknebcmzaifsbkrvpsqvugorufpfenoqncfgyqemhasmpvbpzqwpgfifzmwztshebgxacnxzobkiceigufwpramlsbxlumwagryhpxnbuvsxabnxoruletbmacmlcyhkovryrfrlqeqongyceokcwxgeionzwuteynvibpufmawvi\nExpected output:\n24\n\nYour output:\n25\n\n",
+ "patch": "n = int(input())\nlsts = list(input())\nords = [ord(x) - ord(\"a\") for x in lsts]\napb = [0] * 26\n\napb[ords[0]] = 1\ncnt = 1\nfor i in range(1, n):\n    if i == n - 1:\n        cnt += 1\n        apb[ords[i]] = max(cnt, apb[ords[i]])\n        continue\n    if ords[i] == ords[i + 1]:\n        cnt += 1\n        continue\n    elif ords[i] != ords[i + 1]:\n        apb[ords[i]] = max(cnt, apb[ords[i]])\n        cnt = 1\n        continue\n\nprint(sum(apb))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\nlsts = list(input())\nords = [ord(x) - ord(\"a\") for x in lsts]\napb = [0] * 26\n\napb[ords[0]] = 1\ncnt = 1\nfor i in range(1,n):\n    if i == n-1:\n        apb[ords[i]] = max(cnt, apb[ords[i]])\n        continue\n    if ords[i] == ords[i+1]:\n        cnt += 1\n        continue\n    elif ords[i] != ords[i+1]:\n        apb[ords[i]] = max(cnt, apb[ords[i]])\n        cnt = 1\n        continue\n\nprint(sum(apb))\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn = int(input())\nlsts = list(input())\nords = [ord(x) - ord(\"a\") for x in lsts]\napb = [0] * 26\n\napb[ords[0]] = 1\ncnt = 1\nfor i in range(1, n):\n    if i == n - 1:\n        cnt += 1\n        apb[ords[i]] = max(cnt, apb[ords[i]])\n        continue\n    if ords[i] == ords[i + 1]:\n        cnt += 1\n        continue\n    elif ords[i] != ords[i + 1]:\n        apb[ords[i]] = max(cnt, apb[ords[i]])\n        cnt = 1\n        continue\n\nprint(sum(apb))\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 6/20 failed.\nInput:\n175763\neqnokokvwhstuqkebkipwknebcmzaifsbkrvpsqvugorufpfenoqncfgyqemhasmpvbpzqwpgfifzmwztshebgxacnxzobkiceigufwpramlsbxlumwagryhpxnbuvsxabnxoruletbmacmlcyhkovryrfrlqeqongyceokcwxgeionzwuteynvibpufmawvi\nExpected output:\n24\n\nYour output:\n25\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

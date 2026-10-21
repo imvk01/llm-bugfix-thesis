@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc310_b/46051370",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 439,
+ "tokens_out": 1115,
+ "seconds": 6.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def main():\n    # input\n    # N:\u5546\u54c1\u6570 M:\u6700\u5927\u6a5f\u80fd\u5024\n    N, M = map(int,input().split())\n\n    # init\n    PCF = [0 for _ in range(N)]\n    # P:\u4fa1\u683c C:\u6a5f\u80fd\u6570 F:\u6a5f\u80fd\n    for i in range(N):\n        # 0-N\u500b\n        PCF[i] = list(map(int,input().split()))\n    # print(PCF)\n    \n    ans = False\n    # \u7dcf\u5f53\u305f\u308a\u3067\u78ba\u8a8d\n    for i in range(N):\n        # C\n        P_i = PCF[i][0]\n        # F\n        F_i = PCF[i][2:PCF[i][1]+2]\n        for j in range(N):#i+1\n            # C\n            P_j = PCF[j][0]\n            # F\n            F_j = PCF[j][2:PCF[j][1]+2]\n            # \u3059\u3079\u3066\u6e80\u305f\u3059\u6761\u4ef6\n            if (P_i >= P_j) and (set(F_j) >= set(F_i)) and ((P_i > P_j) or (set(F_j) > set(F_i))):\n                ans = True # True == 1\n                # print(i,j,F_i,F_j)\n\n    # output\n    if ans:\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\nmain()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef main():\n    # input\n    # N:\u5546\u54c1\u6570 M:\u6700\u5927\u6a5f\u80fd\u5024\n    N, M = map(int,input().split())\n\n    # init\n    PCF = [0 for _ in range(N)]\n    # P:\u4fa1\u683c C:\u6a5f\u80fd\u6570 F:\u6a5f\u80fd\n    for i in range(N):\n        # 0-N\u500b\n        PCF[i] = list(map(int,input().split()))\n    # print(PCF)\n    \n    ans = False\n    # \u7dcf\u5f53\u305f\u308a\u3067\u78ba\u8a8d\n    for i in range(N):\n        # C\n        P_i = PCF[i][0]\n        # F\n        F_i = PCF[i][2:PCF[i][1]+2]\n        for j in range(N):#i+1\n            # C\n            P_j = PCF[j][0]\n            # F\n            F_j = PCF[j][2:PCF[j][1]+2]\n            # \u3059\u3079\u3066\u6e80\u305f\u3059\u6761\u4ef6\n            if (P_i > P_j) and (set(F_j) >= set(F_i)) and ((P_i > P_j) or (set(F_j) > set(F_i))):\n                ans = True # True == 1\n                # print(i,j,F_i,F_j)\n\n    # output\n    if ans:\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\nmain()\n```\n"
+  }
+ ]
+}

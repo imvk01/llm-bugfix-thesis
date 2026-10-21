@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/157",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 140,
+ "tokens_out": 59,
+ "seconds": 1.0,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "def right_angle_triangle(a, b, c):\n    sides = sorted([a, b, c])\n    return sides[2] * sides[2] == sides[0] * sides[0] + sides[1] * sides[1]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef right_angle_triangle(a, b, c):\n    return c*c == a*a + b*b\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(right_angle_triangle):\n    # Check some simple cases\n    assert right_angle_triangle(3, 4, 5) == True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert right_angle_triangle(1, 2, 3) == False\ncheck(right_angle_triangle)\n```\n"
+  }
+ ]
+}

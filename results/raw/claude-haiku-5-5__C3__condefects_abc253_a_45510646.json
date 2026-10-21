@@ -1,0 +1,36 @@
+{
+ "task": "condefects/abc253_a/45510646",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 3,
+ "tokens_in": 1068,
+ "tokens_out": 717,
+ "seconds": 18.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "a, b, c = map(int, input().split())\n\nnums = sorted([a, b, c])\n\nif nums[1] == b:\n    print('Yes')\nelse:\n    print('No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\na, b, c = map(int, input().split())\n\nif (a + c) // 2 == b:\n    print('Yes')\nelse:\n    print('No')\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5 3 2\nOutput:\nYes\n\n# Example\nInput:\n2 5 3\nOutput:\nNo\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\na, b, c = map(int, input().split())\n\nif (a + c) / 2 == b:\n    print('Yes')\nelse:\n    print('No')\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/8 failed.\nInput:\n5 3 2\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "Checking the original: for input 5 3 2, (5+2)//2 = 3, and b = 3, so the original code correctly prints Yes. The bug is elsewhere: the condition should check whether b is the middle value, i.e., a and c are such that b equals their average. The original test `(a + c) // 2 == b` fails for odd sums like 5+2=7, where 7//2=3 works but for other cases floor division misleads. The correct check is whether 2*b equals a + c, which avoids integer division entirely.\n\n```python\na, b, c = map(int, input().split())\n\nif a + c == 2 * b:\n    print('Yes')\nelse:\n    print('No')\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/8 failed.\nInput:\n5 3 2\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

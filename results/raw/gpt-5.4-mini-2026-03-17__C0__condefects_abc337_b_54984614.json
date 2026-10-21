@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc337_b/54984614",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 153,
+ "tokens_out": 145,
+ "seconds": 1.4,
+ "bug_type": "",
+ "feedback": "Test 1/33 failed.\nInput:\nAAABBBCCCCCCC\n\nExpected output:\nYes\n\nYour output:\nNo\n\n",
+ "patch": "S = input()\nstate = 0\nfor i in S:\n    if state == 0 and i == 'A':\n        state += 1\n    elif state == 1 and i == 'B':\n        state += 1\n    elif state == 2 and i == 'C':\n        state += 1\n    \n    if state == 0 and i != 'A':\n        print(\"No\")\n        exit()\n    elif state == 1 and i != 'B':\n        print(\"No\")\n        exit()\n    elif state == 2 and i != 'C':\n        print(\"No\")\n        exit()\nprint(\"Yes\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS = input()\nstate = 0\nfor i in S:\n    if state == 0 and i == 'B':\n        state += 1\n    elif state == 1 and i == 'C':\n        state += 1\n    \n    if state == 0 and i != 'A':\n        print(\"No\")\n        exit()\n    elif state == 1 and i != 'B':\n        print(\"No\")\n        exit()\n    elif state == 2 and i != 'C':\n        print(\"No\")\n        exit()\nprint(\"Yes\")\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nS = input()\nstate = 0\nfor i in S:\n    if state == 0 and i == 'A':\n        state += 1\n    elif state == 1 and i == 'B':\n        state += 1\n    elif state == 2 and i == 'C':\n        state += 1\n    \n    if state == 0 and i != 'A':\n        print(\"No\")\n        exit()\n    elif state == 1 and i != 'B':\n        print(\"No\")\n        exit()\n    elif state == 2 and i != 'C':\n        print(\"No\")\n        exit()\nprint(\"Yes\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/33 failed.\nInput:\nAAABBBCCCCCCC\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

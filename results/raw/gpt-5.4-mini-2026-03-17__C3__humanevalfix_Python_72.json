@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/72",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 215,
+ "tokens_out": 30,
+ "seconds": 1.0,
+ "bug_type": "operator misuse",
+ "feedback": "",
+ "patch": "def will_it_fly(q, w):\n    return sum(q) <= w and q == q[::-1]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef will_it_fly(q,w):\n    if sum(q) > w:\n        return False\n\n    i, j = 0, len(q)-1\n    while i<j:\n        if q[i] == q[j]:\n            return False\n        i+=1\n        j-=1\n    return True\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(will_it_fly):\n    # Check some simple cases\n    assert will_it_fly([3, 2, 3], 9) is True\n    assert will_it_fly([1, 2], 5) is False\n    assert will_it_fly([3], 5) is True\n    assert will_it_fly([3, 2, 3], 1) is False\ncheck(will_it_fly)\n```\n"
+  }
+ ]
+}

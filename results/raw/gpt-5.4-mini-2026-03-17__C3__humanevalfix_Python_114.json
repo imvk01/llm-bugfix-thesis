@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/114",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 227,
+ "tokens_out": 81,
+ "seconds": 1.0,
+ "bug_type": "function misuse",
+ "feedback": "",
+ "patch": "def minSubArraySum(nums):\n    min_sum = 0\n    s = 0\n    for num in nums:\n        s += num\n        if s > 0:\n            s = 0\n        min_sum = min(s, min_sum)\n    if min_sum == 0:\n        min_sum = min(nums)\n    return min_sum\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef minSubArraySum(nums):\n    max_sum = 0\n    s = 0\n    for num in nums:\n        s += -num\n        if (s < 0):\n            s = 0\n        max_sum = max(s, max_sum)\n    if max_sum == 0:\n        max_sum = max(-i for i in nums)\n    min_sum = min(-i for i in nums)\n    return min_sum\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(minSubArraySum):\n    # Check some simple cases\n    assert minSubArraySum([2, 3, 4, 1, 2, 4]) == 1, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert minSubArraySum([-1, -2, -3]) == -6\ncheck(minSubArraySum)\n```\n"
+  }
+ ]
+}

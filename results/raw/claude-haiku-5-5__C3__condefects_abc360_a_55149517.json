@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc360_a/55149517",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 177,
+ "tokens_out": 129,
+ "seconds": 1.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "s = input()\nd = {}\nn = 1\nfor i in s:\n  d[i] = n\n  n += 1\n\nif d['R'] > d['M']:\n  print('No')\nelse:\n  print('Yes')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ns = input()\nd = {}\nn = 1\nfor i in s:\n  d[i] = n\n  n += 1\n\nif d['R'] > d['M']:\n  print('NO')\nelse:\n  print('Yes')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nRSM\nOutput:\nYes\n\n# Example\nInput:\nSMR\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

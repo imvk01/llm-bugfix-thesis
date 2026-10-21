@@ -51,7 +51,10 @@ Return the complete corrected code in a single ```python code block and nothing 
 
 
 def chat(model, messages):
-    # ponytail: local Ollama only; add Anthropic/OpenAI here once API credits are bought
+    if model.startswith("claude-"):
+        return _chat_anthropic(model, messages)
+    if model.startswith("gpt-"):
+        return _chat_openai(model, messages)
     req = urllib.request.Request(
         "http://localhost:11434/api/chat",
         data=json.dumps({"model": model, "messages": messages, "stream": False, "options": OPTIONS}).encode(),
@@ -65,6 +68,26 @@ def chat(model, messages):
         # the model got stuck repeating itself: a failed attempt, not a crash
         return f"(no answer: Ollama aborted the generation: {err})", 0, 0
     return r["message"]["content"], r.get("prompt_eval_count", 0), r.get("eval_count", 0)
+
+
+# API models: keys come from ANTHROPIC_API_KEY / OPENAI_API_KEY. Sampling stays at the API default
+# because these models reject temperature/seed; the SDKs retry 429/5xx, other errors stop the run.
+def _chat_anthropic(model, messages):
+    import anthropic
+    r = anthropic.Anthropic(max_retries=8).messages.create(
+        model=model, max_tokens=OPTIONS["num_predict"], messages=messages,
+        thinking={"type": "disabled"})  # plain answers, like the local models
+    text = "".join(b.text for b in r.content if b.type == "text")
+    if r.stop_reason == "refusal":
+        text = f"(no answer: refused) {text}"
+    return text, r.usage.input_tokens, r.usage.output_tokens
+
+
+def _chat_openai(model, messages):
+    import openai
+    r = openai.OpenAI(max_retries=8).chat.completions.create(
+        model=model, messages=messages, max_completion_tokens=4000)  # room for hidden reasoning tokens
+    return r.choices[0].message.content or "", r.usage.prompt_tokens, r.usage.completion_tokens
 
 
 def extract_code(text):

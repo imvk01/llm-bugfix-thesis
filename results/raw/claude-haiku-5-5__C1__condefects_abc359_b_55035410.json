@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc359_b/55035410",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 214,
+ "tokens_out": 475,
+ "seconds": 2.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import sys\ninput = sys.stdin.readline\n\nn = int(input().rstrip())\narr = list(map(int, input().rstrip().split()))\n\nres = 0\nfor i in range(len(arr)-2):\n  if arr[i+2] == arr[i]: res += 1\n\nprint(res)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport sys\ninput = sys.stdin.readline\n\nn = int(input().rstrip())\narr = list(map(int, input().rstrip().split()))\n\nres = 0\nfor i in range(n-2):\n  if arr[i+2] == arr[i]: res += 1\n\nprint(res)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\n1 2 1 3 2 3\nOutput:\n2\n\n# Example\nInput:\n2\n1 1 2 2\nOutput:\n0\n\n```\n"
+  }
+ ]
+}

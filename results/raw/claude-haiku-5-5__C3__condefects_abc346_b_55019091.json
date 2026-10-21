@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc346_b/55019091",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 385,
+ "tokens_out": 594,
+ "seconds": 4.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "white, black = map(int,input().split())\nwhile white >= 7 and black >= 5 :\n    white -= 7\n    black -= 5\n#print(white, black)\nif abs(white - black) >= 4:\n    print(\"No\")\n    exit()\n\n#print(white,black)\ns = \"wbwbwwbwbwbwwbwbwwbwbwbw\"\nS = list(s)\nS_dict = {\"w\":0, \"b\":0}\n\nfor wb in range(white + black):\n    S_dict[S[wb]] += 1\n#print(S_dict)\nfor wb in range(24 - white - black):\n    if S_dict[\"w\"] == white and S_dict[\"b\"] == black:\n        print(\"Yes\")\n        exit()\n    S_dict[S[wb]] -= 1\n    S_dict[S[wb + white + black]] += 1\n    #print(S_dict)\n\nprint(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nwhite, black = map(int,input().split())\nwhile white > 6 and black > 4 :\n    white -= 7\n    black -= 5\n#print(white, black)\nif abs(white - black) >= 4:\n    print(\"No\")\n    exit()\n\n#print(white,black)\ns = \"wbwbwwbwbwbwwbwbwwbwbwbw\"\nS = list(s)\nS_dict = {\"w\":0, \"b\":0}\n\nfor wb in range(white + black):\n    S_dict[S[wb]] += 1\n#print(S_dict)\nfor wb in range(24 - white - black):\n    if S_dict[\"w\"] == white and S_dict[\"b\"] == black:\n        print(\"Yes\")\n        exit()\n    S_dict[S[wb]] -= 1\n    S_dict[S[wb + white + black]] += 1\n    print(S_dict)\n\nprint(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 2\nOutput:\nYes\n\n# Example\nInput:\n3 0\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

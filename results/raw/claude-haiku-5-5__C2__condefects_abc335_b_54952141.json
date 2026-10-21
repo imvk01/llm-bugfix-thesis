@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc335_b/54952141",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 382,
+ "tokens_out": 133,
+ "seconds": 2.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\nfor i in range(n+1):\n  for j in range(n+1):\n    for k in range(n+1):\n      if i + j + k <= n:\n        print(i,j,k)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\nfor i in range(n+1):\n  for j in range(n+1):\n    for k in range(n+1):\n      if i + j + k <= 3:\n        print(i,j,k)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn = int(input())\nfor i in range(n+1):\n  for j in range(n+1):\n    for k in range(n+1):\n      if i + j + k != n:\n        print(i,j,k)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/22 failed.\nInput:\n0\n\nExpected output:\n0 0 0\n\nYour output:\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

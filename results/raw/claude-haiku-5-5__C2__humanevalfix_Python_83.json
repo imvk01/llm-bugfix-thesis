@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/83",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 97,
+ "tokens_out": 270,
+ "seconds": 1.7,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def starts_one_ends(n):\n    if n == 1: return 1\n    return 18 * (10 ** (n - 2))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef starts_one_ends(n):\n    if n == 1: return 1\n    return 18 * n * (10 ** (n - 2))\n\n```\n"
+  }
+ ]
+}

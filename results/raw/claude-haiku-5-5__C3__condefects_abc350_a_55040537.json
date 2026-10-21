@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc350_a/55040537",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 668,
+ "tokens_out": 318,
+ "seconds": 4.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "S = input()\ns = int(S[3:])\nprint('Yes' if 0 < s < 350 and s != 316 else 'No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS = input()\ns = int(S[3:])\nprint('Yes' if 350 - s > 0 and s != 316 else 'No')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\nABC349\nOutput:\nYes\n\n# Example\nInput:\nABC350\nOutput:\nNo\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nS = input()\ns = int(S[3:])\nprint('Yes' if 350 - s > 0 and s != 316 else 'No')\n```\n\nWait \u2014 the instructions say the code has exactly one bug, but this code as written already produces the correct output for both examples: ABC349 gives 350-349=1>0 and 349\u2260316, so \"Yes\"; ABC350 gives 0>0 false, so \"No\". The condition `s != 316` is the one suspicious element, since the problem (ABC349 style: contests ABC001\u2013ABC349 are rated, ABC350 onward are not) would suggest the check should be `s < 350` alone, with no special case for 316. Removing the extra clause gives the intended logic:\n\n```python\nS = input()\ns = int(S[3:])\nprint('Yes' if s < 350 else 'No')\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/10 failed.\nInput:\nABC000\n\nExpected output:\nNo\n\nYour output:\nYes\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

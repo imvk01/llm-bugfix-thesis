@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc141_a/43307420",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 333,
+ "tokens_out": 777,
+ "seconds": 4.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def make_div(n):\n    lower_divisors , upper_divisors = [], []\n    i = 1\n    while i*i <= n:\n        if n % i == 0:\n            lower_divisors.append(i)\n            if i != n // i:\n                upper_divisors.append(n//i)\n        i += 1\n    return lower_divisors + upper_divisors[::-1]\n\nT = int(input())\nfor _ in range(T):\n    N = int(input())\n    res = make_div(len(str(N)))\n    ans = 10 ** (len(str(N)) - 1) - 1\n    for i in res:\n        if i == len(str(N)):\n            continue\n        cnt = len(str(N)) // i\n        num = int(str(N)[:i] * cnt)\n        if num > N:\n            num = int(str(N)[:i]) - 1\n            num = int(str(num) * cnt)\n        ans = max(ans, num)\n    print(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef make_div(n):\n    lower_divisors , upper_divisors = [], []\n    i = 1\n    while i*i <= n:\n        if n % i == 0:\n            lower_divisors.append(i)\n            if i != n // i:\n                upper_divisors.append(n//i)\n        i += 1\n    return lower_divisors + upper_divisors[::-1]\n\nT = int(input())\nfor _ in range(T):\n    N = int(input())\n    res = make_div(len(str(N)))\n    ans = 11\n    for i in res:\n        if i == len(str(N)):\n            continue\n        cnt = len(str(N)) // i\n        num = int(str(N)[:i] * cnt)\n        if num > N:\n            num = int(str(N)[:i]) - 1\n            num = int(str(num) * cnt)\n        ans = max(ans, num)\n    print(ans)\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc172_a/54670313",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 162,
+ "tokens_out": 135,
+ "seconds": 1.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "H, W, N = (int(i) for i in input().split())\nA = [int(i) for i in input().split()]\n\nD = [0] * 26\n\nfor i in range(N):\n    D[A[i]] += 1\n\ns = 0\nfor i in range(25, -1, -1):\n    d = (H // 2 ** i) * (W // 2 ** i)\n    if d - 4 * s < D[i]:\n        print('No')\n        exit()\n    s = s * 4 + D[i]\nprint('Yes')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nH, W, N = (int(i) for i in input().split())\nA = [int(i) for i in input().split()]\n\nD = [0] * 26\n\nfor i in range(N):\n    D[A[i]] += 1\n\ns = 0\nfor i in range(25, -1, -1):\n    d = (H // 2 ** i) * (W // 2 ** i)\n    if d - 4 * s < D[i]:\n        print('No')\n        exit()\n    s = D[i]\nprint('Yes')\n\n```\n"
+  }
+ ]
+}

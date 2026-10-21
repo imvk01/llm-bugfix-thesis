@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/26",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 126,
+ "tokens_out": 78,
+ "seconds": 1.1,
+ "bug_type": "operator misuse",
+ "feedback": "",
+ "patch": "from typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    import collections\n    c = collections.Counter(numbers)\n    return [n for n in numbers if c[n] == 1]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    import collections\n    c = collections.Counter(numbers)\n    return [n for n in numbers if c[n] < 1]\n\n```\n"
+  }
+ ]
+}

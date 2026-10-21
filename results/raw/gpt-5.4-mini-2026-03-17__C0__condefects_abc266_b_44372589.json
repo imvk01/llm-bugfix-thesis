@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc266_b/44372589",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 60,
+ "tokens_out": 29,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "# ABC266 B - Modulo Number\nn = int(input())\nprint(n % 998244353)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n# ABC266 B - Modulo Number\nn = int(input())\nprint(n-998244353)\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc298_b/45491531",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 282,
+ "tokens_out": 169,
+ "seconds": 1.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "#!/usr/bin/env python3\n\n\ndef r(a):\n    a = a[::-1]\n    a = list(map(list, zip(*a)))\n    return a\n\n\nn = int(input())\na = [list(input().split()) for _ in range(n)]\nb = [list(input().split()) for _ in range(n)]\n\nf = True\nfor _ in range(4):\n    f = True\n    for al, bl in zip(a, b):\n        for av, bv in zip(al, bl):\n            if av == \"1\":\n                if bv == \"0\":\n                    f = False\n                    break\n        if not f:\n            break\n\n    if f:\n        print(\"Yes\")\n        exit()\n    a = r(a)\nprint(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n#!/usr/bin/env python3\n\n\ndef r(a):\n    a = a[::-1]\n    a = list(map(list, zip(*a)))\n    return a\n\n\nn = int(input())\na = [list(input().split()) for _ in range(n)]\nb = [list(input().split()) for _ in range(n)]\n\nf = True\nfor _ in range(3):\n    a = r(a)\n\n    f = True\n    for al, bl in zip(a, b):\n        for av, bv in zip(al, bl):\n            if av == \"1\":\n                if bv == \"0\":\n                    f = False\n                    break\n        if not f:\n            break\n\n    if f:\n        print(\"Yes\")\n        exit()\nprint(\"No\")\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\n0 1 1\n1 0 0\n0 1 0\n1 1 0\n0 0 1\n1 1 1\nOutput:\nYes\n\n# Example\nInput:\n2\n0 0\n0 0\n1 1\n1 1\nOutput:\nYes\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc134_a/43954461",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 158,
+ "tokens_out": 138,
+ "seconds": 1.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import sys\nsys.setrecursionlimit(10**9)\nfrom collections import defaultdict\nfrom collections import deque\nimport heapq\nimport math\nimport bisect\nimport itertools\n\ndef MI(): return map(int, input().split())\ndef II(): return int(input())\n\nN, L, W = MI()\nA = list(MI())\nA.append(L)\nnow = 0\nans = 0\nfor a in A:\n    if now < a:\n        k = (a - now) // W + ((a - now) % W > 0)\n        ans += k\n    now = a + W\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport sys\nsys.setrecursionlimit(10**9)\nfrom collections import defaultdict\nfrom collections import deque\nimport heapq\nimport math\nimport bisect\nimport itertools\ndef MI():return map(int,input().split())\ndef II():return int(input())\n\nN,L,W=MI()\nA=list(MI())\nA.append(L+1)\nnow=0\nans=0\nfor a in A:\n    if now<a:\n        k=(a-now)//W+((a-now)%W>0)\n        ans+=k\n    now=a+W\nprint(ans)\n\n\n\n```\n"
+  }
+ ]
+}

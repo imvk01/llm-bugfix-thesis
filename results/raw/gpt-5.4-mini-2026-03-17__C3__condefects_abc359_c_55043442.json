@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc359_c/55043442",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 188,
+ "tokens_out": 108,
+ "seconds": 2.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "Sx, Sy = map(int, input().split())\nTx, Ty = map(int, input().split())\n\nif (Sx + Sy) % 2 == 1:\n  Sx -= 1\nif (Tx + Ty) % 2 == 1:\n  Tx -= 1\n\nx = abs(Sx - Tx)\ny = abs(Sy - Ty)\n\nif y >= x:\n  print(y)\nelse:\n  print((x + y) // 2)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n\nSx, Sy = map(int, input().split())\nTx, Ty = map(int, input().split())\n\nif (Sx + Sy) % 2 == 1: \n  Sx -= 1\nif (Tx + Ty) % 2 == 1: \n  Tx -= 1  \n\nx = abs(Sx - Tx) \ny = abs(Sy - Ty)\n\nif y >= x:\n  print(y)\nelse:\n  print(y + x // 2)\n\n\n\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5 0\n2 5\nOutput:\n5\n\n# Example\nInput:\n3 1\n4 1\nOutput:\n0\n\n```\n"
+  }
+ ]
+}

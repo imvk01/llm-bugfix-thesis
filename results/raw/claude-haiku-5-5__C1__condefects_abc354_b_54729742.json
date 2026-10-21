@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc354_b/54729742",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 252,
+ "tokens_out": 198,
+ "seconds": 1.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nlist = []\nT = 0\nfor i in range(N):\n    S, C = input().split()\n    list.append([S, int(C)])\n    T += int(C)\nname = []\nfor j in range(N):\n    name.append(list[j])\nname.sort()\nm = T % N\nprint(name[m][0])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\nlist = []\nT = 0\nfor i in range(N):\n    S, C = input().split()\n    list.append([S, int(C)])\n    T += int(C)\nname = []\nfor j in range(N):\n    name.append(list[j])\nname.sort()\nm = T % N\nprint(list[m][0])\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\ntakahashi 2\naoki 6\nsnuke 5\nOutput:\nsnuke\n\n# Example\nInput:\n3\ntakahashi 2813\ntakahashixx 1086\ntakahashix 4229\nOutput:\ntakahashix\n\n```\n"
+  }
+ ]
+}

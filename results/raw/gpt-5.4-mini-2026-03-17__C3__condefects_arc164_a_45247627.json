@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc164_a/45247627",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 202,
+ "tokens_out": 104,
+ "seconds": 3.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "T=int(input())\nfor i in range(T):\n    ternary=[]\n    N,K=map(int,input().split())\n    N2=N\n    while N2>0:\n        ternary.append(N2%3)\n        N2//=3\n    if N%2!=K%2:\n        print(\"No\")\n    else:\n        if K<sum(ternary):\n            print(\"No\")\n        else:\n            print(\"Yes\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nT=int(input())\nfor i in range(T):\n    ternary=[]\n    N,K=map(int,input().split())\n    N2=N\n    while N2>0:\n        ternary.append(N2%3)\n        N2//=3\n    print(ternary)\n    print(sum(ternary))\n    if N%2!=K%2:\n        print(\"No\")\n    else:\n        if K<sum(ternary):\n            print(\"No\")\n        else:\n            print(\"Yes\")\n            \n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\n5 3\n17 2\n163 79\n1000000000000000000 1000000000000000000\nOutput:\nYes\nNo\nYes\nYes\n\n```\n"
+  }
+ ]
+}

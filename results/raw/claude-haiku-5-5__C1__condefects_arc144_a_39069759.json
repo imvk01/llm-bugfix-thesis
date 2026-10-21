@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc144_a/39069759",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 225,
+ "tokens_out": 523,
+ "seconds": 3.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\nm = 2*n\n\nx = []\nwhile n >= 4:\n  x.append('4')\n  n -= 4\nif n == 3:\n  x.append('3')\nif n == 2:\n  x.append('2')\nif n == 1:\n  x.append('1')\nx.sort()  \nx = ''.join(x)\n\nprint(m)\nprint(x)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\nm = 2*n\n\nx = []\nwhile n > 4:\n  x.append('4')\n  n -= 4\nif n == 3:\n  x.append('3')\nif n == 2:\n  x.append('2')\nif n == 1:\n  x.append('1')\nx.sort()  \nx = ''.join(x)\n\nprint(m)\nprint(x)\n  \n  \n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\nOutput:\n6\n3\n\n# Example\nInput:\n6\nOutput:\n12\n24\n\n```\n"
+  }
+ ]
+}

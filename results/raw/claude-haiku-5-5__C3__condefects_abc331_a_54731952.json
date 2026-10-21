@@ -1,0 +1,36 @@
+{
+ "task": "condefects/abc331_a/54731952",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 3,
+ "tokens_in": 1690,
+ "tokens_out": 515,
+ "seconds": 5.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d+=1\n    if sm == 1:\n        m += 1\n    if m == M+1:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d+=1\n    if m+sm == M+1:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n12 30\n2023 12 30\nOutput:\n2024 1 1\n\n# Example\nInput:\n36 72\n6789 23 45\nOutput:\n6789 23 46\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug is in the month-rollover check: it compares `m+sm` to `M+1` instead of `M`, so the month never wraps from the last month to month 1 when the day overflows. Also, the function returns a tuple but the example expects the printed output, which `print(*resolve())` already handles. The single bug is the comparison `M+1`.\n\n```python\ndef resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d+=1\n    if m+sm == M:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/11 failed.\nInput:\n1 1\n6983 1 1\n\nExpected output:\n6984 1 1\n\nYour output:\n6983 1 1\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d+=1\n    if m+sm == M+1:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/11 failed.\nInput:\n99 99\n2574 1 99\n\nExpected output:\n2574 2 1\n\nYour output:\n2574 1 1\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

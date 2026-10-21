@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc337_a/54518158",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 197,
+ "tokens_out": 88,
+ "seconds": 1.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\n\nscoreX = 0\nscoreY = 0\nfor i in range(N):\n  X, Y = map(int, input().split())\n  scoreX += X\n  scoreY += Y\nif scoreX > scoreY:\n  print('Takahashi')\nelif scoreX < scoreY:\n  print('Aoki')\nelse:\n  print('Draw')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\n\nscoreX = 0\nscoreY = 0\nfor i in range(N):\n  X, Y = map(int, input().split())\n  scoreX += X\n  scoreY += Y\nif scoreX > scoreY:\n  print('Takahashi')\nelif scoreX < scoreY:\n  print('Aoki')\nelse:\n  print('draw')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\n10 2\n10 1\n10 2\n3 2\nOutput:\nTakahashi\n\n# Example\nInput:\n6\n5 4\n4 5\n2 4\n1 6\n7 1\n3 2\nOutput:\nDraw\n\n```\n"
+  }
+ ]
+}

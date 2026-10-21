@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc343_c/54626929",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 176,
+ "tokens_out": 109,
+ "seconds": 3.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\n\nx = 1\nans = x\n\nwhile x**3 <= n:\n  s = str(x**3)\n  l = len(s)\n  kai = True\n  for i in range(l//2):\n    # print(s, i, s[i], s[l-1])\n    if s[i] != s[l-i-1]:\n      kai = False\n      break\n  if kai:\n    ans = s\n  x += 1\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\n\nx = 1\nans = x\n\nwhile x**3 < n:\n  s = str(x**3)\n  l = len(s)\n  kai = True\n  for i in range(l//2):\n    # print(s, i, s[i], s[l-1])\n    if s[i] != s[l-i-1]:\n      kai = False\n      break\n  if kai:\n    ans = s\n  x += 1\nprint(ans)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n345\nOutput:\n343\n\n# Example\nInput:\n6\nOutput:\n1\n\n```\n"
+  }
+ ]
+}

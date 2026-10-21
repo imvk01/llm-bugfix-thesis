@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc331_a/54731952",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 259,
+ "tokens_out": 416,
+ "seconds": 2.5,
+ "bug_type": "",
+ "feedback": "Test 3/11 failed.\nInput:\n99 99\n2574 1 99\n\nExpected output:\n2574 2 1\n\nYour output:\n2574 1 1\n\n",
+ "patch": "def resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d+=1\n    if m+sm > M:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d+=1\n    if m+sm == M+1:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n12 30\n2023 12 30\nOutput:\n2024 1 1\n\n# Example\nInput:\n36 72\n6789 23 45\nOutput:\n6789 23 46\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug is in the month-rollover check: it compares `m+sm` against `M+1`, but it should compare against `M` (the last month is M, so rolling over happens when the month exceeds M). With `m=12, sm=1, M=12`, the original check `13 == 13` happens to work, but the logic should be `m+sm > M`. Additionally, the `print` must output the values, which it does via `print(*resolve())`.\n\nChecking example 1 with the fix: M=12, D=30, date 2023-12-30. d==D so d=1, sm=1. m+sm=13 > 12, so m=1, sy=1, y=2024. Output: 2024 1 1. Correct.\n\nExample 2: M=36, D=72, date 6789-23-45. d\u2260D so d=46. m+sm=23 \u2264 36, no rollover. Output: 6789 23 46. Correct.\n\n```python\ndef resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d+=1\n    if m+sm > M:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/11 failed.\nInput:\n99 99\n2574 1 99\n\nExpected output:\n2574 2 1\n\nYour output:\n2574 1 1\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

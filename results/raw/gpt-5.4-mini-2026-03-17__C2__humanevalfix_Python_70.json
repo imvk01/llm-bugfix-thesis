@@ -1,0 +1,28 @@
+{
+ "task": "humanevalfix/Python/70",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 432,
+ "tokens_out": 121,
+ "seconds": 2.3,
+ "bug_type": "operator misuse",
+ "feedback": "",
+ "patch": "def strange_sort_list(lst):\n    res = []\n    switch = True\n    while lst:\n        value = min(lst) if switch else max(lst)\n        res.append(value)\n        lst.remove(value)\n        switch = not switch\n    return res\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef strange_sort_list(lst):\n    res, switch = [], False\n    while lst:\n        res.append(min(lst) if switch else max(lst))\n        lst.remove(res[-1])\n        switch = not switch\n    return res\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef strange_sort_list(lst):\n    res, switch = [], False\n    while lst:\n        value = min(lst) if switch else max(lst)\n        res.append(value)\n        lst.remove(value)\n        switch = not switch\n    return res\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTraceback (most recent call last):\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpo1or6qe4/solution.py\", line 28, in <module>\n    check(strange_sort_list)\n    ~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmpo1or6qe4/solution.py\", line 15, in check\n    assert strange_sort_list([1, 2, 3, 4]) == [1, 4, 2, 3]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

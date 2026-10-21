@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc224_b/44610651",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 211,
+ "tokens_out": 186,
+ "seconds": 6.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "info = list(map(int, input().split()))\nn_rows = info[0]\nn_columns = info[1]\n\nmatrix = []\nfor i in range(n_rows):\n    matrix.append(list(map(int, input().split())))\n\ndoes_satisfy = True\n\nfor i in range(n_rows):\n    for j in range(n_rows):\n        if i < j:\n            for l in range(n_columns):\n                for k in range(n_columns):\n                    if l < k:\n                        if matrix[i][l] + matrix[j][k] > matrix[j][l] + matrix[i][k]:\n                            does_satisfy = False\n                            # print(matrix[i][l], matrix[j][k])\n                            # print(matrix[j][l], matrix[i][k])\n\nif does_satisfy:\n    print('Yes')\nelse:\n    print('No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ninfo = list(map(int, input().split()))\nn_rows = info[0]\nn_columns = info[1]\n\nmatrix = []\nfor i in range(n_rows):\n\tmatrix.append(list(map(int, input().split())))\n\ndoes_satisfy = True\n\nfor i in range(n_rows):\n\tfor j in range(n_rows):\n\t\tif i < j:\n\t\t\tfor l in range(n_columns):\n\t\t\t\tfor k in range(n_columns):\n\t\t\t\t\tif l < k:\n\t\t\t\t\t\tif matrix[i][l] + matrix[j][k] > matrix[j][l] + matrix[i][k]:\n\t\t\t\t\t\t\tdoes_satisfy = False\n\t\t\t\t\t\t\t# print(matrix[i][l], matrix[j][k])\n\t\t\t\t\t\t\t# print(matrix[j][l], matrix[i][k])\nif does_satisfy:\n\tprint('Yes')\nelse:\n\tprint('False')\n```\n"
+  }
+ ]
+}

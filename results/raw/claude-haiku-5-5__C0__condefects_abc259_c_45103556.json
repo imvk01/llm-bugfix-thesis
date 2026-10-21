@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc259_c/45103556",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 474,
+ "tokens_out": 710,
+ "seconds": 5.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "S=input()\nT=input()\n\nlis=[]\nlit=[]\n\ni=0\nkari=\"A\"\ncnt=0\nwhile i<=len(S)-1:\n    if i==0:\n        kari=S[i]\n        cnt+=1\n    else:\n        if S[i-1]==S[i]:\n            cnt+=1\n        else:\n            lis.append((kari,cnt))\n            kari=S[i]\n            cnt=1\n    i+=1\nlis.append((kari,cnt))\n\n\n\ni=0\nkari=\"A\"\ncnt=0\nwhile i<=len(T)-1:\n    if i==0:\n        kari=T[i]\n        cnt+=1\n    else:\n        if T[i-1]==T[i]:\n            cnt+=1\n        else:\n            lit.append((kari,cnt))\n            kari=T[i]\n            cnt=1\n    i+=1\nlit.append((kari,cnt))\n\n\n\nif len(lis)!=len(lit):\n    print(\"No\")\n    exit()\n\nfor i in range(len(lis)):\n    if lis[i][0]!=lit[i][0]:\n        print(\"No\")\n        exit()\n    else:\n        if lis[i][1]!=lit[i][1]:\n            if not (lis[i][1]>=2 and lis[i][1]<=lit[i][1]):\n                print(\"No\")\n                exit()\n\nprint(\"Yes\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS=input()\nT=input()\n\nlis=[]\nlit=[]\n\ni=0\nkari=\"A\"\ncnt=0\nwhile i<=len(S)-1:\n    if i==0:\n        kari=S[i]\n        cnt+=1\n    else:\n        if S[i-1]==S[i]:\n            cnt+=1\n        else:\n            lis.append((kari,cnt))\n            kari=S[i]\n            cnt=1\n    i+=1\nlis.append((kari,cnt))\n\n\n\ni=0\nkari=\"A\"\ncnt=0\nwhile i<=len(T)-1:\n    if i==0:\n        kari=T[i]\n        cnt+=1\n    else:\n        if T[i-1]==T[i]:\n            cnt+=1\n        else:\n            lit.append((kari,cnt))\n            kari=T[i]\n            cnt=1\n    i+=1\nlit.append((kari,cnt))\n\n\n\nif len(lis)!=len(lit):\n    print(\"No\")\n    exit()\n\nfor i in range(len(lis)):\n    if lis[i][0]!=lit[i][0]:\n        print(\"No\")\n        exit()\n    else:\n        if lis[i][1]!=lit[i][1]:\n            if lis[i][1]==1 or lit[i][1]==1:\n                print(\"No\")\n                exit()\n\nprint(\"Yes\")\n```\n"
+  }
+ ]
+}

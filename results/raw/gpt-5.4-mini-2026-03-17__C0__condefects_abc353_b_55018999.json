@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc353_b/55018999",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 127,
+ "tokens_out": 104,
+ "seconds": 1.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N, K = map(int, input().split())\nA = list(map(int, input().split()))\ni, num = 0, 0\nfor x in range(N):\n    if A[x] + i <= K:\n        i = i + A[x]\n    elif A[x] + i > K:\n        num += 1\n        i = 0\n        i = i + A[x]\nprint(num + 1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN,K=map(int,input().split())\nA=list(map(int,input().split()))\ni,num=0,0\nfor x in range(N):\n    if A[x]+i<=K:\n        i=i+A[x]\n        print(i,\"now1\")\n    elif A[x]+i>K:\n        num+=1\n        i=0\n        i=i+A[x]\n        print(i,\"now2\")\nprint(num+1)\n```\n"
+  }
+ ]
+}

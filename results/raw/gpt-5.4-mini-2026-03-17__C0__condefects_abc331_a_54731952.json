@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc331_a/54731952",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 143,
+ "tokens_out": 127,
+ "seconds": 1.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d += 1\n    if m + sm == M + 1:\n        m, sy = 1, 1\n    else:\n        m += sm\n    y += sy\n    return (y, m, d)\n\nprint(*resolve())\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef resolve():\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    sm, sy = 0, 0\n    if d == D:\n        d, sm = 1, 1\n    else:\n        d+=1\n    if m+sm == M+1:\n        m, sy = 1, 1\n    y += sy\n    return (y, m, d)\nprint(*resolve())\n```\n"
+  }
+ ]
+}

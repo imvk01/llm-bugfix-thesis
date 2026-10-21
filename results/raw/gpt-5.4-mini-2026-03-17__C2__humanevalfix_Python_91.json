@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/91",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 82,
+ "tokens_out": 54,
+ "seconds": 1.1,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def is_bored(S):\n    import re\n    sentences = re.split(r'[.?!]\\s*', S)\n    return sum(sentence[:2] == 'I ' for sentence in sentences)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef is_bored(S):\n    import re\n    sentences = re.split(r'[.?!]\\s*', S)\n    return sum(sentence[0:2] == ' I' for sentence in sentences)\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc247_b/45068335",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 235,
+ "tokens_out": 356,
+ "seconds": 3.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\n\nnames = []\n\nfor _ in range(N):\n    first, last = input().split()\n    names.append((first, last))\n\nfor i in range(N):\n    i_first, i_last = names[i]\n    is_first_ok, is_last_ok = True, True\n    for j in range(N):\n        if j == i:\n            continue\n\n        if i_first in names[j]:\n            is_first_ok = False\n\n        if i_last in names[j]:\n            is_last_ok = False\n\n    if is_first_ok or is_last_ok:\n        continue\n    else:\n        print(\"No\")\n        exit()\n\n\nprint(\"Yes\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\n\nnames = []\n\nfor _ in range(N):\n    first, last = input().split()\n    names.append((first, last))\n\nfor i in range(N):\n    i_first, i_last = names[i]\n    is_first_ok, is_last_ok = True, True\n    for j in range(N):\n        \n        if i_first in names[j]:\n            is_first_ok = False\n        \n        if i_last in names[j]:\n            is_last_ok = False\n\n    if is_first_ok or is_last_ok:\n        continue\n    else:\n        print(\"No\")\n        exit()\n\n\nprint(\"Yes\")\n```\n"
+  }
+ ]
+}

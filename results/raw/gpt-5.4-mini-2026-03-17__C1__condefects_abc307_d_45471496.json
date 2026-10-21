@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc307_d/45471496",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 216,
+ "tokens_out": 138,
+ "seconds": 1.4,
+ "bug_type": "",
+ "feedback": "Test 2/48 failed.\nInput:\n6\n(c)d)e\n\nExpected output:\nd)e\n\nYour output:\n(c)d)e\n\n",
+ "patch": "from collections import deque\nN = int(input())\nS = input()\n\nL = deque()\ntemp = []\nfor s in S:\n    if s != \"(\" and s != \")\":\n        temp.append(s)\n    elif s == \"(\":\n        if temp:\n            L.append(\"\".join(temp))\n        temp.clear()\n        temp.append(\"(\")\n    elif s == \")\":\n        if temp:\n            L.append(\"\".join(temp))\n            temp.clear()\n        if L and L[-1] == \"(\":\n            L.pop()\n        else:\n            L.append(\")\")\n\nif temp:\n    L.append(\"\".join(temp))\n\nprint(\"\".join(L))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom collections import deque\nN = int(input())\nS = input()\n\nL = deque()\ntemp = []\nfor s in S:\n    if s != \"(\" and s != \")\":\n        temp.append(s)\n    elif s == \"(\":\n        if temp:\n            L.append(\"\".join(temp))\n        temp.clear()\n        temp.append(\"(\")\n    elif s == \")\":\n        if temp:\n            L.append(\"\".join(temp))\n            temp.clear()\n        if L and L[-1][0] == \"(\":\n            L.pop()\n        else:\n            L.append(\")\")\n\nif temp:\n    L.append(\"\".join(temp))\n\nprint(\"\".join(L))\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n8\na(b(d))c\nOutput:\nac\n\n# Example\nInput:\n5\na(b)(\nOutput:\na(\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nfrom collections import deque\nN = int(input())\nS = input()\n\nL = deque()\ntemp = []\nfor s in S:\n    if s != \"(\" and s != \")\":\n        temp.append(s)\n    elif s == \"(\":\n        if temp:\n            L.append(\"\".join(temp))\n        temp.clear()\n        temp.append(\"(\")\n    elif s == \")\":\n        if temp:\n            L.append(\"\".join(temp))\n            temp.clear()\n        if L and L[-1] == \"(\":\n            L.pop()\n        else:\n            L.append(\")\")\n\nif temp:\n    L.append(\"\".join(temp))\n\nprint(\"\".join(L))\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/48 failed.\nInput:\n6\n(c)d)e\n\nExpected output:\nd)e\n\nYour output:\n(c)d)e\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

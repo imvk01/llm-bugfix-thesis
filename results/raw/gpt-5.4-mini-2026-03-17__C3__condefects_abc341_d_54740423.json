@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc341_d/54740423",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 505,
+ "tokens_out": 222,
+ "seconds": 3.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import math\nn, m, k = map(int, input().split())\nq = (n * m) // math.gcd(n, m)\nleft = 0\nright = int(2e18)\nwhile right - left > 1:\n    x = (left + right) // 2\n    if x // n + x // m - 2 * (x // q) >= k:\n        right = x\n    else:\n        left = x\nprint(right)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport math\nn,m,k=map(int,input().split())\nq=(n*m)/math.gcd(n,m)\nmin=1\nmax=int(2e18)\nwhile (max-min)>1:\n  x=(max+min)//2\n  if x//n + x//m - x//q*2 >= k:\n    max = x\n  else:\n    min = x\nprint(max)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n2 3 5\nOutput:\n9\n\n# Example\nInput:\n1 2 3\nOutput:\n5\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nimport math\nn, m, k = map(int, input().split())\nq = (n * m) // math.gcd(n, m)\nleft = 1\nright = int(2e18)\nwhile (right - left) > 1:\n    x = (right + left) // 2\n    if x // n + x // m - x // q * 2 >= k:\n        right = x\n    else:\n        left = x\nprint(right)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 4/35 failed.\nInput:\n2 1 1\n\nExpected output:\n1\n\nYour output:\n2\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

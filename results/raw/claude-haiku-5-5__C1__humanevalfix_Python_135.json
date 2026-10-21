@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/135",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 217,
+ "tokens_out": 73,
+ "seconds": 0.9,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def can_arrange(arr):\n    ind=-1\n    i=1\n    while i<len(arr):\n      if arr[i]<arr[i-1]:\n        ind=i\n      i+=1\n    return ind\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef can_arrange(arr):\n    ind=-1\n    i=1\n    while i<len(arr):\n      if arr[i]<arr[i-1]:\n        ind=i\n      i+=1\n      ind-=1\n    return ind\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(can_arrange):\n    # Check some simple cases\n    assert can_arrange([1,2,4,3,5])==3\n    assert can_arrange([1,2,3])==-1\ncheck(can_arrange)\n```\n"
+  }
+ ]
+}

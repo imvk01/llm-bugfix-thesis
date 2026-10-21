@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc328_b/54743139",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 421,
+ "tokens_out": 481,
+ "seconds": 3.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N=int(input())\nD=input().split()\nans=0\nfor Mon in range(1,N+1):\n  Mlist=list(str(Mon))\n  for Day in range(1,int(D[Mon-1])+1):\n    Dlist=list(str(Day))\n    \n    if len(Mlist)==1 and len(Dlist)==1 and Mlist[0]==Dlist[0]:\n      ans+=1\n      # print(Mon,Day)\n    if len(Mlist)==1 and len(Dlist)==2 and Mlist[0]==Dlist[0]==Dlist[1]:\n      ans+=1\n      # print(Mon,Day)\n    if len(Mlist)==2 and len(Dlist)==1 and Mlist[0]==Mlist[1]==Dlist[0]:\n      ans+=1\n      # print(Mon,Day)\n    if len(Mlist)==2 and len(Dlist)==2 and Mlist[0]==Mlist[1]==Dlist[0]==Dlist[1]:\n      ans+=1\n      # print(Mon,Day)\n      \n    \n\n\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN=int(input())\nD=input().split()\nans=0\nfor Mon in range(1,N+1):\n  Mlist=list(str(Mon))\n  for Day in range(1,int(D[Mon-1])):\n    Dlist=list(str(Day))\n    \n    if len(Mlist)==1 and len(Dlist)==1 and Mlist[0]==Dlist[0]:\n      ans+=1\n      # print(Mon,Day)\n    if len(Mlist)==1 and len(Dlist)==2 and Mlist[0]==Dlist[0]==Dlist[1]:\n      ans+=1\n      # print(Mon,Day)\n    if len(Mlist)==2 and len(Dlist)==1 and Mlist[0]==Mlist[1]==Dlist[0]:\n      ans+=1\n      # print(Mon,Day)\n    if len(Mlist)==2 and len(Dlist)==2 and Mlist[0]==Mlist[1]==Dlist[0]==Dlist[1]:\n      ans+=1\n      # print(Mon,Day)\n      \n    \n\n\nprint(ans)\n```\n"
+  }
+ ]
+}

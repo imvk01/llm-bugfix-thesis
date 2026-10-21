@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc323_a/54475716",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 128,
+ "tokens_out": 51,
+ "seconds": 2.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "s = input()\n\nok = True\nfor i in range(1, 16, 2):\n    ok = s[i] == '0' and ok\n\nprint('Yes' if ok else 'No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ns = input()\n\nok = True\nfor i in range(2, 16, 2):\n    ok = s[i] == '0' and ok\n    \nprint('Yes' if ok else 'No')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n1001000000001010\nOutput:\nNo\n\n# Example\nInput:\n1010100000101000\nOutput:\nYes\n\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "task": "condefects/abc239_c/46171405",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": false,
+ "rounds": 3,
+ "tokens_in": 804,
+ "tokens_out": 291,
+ "seconds": 3.4,
+ "bug_type": "",
+ "feedback": "Test 2/20 failed.\nInput:\n0 1 2 3\n\nExpected output:\nNo\n\nYour output:\nYes\n\n",
+ "patch": "p, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\np, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (2, 4, 10, 16, 20):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\np, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/20 failed.\nInput:\n0 1 2 3\n\nExpected output:\nNo\n\nYour output:\nYes\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\np, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (2, 4, 5, 8, 10, 13, 16, 17, 18, 20):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/20 failed.\nInput:\n0 1 2 3\n\nExpected output:\nNo\n\nYour output:\nYes\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\np, q, r, s = [int(x) for x in input().split()]\nd = (p - r) ** 2 + (q - s) ** 2\nif d in (1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20):\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/20 failed.\nInput:\n0 1 2 3\n\nExpected output:\nNo\n\nYour output:\nYes\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc277_b/45577199",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 222,
+ "tokens_out": 135,
+ "seconds": 1.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n=int(input())\na=[]\nb=['H', 'D', 'C', 'S']\nfirst = set(b)\nsecond = set(['A', '2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K'])\ntmp = set()\nanswer = \"Yes\"\nfor i in range(n):\n    c=input()\n    if (c[0] not in first or c[1] not in second or c in tmp):\n        answer = \"No\"\n\n    tmp.add(c)\n\nprint(answer)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn=int(input())\na=[]\nb=['H', 'D', 'C', 'S']\nfirst = set(b)\nsecond = set(['A', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K'])\ntmp = set()\nanswer = \"Yes\"\nfor i in range(n):\n    c=input()\n    if (c[0] not in first or c[1] not in second or c in tmp):\n        answer = \"No\"\n\n    tmp.add(c)\n\nprint(answer)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\nH3\nDA\nD3\nSK\nOutput:\nYes\n\n# Example\nInput:\n5\nH3\nDA\nCK\nH3\nS7\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

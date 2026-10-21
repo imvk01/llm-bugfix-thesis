@@ -1,0 +1,36 @@
+{
+ "task": "condefects/abc240_a/45456899",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 3,
+ "tokens_in": 1251,
+ "tokens_out": 355,
+ "seconds": 6.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "A,B = map(int,input().split())\n\nif B-A == 1 or A-B == 1 or B-A == 9 or A-B == 9:\n  print(\"Yes\")\nelse:\n  print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nA,B = map(int,input().split())\n\nif B-A == 1 or A-B == 9:\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 5\nOutput:\nYes\n\n# Example\nInput:\n3 5\nOutput:\nNo\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug is in the condition: `A-B == 9` should be `A-B == 9` for a 1\u20139 cycle with 9 and 1 adjacent, but the correct adjacency check should be for the pair (9, 1) in either order. The original checks `B-A == 1` (covers 4\u21925, 8\u21929) and `A-B == 9` (covers 10\u21921), which doesn't correctly handle the wraparound case. The intended wraparound is that 9 and 1 are adjacent, so the check should be `A-B == 8` (for A=9, B=1).\n\n```python\nA,B = map(int,input().split())\n\nif B-A == 1 or A-B == 8:\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 16/16 failed.\nInput:\n1 10\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nA,B = map(int,input().split())\n\nif B-A == 1 or A-B == 9:\n  print(\"Yes\")\nelse:\n  print(\"No\")\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 16/16 failed.\nInput:\n1 10\n\nExpected output:\nYes\n\nYour output:\nNo\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

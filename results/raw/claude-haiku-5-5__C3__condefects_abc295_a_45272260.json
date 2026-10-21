@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc295_a/45272260",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 235,
+ "tokens_out": 135,
+ "seconds": 1.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n=int(input())\nx=list(input().split())\neng=[\"and\",\"not\",\"that\",\"the\",\"you\"]\n\nfor i in range(n):\n    if x[i] in eng:\n        print(\"Yes\")\n        break\n    elif i==n-1:\n        print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn=int(input())\nx=list(input().split())\neng=[\"and\",\"not\",\"that\",\"the\",\"you\"]\n\nfor i in range(n):\n    print(i)\n    print(x[i])\n    if x[i] in eng:\n        print(\"Yes\")\n        break\n    elif i==n-1:\n        print(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n10\nin that case you should print yes and not no\nOutput:\nYes\n\n# Example\nInput:\n10\nin diesem fall sollten sie no und nicht yes ausgeben\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

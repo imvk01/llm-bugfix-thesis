@@ -1,0 +1,28 @@
+{
+ "task": "humanevalfix/Python/157",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 495,
+ "tokens_out": 86,
+ "seconds": 2.0,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "def right_angle_triangle(a, b, c):\n    return a * a + b * b == c * c or a * a + c * c == b * b or b * b + c * c == a * a\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef right_angle_triangle(a, b, c):\n    return c*c == a*a + b*b\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(right_angle_triangle):\n    # Check some simple cases\n    assert right_angle_triangle(3, 4, 5) == True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert right_angle_triangle(1, 2, 3) == False\ncheck(right_angle_triangle)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef right_angle_triangle(a, b, c):\n    return a * a + b * b == c * c\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTraceback (most recent call last):\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp_rtpu8ab/solution.py\", line 23, in <module>\n    check(right_angle_triangle)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp_rtpu8ab/solution.py\", line 11, in check\n    assert right_angle_triangle(10, 6, 8) == True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

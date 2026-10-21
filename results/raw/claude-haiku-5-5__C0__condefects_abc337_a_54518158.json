@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc337_a/54518158",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 171,
+ "tokens_out": 124,
+ "seconds": 1.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\n\nscoreX = 0\nscoreY = 0\nfor i in range(N):\n  X, Y = map(int, input().split())\n  scoreX += X\n  scoreY += Y\nif scoreX > scoreY:\n  print('Takahashi')\nelif scoreX < scoreY:\n  print('Aoki')\nelse:\n  print('Draw')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\n\nscoreX = 0\nscoreY = 0\nfor i in range(N):\n  X, Y = map(int, input().split())\n  scoreX += X\n  scoreY += Y\nif scoreX > scoreY:\n  print('Takahashi')\nelif scoreX < scoreY:\n  print('Aoki')\nelse:\n  print('draw')\n```\n"
+  }
+ ]
+}

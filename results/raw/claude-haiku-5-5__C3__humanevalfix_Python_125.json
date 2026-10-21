@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/125",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 241,
+ "tokens_out": 152,
+ "seconds": 1.3,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def split_words(txt):\n    if \" \" in txt:\n        return txt.split()\n    elif \",\" in txt:\n        return txt.replace(',', ' ').split()\n    else:\n        return len([i for i in txt if i.islower() and ord(i)%2 == 0])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef split_words(txt):\n    if \" \" in txt:\n        return txt.split()\n    elif \",\" in txt:\n        return txt.replace(' ',',').split()\n    else:\n        return len([i for i in txt if i.islower() and ord(i)%2 == 0])\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(split_words):\n    assert split_words(\"Hello world!\") == [\"Hello\",\"world!\"]\n    assert split_words(\"Hello,world!\") == [\"Hello\",\"world!\"]\n    assert split_words(\"abcdef\") == 3\ncheck(split_words)\n```\n"
+  }
+ ]
+}

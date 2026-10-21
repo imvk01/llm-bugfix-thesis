@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc226_a/45900046",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 256,
+ "tokens_out": 94,
+ "seconds": 2.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "from decimal import Decimal, ROUND_HALF_UP\n\ns = input()\n\nprint(int(Decimal(s).quantize(Decimal('1'), rounding=ROUND_HALF_UP)))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n\ns = float(input())\n\nprint(round(s))\n\n        \n        \n    \n    \n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ns = float(input())\n\nprint(round(s))\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 7/12 failed.\nInput:\n42.500\n\nExpected output:\n43\n\nYour output:\n42\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

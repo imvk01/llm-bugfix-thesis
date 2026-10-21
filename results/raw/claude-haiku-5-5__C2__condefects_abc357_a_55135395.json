@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc357_a/55135395",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 140,
+ "tokens_out": 261,
+ "seconds": 2.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N,M=map(int,input().split())\nH = list(map(int,input().split()))\ncnt=0\nfor i in range(len(H)):\n    if M-H[i] < 0:\n        break\n    M = M - H[i]\n    cnt += 1\nprint(cnt)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN,M=map(int,input().split())\nH = list(map(int,input().split()))\ncnt=0\nfor i in range(len(H)):\n    if M-H[i] <= 0:\n        break\n    M = M - H[i]\n    cnt += 1\nprint(cnt)\n```\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc340_b/54768693",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 136,
+ "tokens_out": 58,
+ "seconds": 1.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\n\nA = []\nfor i in range(N):\n  query, num = map(int, input().split())\n  if query == 1:\n    A.append(num)\n  elif query == 2:\n    print(A[-num])\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN = int(input())\n\nA = []\nfor i in range(N):\n  query, num = map(int,input().split())\n  if query == 1:\n    A.append(num)\n  elif query == 2:\n    print(A[-1])\n    \n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5\n1 20\n1 30\n2 1\n1 40\n2 3\nOutput:\n30\n20\n\n```\n"
+  }
+ ]
+}

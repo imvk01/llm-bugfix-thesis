@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc259_c/46054515",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 234,
+ "tokens_out": 220,
+ "seconds": 3.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "s = input()\nt = input()\nls = []\nlt = []\nc = 1\nfor i in range(len(s)):\n    if i != len(s)-1 and s[i] == s[i+1]:\n        c += 1\n    else:\n        ls.append([s[i],c])\n        c = 1\nc = 1\nfor i in range(len(t)):\n    if i != len(t)-1 and t[i] == t[i+1]:\n        c += 1\n    else:\n        lt.append([t[i],c])\n        c = 1\nif len(ls) != len(lt):\n    print(\"No\")\nelse:\n    for i in range(len(ls)):\n        if ls[i][0] != lt[i][0] or ls[i][1] > lt[i][1] or (ls[i][1] == 1 and lt[i][1] > 1):\n            print(\"No\")\n            break\n    else:\n        print(\"Yes\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ns = input()\nt = input()\nls = []\nlt = []\nc = 1\nfor i in range(len(s)):\n    if i != len(s)-1 and s[i] == s[i+1]:\n        c += 1\n    else:\n        ls.append([s[i],c])\n        c = 1\nc = 1\nfor i in range(len(t)):\n    if i != len(t)-1 and t[i] == t[i+1]:\n        c += 1\n    else:\n        lt.append([t[i],c])\n        c = 1\nif len(ls) != len(lt):\n    print(\"No\")\nelse:\n    for i in range(len(ls)):\n        if ls[i][0] != lt[i][0] or (ls[i][1] == 1 and lt[i][1] > 1):\n            print(\"No\")\n            break\n    else:\n        print(\"Yes\")\n```\n"
+  }
+ ]
+}

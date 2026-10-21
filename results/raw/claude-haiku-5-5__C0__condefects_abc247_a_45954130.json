@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc247_a/45954130",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 104,
+ "tokens_out": 59,
+ "seconds": 1.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "a=list(input())\na[3]=a[2]\na[2]=a[1]\na[1]=a[0]\na[0]=\"0\"\nprint(\"\".join(a))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\na=list(input())\na[3]=a[2]\na[2]=a[1]\na[1]=a[0]\na[0]=\"0\"\nprint(a)\n```\n"
+  }
+ ]
+}

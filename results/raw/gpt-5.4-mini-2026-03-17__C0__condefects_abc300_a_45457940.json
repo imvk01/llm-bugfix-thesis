@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc300_a/45457940",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 88,
+ "tokens_out": 60,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N, A, B = map(int, input().split())\nC = list(map(int, input().split()))\n\nfor i in range(len(C)):\n    if C[i] == A + B:\n        print(i + 1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN, A, B = map(int, input().split())\nC = list(map(int, input().split()))\nprint(C)\nfor i in range(len(C)):\n  if C[i] == A + B:\n    print(i+1)\n```\n"
+  }
+ ]
+}

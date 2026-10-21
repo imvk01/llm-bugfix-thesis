@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc278_b/45297542",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 683,
+ "tokens_out": 304,
+ "seconds": 3.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "h, m = map(int, input().split())\n\nwhile True:\n  a = h // 10\n  b = h % 10\n  c = m // 10\n  d = m % 10\n  h2 = a * 10 + c\n  m2 = b * 10 + d\n  if 0 <= h2 <= 23 and 0 <= m2 <= 59:\n    print(a * 10 + b, c * 10 + d)\n    break\n  total = h * 60 + m + 1\n  h = (total // 60) % 24\n  m = total % 60\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef f(h , m) :\n  a = h // 10\n  b = h % 10\n  c = m // 10\n  d = m % 10\n  h2 = a * 10 + c\n  m2 = b * 10 + d\n  if 0 <= h2 <= 23 and 0 <= m2 <= 59 :\n    print(a * 10 + b , c * 10 + d)\n    exit()\n    \nh , m = map(int,input().split())\n\nwhile True :\n  f(h , m)\n  total = h * 60 + m + 1\n  h = total // 60\n  m = total % 60\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n1 23\nOutput:\n1 23\n\n# Example\nInput:\n19 57\nOutput:\n20 0\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef f(h, m):\n  a = h // 10\n  b = h % 10\n  c = m // 10\n  d = m % 10\n  h2 = a * 10 + c\n  m2 = b * 10 + d\n  if 0 <= h2 <= 23 and 0 <= m2 <= 59:\n    print(a * 10 + b, c * 10 + d)\n    exit()\n    \nh, m = map(int, input().split())\n\nwhile True:\n  f(h, m)\n  total = h * 60 + m + 1\n  h = total // 60\n  m = total % 60\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 9/15 failed.\nInput:\n23 59\n\nExpected output:\n0 0\n\nYour output:\n24 0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

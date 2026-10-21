@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc313_a/45698032",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 390,
+ "tokens_out": 114,
+ "seconds": 2.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n=int(input())\np=list(map(int,input().split()))\nm=max(p)\nans=0 if p[0]==m and p.count(m)==1 else m+1-p[0]\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn=int(input())\np=list(map(int,input().split()))\nans=p[0] if p.count(max(p))==1 and p[0]==max(p) else max(p)+1-p[0]\nprint(ans)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\n5 15 2 10\nOutput:\n11\n\n# Example\nInput:\n4\n15 5 2 10\nOutput:\n0\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn=int(input())\np=list(map(int,input().split()))\nans=p[0] if p.count(max(p))==1 and p[0]==max(p) else max(p)-p[0]+1\nprint(ans)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/15 failed.\nInput:\n4\n15 5 2 10\n\nExpected output:\n0\n\nYour output:\n15\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

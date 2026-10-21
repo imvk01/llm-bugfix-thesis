@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc328_b/54743139",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 345,
+ "tokens_out": 243,
+ "seconds": 3.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nD = list(map(int, input().split()))\nans = 0\nfor Mon in range(1, N + 1):\n    Mlist = list(str(Mon))\n    for Day in range(1, D[Mon - 1] + 1):\n        Dlist = list(str(Day))\n\n        if len(Mlist) == 1 and len(Dlist) == 1 and Mlist[0] == Dlist[0]:\n            ans += 1\n        if len(Mlist) == 1 and len(Dlist) == 2 and Mlist[0] == Dlist[0] == Dlist[1]:\n            ans += 1\n        if len(Mlist) == 2 and len(Dlist) == 1 and Mlist[0] == Mlist[1] == Dlist[0]:\n            ans += 1\n        if len(Mlist) == 2 and len(Dlist) == 2 and Mlist[0] == Mlist[1] == Dlist[0] == Dlist[1]:\n            ans += 1\n\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN=int(input())\nD=input().split()\nans=0\nfor Mon in range(1,N+1):\n  Mlist=list(str(Mon))\n  for Day in range(1,int(D[Mon-1])):\n    Dlist=list(str(Day))\n    \n    if len(Mlist)==1 and len(Dlist)==1 and Mlist[0]==Dlist[0]:\n      ans+=1\n      # print(Mon,Day)\n    if len(Mlist)==1 and len(Dlist)==2 and Mlist[0]==Dlist[0]==Dlist[1]:\n      ans+=1\n      # print(Mon,Day)\n    if len(Mlist)==2 and len(Dlist)==1 and Mlist[0]==Mlist[1]==Dlist[0]:\n      ans+=1\n      # print(Mon,Day)\n    if len(Mlist)==2 and len(Dlist)==2 and Mlist[0]==Mlist[1]==Dlist[0]==Dlist[1]:\n      ans+=1\n      # print(Mon,Day)\n      \n    \n\n\nprint(ans)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n12\n31 29 31 30 31 30 31 31 30 31 30 31\nOutput:\n13\n\n# Example\nInput:\n10\n10 1 2 3 4 5 6 7 8 100\nOutput:\n1\n\n```\n"
+  }
+ ]
+}

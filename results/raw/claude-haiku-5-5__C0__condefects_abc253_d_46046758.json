@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc253_d/46046758",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 301,
+ "tokens_out": 1469,
+ "seconds": 7.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n,a,b=map(int,input().split())\nif a>b:\n  a,b=b,a\nax,bx=a,b\nwhile ax>0:\n  ax,bx=bx%ax,ax\ng=bx\nans=0\nconst=a*b//g\nrui=n//const\nza=n%const\nans+=(rui*const*2+za+1)*za//2-(rui*const*2+za//a*a+a)*(za//a)//2-(rui*const*2+za//b*b+b)*(za//b)//2\nans+=rui*(rui-1)//2*const*(const-const//a-const//b+1)\nans+=rui*(const*(const+1)//2-const*(1+const//a)//2-const*(1+const//b)//2+const)\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn,a,b=map(int,input().split())\nif a>b:\n  a,b=b,a\nax,bx=a,b\nwhile ax>0:\n  ax,bx=bx%ax,ax\ng=bx\nans=0\nconst=a*b//g\nrui=n//const\nza=n%const\nans+=(rui*const*2+za+1)*za//2-(rui*const*2+za//a*a+a)*(za//a)//2-(rui*const*2+za//b*b+b)*(za//b)//2\nans+=rui*const*(const+1)//2*(const-const//a-const//b+1)\nans+=rui*(const*(const+1)//2-const*(1+const//a)//2-const*(1+const//b)//2+const)\nprint(ans)\n```\n"
+  }
+ ]
+}

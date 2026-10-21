@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc224_a/45808243",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 147,
+ "tokens_out": 43,
+ "seconds": 1.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "A = input()\nif A[len(A) - 1] == \"r\":\n    print(\"er\")\nelse:\n    print(\"ist\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nA = input()\nif A[len(A) - 1] == \"r\":\n    print(\"er\")\nelse:\n    print(\"st\")\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\natcoder\nOutput:\ner\n\n# Example\nInput:\ntourist\nOutput:\nist\n\n```\n"
+  }
+ ]
+}

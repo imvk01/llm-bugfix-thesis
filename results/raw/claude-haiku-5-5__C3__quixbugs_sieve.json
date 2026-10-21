@@ -1,0 +1,20 @@
+{
+ "task": "quixbugs/sieve",
+ "dataset": "quixbugs",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 240,
+ "tokens_out": 211,
+ "seconds": 1.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "def sieve(max):\n    primes = []\n    for n in range(2, max + 1):\n        if all(n % p > 0 for p in primes):\n            primes.append(n)\n    return primes\n\n\"\"\"\nSieve of Eratosthenes\nprime-sieve\n\nInput:\n    max: A positive int representing an upper bound.\n\nOutput:\n    A list containing all primes up to and including max\n\"\"\"\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef sieve(max):\n    primes = []\n    for n in range(2, max + 1):\n        if any(n % p > 0 for p in primes):\n            primes.append(n)\n    return primes\n\n\"\"\"\nSieve of Eratosthenes\nprime-sieve\n\nInput:\n    max: A positive int representing an upper bound.\n\nOutput:\n    A list containing all primes up to and including max\n\"\"\"\n\n```\n\nThe correct code must satisfy these examples:\n```python\nsieve(*[1]) == []\nsieve(*[2]) == [2]\nsieve(*[4]) == [2, 3]\n```\n"
+  }
+ ]
+}

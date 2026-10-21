@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/134",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 322,
+ "tokens_out": 164,
+ "seconds": 1.4,
+ "bug_type": "function misuse",
+ "feedback": "",
+ "patch": "def check_if_last_char_is_a_letter(txt):\n \n    check = txt.split(' ')[-1]\n    return True if len(check) == 1 and (65 <= ord(check.upper()) <= 90) else False\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef check_if_last_char_is_a_letter(txt):\n \n    check = txt.split(' ')[-1]\n    return True if len(check) == 1 and (97 <= ord(check.upper()) <= 122) else False\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(check_if_last_char_is_a_letter):\n    # Check some simple cases\n    assert check_if_last_char_is_a_letter(\"apple pi e\") == True\n    assert check_if_last_char_is_a_letter(\"\") == False\n    assert check_if_last_char_is_a_letter(\"apple pie\") == False\n    assert check_if_last_char_is_a_letter(\"apple pi e \") == False\n    # Check some edge cases that are easy to work out by hand.\n    assert True\ncheck(check_if_last_char_is_a_letter)\n```\n"
+  }
+ ]
+}

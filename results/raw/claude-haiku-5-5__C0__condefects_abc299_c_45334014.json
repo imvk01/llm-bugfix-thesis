@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc299_c/45334014",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 190,
+ "tokens_out": 134,
+ "seconds": 1.2,
+ "bug_type": "",
+ "feedback": "Test 1/29 failed.\nInput:\n10\no-oooo---o\n\nExpected output:\n4\n\nYour output:\n1\n4\n\n",
+ "patch": "n=int(input())\ns=input()\nok=False\ncnt=0\nans=0\nfor i in range(n):\n    if s[i]==\"o\":\n        cnt+=1\n    else:\n        ok=True\n        ans=max(ans,cnt)\n        cnt=0\nif ok:\n    ans=max(ans,cnt)\n    print(cnt)\nprint(ans if ans>0 else -1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn=int(input())\ns=input()\nok=False\ncnt=0\nans=0\nfor i in range(n):\n    if s[i]==\"o\":\n        cnt+=1\n    else:\n        ok=True\n        ans=max(ans,cnt)\n        print(cnt)\n        cnt=0\nif ok:\n    ans=max(ans,cnt)\n    print(cnt)\nprint(ans if ans>0 else -1)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nn=int(input())\ns=input()\nok=False\ncnt=0\nans=0\nfor i in range(n):\n    if s[i]==\"o\":\n        cnt+=1\n    else:\n        ok=True\n        ans=max(ans,cnt)\n        cnt=0\nif ok:\n    ans=max(ans,cnt)\n    print(cnt)\nprint(ans if ans>0 else -1)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/29 failed.\nInput:\n10\no-oooo---o\n\nExpected output:\n4\n\nYour output:\n1\n4\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

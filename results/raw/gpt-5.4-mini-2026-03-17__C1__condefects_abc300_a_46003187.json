@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc300_a/46003187",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 158,
+ "tokens_out": 76,
+ "seconds": 1.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import sys\n\nN, A, B = (int(x) for x in input().split())\nC = list(map(int, input().split()))\n\nsumAB = A + B\n\nfor i in range(len(C)):\n    if C[i] == sumAB:\n        print(i + 1)\n        exit()\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport sys\n\nN,A,B = (int(x) for x in input().split())\nC = list(map(int,input().split()))\n\nsumAB = A + B\n\nfor i in range(len(C)):\n    #print(\"{} {}\".format(i,C[i]))\n    if C[i] == sumAB:\n        print(i)\n        exit\n    \n    \n\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 125 175\n200 300 400\nOutput:\n2\n\n# Example\nInput:\n1 1 1\n2\nOutput:\n1\n\n```\n"
+  }
+ ]
+}

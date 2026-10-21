@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc257_e/45047426",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 638,
+ "tokens_out": 1002,
+ "seconds": 5.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import sys\nfrom functools import lru_cache\nfrom collections import defaultdict\n\n\nsys.setrecursionlimit(10**9)\ndef I(): return input()\ndef IS(): return input().split()\ndef II(): return int(input())\ndef LI(): return list(input())\ndef MI(): return map(int,input().split())\ndef LMI(): return list(map(int,input().split()))\ndef LLMI(number): return [list(map(int,input().split())) for _ in range(number)]\n\ndef generate_input()->list:\n    import random\n    inputdata = []\n    n = random.randint(0, 100)\n    inputdata.append(n)\n    return inputdata\n\n\ndef simple_solve(n):\n    ans = 0\n    return ans\n\n\ndef solve(n, c):\n    min_cost = min(c)\n    digits = n // min_cost\n    new_c = []\n    for v in c:\n        new_c.append(v - min_cost)\n    remain_cash = n - (digits * min_cost)\n    new_c.reverse()\n    ans = []\n    for i, v in enumerate(new_c):\n        if remain_cash >= v:\n            if v == 0:\n                cnt = digits - len(ans)\n            else:\n                cnt = min(remain_cash // v, digits - len(ans))\n                remain_cash -= cnt * v\n            for j in range(cnt):\n                ans.append(str(9-i))\n        else:\n            continue\n\n    return ''.join(ans)\n\n\nif __name__=='__main__':\n    test = False\n    if test:\n        inputdata = generate_input()\n        a = simple_solve(*inputdata)\n        b = solve(*inputdata)\n        if a != b:\n            print(*inputdata)\n            print(a, b)\n            exit(1)\n    else:\n        inputdata = []\n        inputdata.append(II())\n        inputdata.append(LMI())\n        print(solve(*inputdata))\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport sys\nfrom functools import lru_cache\nfrom collections import defaultdict\n\n\nsys.setrecursionlimit(10**9)\ndef I(): return input()\ndef IS(): return input().split()\ndef II(): return int(input())\ndef LI(): return list(input())\ndef MI(): return map(int,input().split())\ndef LMI(): return list(map(int,input().split()))\ndef LLMI(number): return [list(map(int,input().split())) for _ in range(number)]\n\ndef generate_input()->list:\n    import random\n    inputdata = []\n    n = random.randint(0, 100)\n    inputdata.append(n)\n    return inputdata\n\n\ndef simple_solve(n):\n    ans = 0\n    return ans\n\n\ndef solve(n, c):\n    min_cost = min(c)\n    digits = n // min_cost\n    new_c = []\n    for v in c:\n        new_c.append(v - min_cost)\n    remain_cash = n - (digits * min_cost)\n    new_c.reverse()\n    ans = []\n    for i, v in enumerate(new_c):\n        if remain_cash >= v:\n            if v == 0:\n                cnt = digits - len(ans)\n            else:\n                cnt = remain_cash // v\n                remain_cash -= cnt * v\n            for j in range(cnt):\n                ans.append(str(9-i))\n        else:\n            continue\n\n    return ''.join(ans)\n\n\nif __name__=='__main__':\n    test = False\n    if test:\n        inputdata = generate_input()\n        a = simple_solve(*inputdata)\n        b = solve(*inputdata)\n        if a != b:\n            print(*inputdata)\n            print(a, b)\n            exit(1)\n    else:\n        inputdata = []\n        inputdata.append(II())\n        inputdata.append(LMI())\n        print(solve(*inputdata))\n```\n"
+  }
+ ]
+}

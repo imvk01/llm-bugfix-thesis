@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc177_a/53803564",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 269,
+ "tokens_out": 527,
+ "seconds": 3.4,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "A = list(map(int, input().split()))\nN = int(input())\nX = list(map(int, input().split()))\n\n\nprices = [1, 5, 10, 50, 100, 500]\n\n\nvalid = True\nfor i in range(1, 6):\n    n = 0\n    for x in X:\n        n += x % prices[i]\n    if n > A[i - 1]:\n        valid = False\n        break\n    A[i] += (A[i - 1] - n) // prices[i]\n    X = [x // prices[i] for x in X]\n    prices = [p // prices[i] for p in prices]\n\nif valid and sum(X) <= A[-1]:\n    print(\"Yes\")\nelse:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nA = list(map(int, input().split()))\nN = int(input())\nX = list(map(int, input().split()))\n\n\nprices = [1, 5, 10, 50, 100, 500]\n\n\nvalid = True\nfor i in range(1, 6):\n    n = 0\n    for x in X:\n        n += x % prices[i]\n    if n > A[i - 1]:\n        valid = False\n        break\n    A[i] += (A[i - 1] - n) // prices[i]\n    X = [x // prices[i] for x in X]\n    prices = [p // prices[i] for p in prices]\n\nif valid and sum(prices) <= A[-1]:\n    print(\"Yes\")\nelse:\n    print(\"No\")\n\n```\n"
+  }
+ ]
+}

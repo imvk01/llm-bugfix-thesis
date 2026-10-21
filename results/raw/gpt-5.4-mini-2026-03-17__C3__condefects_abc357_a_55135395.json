@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc357_a/55135395",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 157,
+ "tokens_out": 69,
+ "seconds": 1.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N, M = map(int, input().split())\nH = list(map(int, input().split()))\ncnt = 0\nfor i in range(len(H)):\n    if M - H[i] < 0:\n        break\n    M -= H[i]\n    cnt += 1\nprint(cnt)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN,M=map(int,input().split())\nH = list(map(int,input().split()))\ncnt=0\nfor i in range(len(H)):\n    if M-H[i] <= 0:\n        break\n    M = M - H[i]\n    cnt += 1\nprint(cnt)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n5 10\n2 3 2 5 3\nOutput:\n3\n\n# Example\nInput:\n5 10\n2 3 2 3 5\nOutput:\n4\n\n```\n"
+  }
+ ]
+}

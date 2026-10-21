@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc299_c/45797933",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 192,
+ "tokens_out": 217,
+ "seconds": 2.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "N = int(input())\nS = input()\n\nans = 0\nflg = False\ntmp = 0\nfor i in range(N):\n    if flg:\n        if S[i] == \"o\":\n            tmp += 1\n        else:\n            ans = max(ans, tmp)\n            tmp = 0\n    else:\n        if S[i] == \"-\":\n            flg = True\n\nif flg:\n    ans = max(ans, tmp)\n\nflg = False\ntmp = 0\nfor i in range(N - 1, -1, -1):\n    if flg:\n        if S[i] == \"o\":\n            tmp += 1\n        else:\n            ans = max(ans, tmp)\n            tmp = 0\n    else:\n        if S[i] == \"-\":\n            flg = True\n\nif flg:\n    ans = max(ans, tmp)\n\nif ans == 0:\n    print(-1)\nelse:\n    print(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN=int(input())\nS=input()\n\nans=0\nflg=False\ntmp=0\nfor i in range(N):\n    if flg:\n        if S[i]==\"o\":\n            tmp+=1\n        else:\n            ans=max(ans,tmp)\n            tmp=0\n    else:\n        if S[i]==\"-\":\n            flg=True\n\nflg=False\ntmp=0\nfor i in range(N-1,-1,-1):\n    if flg:\n        if S[i]==\"o\":\n            tmp+=1\n        else:\n            ans=max(ans,tmp)\n            tmp=0\n    else:\n        if S[i]==\"-\":\n            flg=True     \n\nif ans==0:\n    print(-1)\nelse:\n    print(ans)\n```\n"
+  }
+ ]
+}

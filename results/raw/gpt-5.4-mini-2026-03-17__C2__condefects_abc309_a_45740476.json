@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc309_a/45740476",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 75,
+ "tokens_out": 62,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "a, b = map(int, input().split())\n\nif b == a + 1:\n    if a % 3 != 0:\n        print('Yes')\n    else:\n        print('No')\nelse:\n    print('No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\na,b=map(int,input().split())\n\nif b==a+1:\n  if a%3!=0:\n    print('Yes')\nelse:\n  print('No')\n```\n"
+  }
+ ]
+}

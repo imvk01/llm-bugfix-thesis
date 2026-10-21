@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc224_b/44610651",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 402,
+ "tokens_out": 301,
+ "seconds": 6.3,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "info = list(map(int, input().split()))\nn_rows = info[0]\nn_columns = info[1]\n\nmatrix = []\nfor i in range(n_rows):\n\tmatrix.append(list(map(int, input().split())))\n\ndoes_satisfy = True\n\nfor i in range(n_rows):\n\tfor j in range(n_rows):\n\t\tif i < j:\n\t\t\tfor l in range(n_columns):\n\t\t\t\tfor k in range(n_columns):\n\t\t\t\t\tif l < k:\n\t\t\t\t\t\tif matrix[i][l] + matrix[j][k] > matrix[j][l] + matrix[i][k]:\n\t\t\t\t\t\t\tdoes_satisfy = False\n\t\t\t\t\t\t\t# print(matrix[i][l], matrix[j][k])\n\t\t\t\t\t\t\t# print(matrix[j][l], matrix[i][k])\nif does_satisfy:\n\tprint('Yes')\nelse:\n\tprint('No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ninfo = list(map(int, input().split()))\nn_rows = info[0]\nn_columns = info[1]\n\nmatrix = []\nfor i in range(n_rows):\n\tmatrix.append(list(map(int, input().split())))\n\ndoes_satisfy = True\n\nfor i in range(n_rows):\n\tfor j in range(n_rows):\n\t\tif i < j:\n\t\t\tfor l in range(n_columns):\n\t\t\t\tfor k in range(n_columns):\n\t\t\t\t\tif l < k:\n\t\t\t\t\t\tif matrix[i][l] + matrix[j][k] > matrix[j][l] + matrix[i][k]:\n\t\t\t\t\t\t\tdoes_satisfy = False\n\t\t\t\t\t\t\t# print(matrix[i][l], matrix[j][k])\n\t\t\t\t\t\t\t# print(matrix[j][l], matrix[i][k])\nif does_satisfy:\n\tprint('Yes')\nelse:\n\tprint('False')\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3 3\n2 1 4\n3 1 3\n6 4 1\nOutput:\nYes\n\n# Example\nInput:\n2 4\n4 3 2 1\n5 6 7 8\nOutput:\nNo\n\n```\n"
+  }
+ ]
+}

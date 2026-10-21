@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc300_a/46003187",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 157,
+ "tokens_out": 196,
+ "seconds": 1.7,
+ "bug_type": "",
+ "feedback": "Test 1/14 failed.\nInput:\n3 125 175\n200 300 400\n\nExpected output:\n2\n\nYour output:\n1\n\n",
+ "patch": "import sys\n\nN,A,B = (int(x) for x in input().split())\nC = list(map(int,input().split()))\n\nsumAB = A + B\n\nfor i in range(len(C)):\n    #print(\"{} {}\".format(i,C[i]))\n    if C[i] == sumAB:\n        print(i)\n        exit()\n    \n    \n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport sys\n\nN,A,B = (int(x) for x in input().split())\nC = list(map(int,input().split()))\n\nsumAB = A + B\n\nfor i in range(len(C)):\n    #print(\"{} {}\".format(i,C[i]))\n    if C[i] == sumAB:\n        print(i)\n        exit\n    \n    \n\n\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The bug is that `exit` is referenced but not called, so the program never stops after printing. Also, the problem likely expects printing indices where C[i] == A+B... but the instruction says exactly one bug, which is the missing parentheses on `exit`. Fixed code:\n\n```python\nimport sys\n\nN,A,B = (int(x) for x in input().split())\nC = list(map(int,input().split()))\n\nsumAB = A + B\n\nfor i in range(len(C)):\n    #print(\"{} {}\".format(i,C[i]))\n    if C[i] == sumAB:\n        print(i)\n        exit()\n    \n    \n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/14 failed.\nInput:\n3 125 175\n200 300 400\n\nExpected output:\n2\n\nYour output:\n1\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

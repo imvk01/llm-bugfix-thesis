@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/42",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 80,
+ "tokens_out": 32,
+ "seconds": 0.8,
+ "bug_type": "value misuse",
+ "feedback": "",
+ "patch": "def incr_list(l: list):\n    return [(e + 1) for e in l]\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef incr_list(l: list):\n    return [(e + 2) for e in l]\n\n```\n"
+  }
+ ]
+}

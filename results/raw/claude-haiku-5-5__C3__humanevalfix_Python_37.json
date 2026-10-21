@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/37",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 267,
+ "tokens_out": 447,
+ "seconds": 2.6,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "def sort_even(l: list):\n    evens = l[::2]\n    odds = l[1::2]\n    evens.sort()\n    ans = []\n    for e, o in zip(evens, odds):\n        ans.extend([e, o])\n    if len(evens) > len(odds):\n        ans.append(evens[-1])\n    return ans\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef sort_even(l: list):\n    evens = l[::2]\n    odds = l[1::2]\n    odds.sort()\n    ans = []\n    for e, o in zip(evens, odds):\n        ans.extend([e, o])\n    if len(evens) > len(odds):\n        ans.append(evens[-1])\n    return ans\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(sort_even):\n    assert tuple(sort_even([1, 2, 3])) == tuple([1, 2, 3])\n    assert tuple(sort_even([5, 6,3,4])) == tuple([3,6,5,4])\ncheck(sort_even)\n```\n"
+  }
+ ]
+}

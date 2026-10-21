@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc172_b/51109428",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 217,
+ "tokens_out": 435,
+ "seconds": 4.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "DIV = 998244353\nif True:\n    n, k, l = map(int, input().split())\n\nans = 1\nfor i in range(n):\n    m = n-k\n    diff = min(m, i)\n    ans *= l-diff\n    ans %= DIV\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nDIV = 998244353\nif True:\n    n, k, l = map(int, input().split())\n    print(n, k, l)\n\nans = 1\nfor i in range(n):\n    m = n-k\n    print(m)\n    diff = min(m, i)\n    ans *= l-diff\n    ans %= DIV\nprint(ans)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4 3 2\nOutput:\n2\n\n# Example\nInput:\n100 80 26\nOutput:\n496798269\n\n```\n"
+  }
+ ]
+}

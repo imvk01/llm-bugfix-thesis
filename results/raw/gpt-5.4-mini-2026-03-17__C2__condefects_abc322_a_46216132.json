@@ -1,0 +1,44 @@
+{
+ "task": "condefects/abc322_a/46216132",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C2",
+ "passed": false,
+ "rounds": 3,
+ "tokens_in": 451,
+ "tokens_out": 104,
+ "seconds": 3.8,
+ "bug_type": "",
+ "feedback": "Test 2/11 failed.\nInput:\n3\nACB\n\nExpected output:\n-1\n\nYour output:\n0\n\n",
+ "patch": "import sys\n\ns = sys.stdin.readlines()[1].strip()\nprint(s.find('ABC') + 1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nprint([*open(0)][1].find('ABC')+1)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nimport sys\n\nlines = sys.stdin.readlines()\nprint(lines[1].find('ABC') + 1)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/11 failed.\nInput:\n3\nACB\n\nExpected output:\n-1\n\nYour output:\n0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nimport sys\n\nlines = sys.stdin.readlines()\nprint(lines[0].find('ABC') + 1 if len(lines) > 1 else -1)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 1/11 failed.\nInput:\n8\nABABCABC\n\nExpected output:\n3\n\nYour output:\n0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nimport sys\n\ns = sys.stdin.readlines()[1].strip()\nprint(s.find('ABC') + 1)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/11 failed.\nInput:\n3\nACB\n\nExpected output:\n-1\n\nYour output:\n0\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

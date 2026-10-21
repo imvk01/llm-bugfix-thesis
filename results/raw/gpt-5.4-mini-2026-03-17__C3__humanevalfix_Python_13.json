@@ -1,0 +1,28 @@
+{
+ "task": "humanevalfix/Python/13",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C3",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 408,
+ "tokens_out": 83,
+ "seconds": 2.1,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "def greatest_common_divisor(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return a\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return b\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(greatest_common_divisor):\n    assert greatest_common_divisor(3, 5) == 1\n    assert greatest_common_divisor(25, 15) == 5\ncheck(greatest_common_divisor)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return a\n"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\n  File \"/var/folders/cm/qt3qmr6s4wq5d8ypsxglv6b80000gn/T/tmp2r3oiroi/solution.py\", line 2\n    ```python\n    ^\nSyntaxError: invalid syntax\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

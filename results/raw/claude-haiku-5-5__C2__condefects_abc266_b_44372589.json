@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc266_b/44372589",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 2,
+ "tokens_in": 314,
+ "tokens_out": 93,
+ "seconds": 2.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "# ABC266 B - Modulo Number\nn = int(input())\nn %= 998244353\nprint(n)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n# ABC266 B - Modulo Number\nn = int(input())\nprint(n-998244353)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\n# ABC266 B - Modulo Number\nn = int(input())\nif n >= 998244353:\n    n -= 998244353\nprint(n)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 2/15 failed.\nInput:\n-9982443534\n\nExpected output:\n998244349\n\nYour output:\n-9982443534\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/92",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 246,
+ "tokens_out": 73,
+ "seconds": 1.4,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "def any_int(x, y, z):\n    \n    if isinstance(x, int) and isinstance(y, int) and isinstance(z, int):\n        if (x + y == z) or (y + z == x) or (x + z == y):\n            return True\n        return False\n    return False\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef any_int(x, y, z):\n    \n    if isinstance(x,int) and isinstance(y,int) and isinstance(z,int):\n        if (x+y==z) or (y+z==x):\n            return True\n        return False\n    return False\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(any_int):\n    # Check some simple cases\n    assert any_int(5, 2, 7)==True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert any_int(3, 2, 2)==False, \"This prints if this assert fails 2 (good for debugging!)\"\n    assert any_int(3, -2, 1)==True, \"This prints if this assert fails 5 (good for debugging!)\"\n    assert any_int(3.6, -2.2, 2)==False, \"This prints if this assert fails 6 (good for debugging!)\"\ncheck(any_int)\n```\n"
+  }
+ ]
+}

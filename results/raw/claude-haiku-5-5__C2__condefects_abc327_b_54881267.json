@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc327_b/54881267",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 123,
+ "tokens_out": 380,
+ "seconds": 6.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "B = int(input())\n\nfor A in range(1,10**6) :\n    pow = 1\n    for j in range(A) :\n        pow *= A\n        if pow > B :\n            break\n\n    if pow == B :\n        print(A)\n        exit()\n\nprint(-1)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nB = int(input())\n\nfor A in range(1,15) :\n    pow = 1\n    for j in range(A) :\n        pow *= A\n        \n    if pow == B :\n        print(A)\n        exit()\n\nprint(-1)\n```\n"
+  }
+ ]
+}

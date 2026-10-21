@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc360_e/55140371",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 770,
+ "tokens_out": 768,
+ "seconds": 4.0,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import sys\nfrom pprint import pprint\n\nsys.setrecursionlimit(10**7)\nread_int = lambda: int(sys.stdin.readline())\nread_ints = lambda: list(map(int, sys.stdin.readline().split()))\nread_float = lambda: float(sys.stdin.readline())\nread_floats = lambda: list(map(float, sys.stdin.readline().split()))\n\n\ndef get_logger(debug=True):\n    if not debug:\n        return type(\"Dummy\", (object,), {\"debug\": lambda self, a: None})()\n    import logging\n\n    logger = logging.getLogger(\"\")\n    logger.setLevel(logging.DEBUG)\n    handler = logging.StreamHandler(sys.stdout)\n    handler.setFormatter(logging.Formatter(\"[%(funcName)s:%(lineno)s] %(message)s\"))\n    logger.addHandler(handler)\n    return logger\n\n\ndef modpow(a: int, n: int, mod: int) -> int:\n    \"\"\"\u4e8c\u5206\u7d2f\u4e57\u6cd5\"\"\"\n\n    res = 1\n    while n > 0:\n        if n & 1:\n            res = res * a % mod\n        a = a * a % mod\n        n >>= 1\n    return res\n\n\ndef modinv(a: int, mod: int) -> int:\n    \"\"\"\u9006\u5143\u306e\u8a08\u7b97\n\n    \u30aa\u30a4\u30e9\u30fc\u306e\u5c0f\u5b9a\u7406\u3088\u308a\n    \u6cd5mod\u306b\u304a\u3051\u308ba\u306e\u9006\u5143a^-1 = a^(mod-2) % mod\n    \"\"\"\n\n    return modpow(a, mod - 2, mod)\n\n\n# -------------------------------\nlog = get_logger(False)\n\nMOD = 998244353\nN, K = read_ints()\n\ninvn2 = modinv(N * N, MOD)\np0 = 1\nfor _ in range(K):\n    p0 = p0 * ((N - 1) ** 2 + 1) + 2 * (1 - p0)\n    p0 = p0 * invn2 % MOD\nlog.debug(p0)\n\nans = (p0 + (2 + N) * (1 - p0) % MOD * modinv(2, MOD)) % MOD\nprint(ans % MOD)\n\n\"\"\"test cases\n\n\"\"\"\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport sys\nfrom pprint import pprint\n\nsys.setrecursionlimit(10**7)\nread_int = lambda: int(sys.stdin.readline())\nread_ints = lambda: list(map(int, sys.stdin.readline().split()))\nread_float = lambda: float(sys.stdin.readline())\nread_floats = lambda: list(map(float, sys.stdin.readline().split()))\n\n\ndef get_logger(debug=True):\n    if not debug:\n        return type(\"Dummy\", (object,), {\"debug\": lambda self, a: None})()\n    import logging\n\n    logger = logging.getLogger(\"\")\n    logger.setLevel(logging.DEBUG)\n    handler = logging.StreamHandler(sys.stdout)\n    handler.setFormatter(logging.Formatter(\"[%(funcName)s:%(lineno)s] %(message)s\"))\n    logger.addHandler(handler)\n    return logger\n\n\ndef modpow(a: int, n: int, mod: int) -> int:\n    \"\"\"\u4e8c\u5206\u7d2f\u4e57\u6cd5\"\"\"\n\n    res = 1\n    while n > 0:\n        if n & 1:\n            res = res * a % mod\n        a = a * a % mod\n        n >>= 1\n    return res\n\n\ndef modinv(a: int, mod: int) -> int:\n    \"\"\"\u9006\u5143\u306e\u8a08\u7b97\n\n    \u30aa\u30a4\u30e9\u30fc\u306e\u5c0f\u5b9a\u7406\u3088\u308a\n    \u6cd5mod\u306b\u304a\u3051\u308ba\u306e\u9006\u5143a^-1 = a^(mod-2) % mod\n    \"\"\"\n\n    return modpow(a, mod - 2, mod)\n\n\n# -------------------------------\nlog = get_logger(False)\n\nMOD = 998244353\nN, K = read_ints()\n\ninvn2 = modinv(N * N, MOD)\np0 = 1\nfor _ in range(K):\n    p0 = p0 * ((N - 1) ** 2 + 1) + 2 * (1 - p0)\n    p0 = p0 * invn2 % MOD\nlog.debug(p0)\n\nans = p0 + (2 + N) * (1 - p0) // 2\nprint(ans % MOD)\n\n\"\"\"test cases\n\n\"\"\"\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n2 1\nOutput:\n499122178\n\n# Example\nInput:\n3 2\nOutput:\n554580198\n\n```\n"
+  }
+ ]
+}

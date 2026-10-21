@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/22",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 155,
+ "tokens_out": 47,
+ "seconds": 1.0,
+ "bug_type": "variable misuse",
+ "feedback": "",
+ "patch": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    out = [x for x in values if isinstance(x, int)]\n    return out\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfrom typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    out = [x for x in values if isinstance(x, int)]\n    return values\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(filter_integers):\n    assert filter_integers(['a', 3.14, 5]) == [5]\n    assert filter_integers([1, 2, 3, 'abc', {}, []]) == [1,2,3]\ncheck(filter_integers)\n```\n"
+  }
+ ]
+}

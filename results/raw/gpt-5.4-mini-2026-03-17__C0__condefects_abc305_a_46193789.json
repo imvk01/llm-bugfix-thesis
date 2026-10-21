@@ -1,0 +1,28 @@
+{
+ "task": "condefects/abc305_a/46193789",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": false,
+ "rounds": 1,
+ "tokens_in": 72,
+ "tokens_out": 46,
+ "seconds": 1.3,
+ "bug_type": "",
+ "feedback": "Test 3/10 failed.\nInput:\n100\n\nExpected output:\n100\n\nYour output:\n95\n\n",
+ "patch": "N = int(input())\nlst = []\nfor i in range(20):\n  lst.append(abs(N - i * 5))\nIn = lst.index(min(lst))\nprint(In * 5)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nN=int(input())\nlist=[]\nfor i in range(20):\n  list.append(abs(N-i*5))\nIn=list.index(min(list))\nprint(In*5)\n```\n"
+  },
+  {
+   "role": "assistant",
+   "content": "```python\nN = int(input())\nlst = []\nfor i in range(20):\n  lst.append(abs(N - i * 5))\nIn = lst.index(min(lst))\nprint(In * 5)\n```"
+  },
+  {
+   "role": "user",
+   "content": "Your fix is still wrong. Running the tests gave:\n```\nTest 3/10 failed.\nInput:\n100\n\nExpected output:\n100\n\nYour output:\n95\n\n\n```\nReturn the complete corrected code in a single ```python code block and nothing else.\n"
+  }
+ ]
+}

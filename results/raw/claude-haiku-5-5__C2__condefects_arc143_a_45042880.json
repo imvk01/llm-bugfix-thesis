@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc143_a/45042880",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 124,
+ "tokens_out": 69,
+ "seconds": 1.6,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "arr = input().split()\narr = sorted(map(int, arr))\nif arr[0] + arr[1] >= arr[2]:\n    print(arr[2])\nelse:\n    print(\"-1\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\narr = input().split(' ')\narr = sorted(arr)\nif int(arr[0]) + int(arr[1]) >= int(arr[2]):\n    print(arr[2])\nelse:\n    print(\"-1\")\n\n```\n"
+  }
+ ]
+}

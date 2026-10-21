@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc306_b/45767909",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C2",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 107,
+ "tokens_out": 56,
+ "seconds": 1.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "A = list(map(int, input().split()))\n\nans = 0\nfor i in range(64):\n  ans += A[i] * 2 ** i\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nA = list(map(int, input().split()))\n\nans = 0\nfor i in range(64):\n  ans += A[i] * 2 ** A[i]\nprint(ans)\n```\n"
+  }
+ ]
+}

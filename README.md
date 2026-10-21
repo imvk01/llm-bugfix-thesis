@@ -48,6 +48,12 @@ python3 src/run.py --models qwen2.5-coder:1.5b --configs C0 --limit 5   # quick 
 python3 src/run.py                                                # all 604 bugs, 3 models x 4 configs
 python3 src/run.py --summary-only                                 # rebuild summary.csv
 ```
+API models need `pip install anthropic openai` and the keys in `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`
+(in `~/.zshrc`, never in this repo). Model names starting with `claude-` or `gpt-` go to the API:
+```bash
+python3 src/run.py --models claude-haiku-5-5 --limit 2            # quick test, < 1 cent
+python3 src/run.py --models claude-haiku-5-5                      # all 604 bugs x 4 configs
+```
 Finished runs are cached in `results/raw/`; re-running continues where it stopped.
 If you change a prompt or setting, delete `results/raw/` so old runs are not mixed in.
 

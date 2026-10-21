@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc243_b/44827583",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 271,
+ "tokens_out": 144,
+ "seconds": 1.9,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "n = int(input())\na = list(map(int,input().split()))\nb = list(map(int,input().split()))\n\nans1 = 0\nans2 = 0\n\nfor i in range(n):\n    if a[i] == b[i]:\n        ans1 += 1\n\nfor i in range(n):\n    for j in range(n):\n        if i != j and a[i] == b[j]:\n            ans2 += 1\n\nprint(ans1)\nprint(ans2)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nn = int(input())\na = list(map(int,input().split()))\nb = list(map(int,input().split()))\n\nans1 = 0\nans2 = 0\n\nfor i in range(n):\n    if a[i] == b[i]:\n        ans1 += 1\n\nfor i in range(n):\n    for j in range(n):\n        if a[i] == b[j]:\n            ans2 += 1\n\nprint(ans1)\nprint(ans2)\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n4\n1 3 5 2\n2 3 1 4\nOutput:\n1\n2\n\n# Example\nInput:\n3\n1 2 3\n4 5 6\nOutput:\n0\n0\n\n```\n"
+  }
+ ]
+}

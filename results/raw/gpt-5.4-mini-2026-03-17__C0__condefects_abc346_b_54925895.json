@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc346_b/54925895",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 191,
+ "tokens_out": 161,
+ "seconds": 1.8,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "white,black = map(int,input().split())\ntotal = white + black\npart_list = []\n\nstr_S = 'wbwbwwbwbwbw' #12\nS_list = list(str_S)\nS_list_sum = 12\n\nwhile total > S_list_sum:\n    S_list.extend(str_S)\n    S_list_sum += 12\n    \nS_list.extend(str_S)\nS_list_sum += 12\n\nfor x in range(S_list_sum):\n    part_list = S_list[x:x+total]\n    white_count = part_list.count('w')\n    black_count = part_list.count('b')\n    \n    if white_count == white and black_count == black:\n        print('Yes')\n        exit()\n\nprint('No')\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nwhite,black = map(int,input().split())\nsum = white + black\npart_list = []\n\n\n\nstr_S = 'wbwbwwbwbwbw' #12\nS_list = list(str_S)\nS_list_sum = 12\n\nwhile sum > S_list_sum:\n    S_list.extend(str_S)\n    S_list_sum += 12\n    \nS_list.extend(str_S)\nS_list_sum += 12\n\nfor x in range(S_list_sum):\n    part_list = S_list[x:x+sum + 1]\n    white_count = part_list.count('w')\n    black_count = part_list.count('b')\n    \n    if white_count == white and black_count == black:\n        print('Yes')\n        exit()\n\nprint('No')\n```\n"
+  }
+ ]
+}

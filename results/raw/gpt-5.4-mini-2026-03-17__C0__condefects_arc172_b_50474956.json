@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc172_b/50474956",
+ "dataset": "condefects",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 569,
+ "tokens_out": 537,
+ "seconds": 4.7,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "import sys\ninput = lambda: sys.stdin.readline().rstrip()\n# sys.setrecursionlimit(10**7)\n# sys.set_int_max_str_digits(10**6)\n# import pypyjit\n# pypyjit.set_param('max_unroll_recursion=-1')\ndef mp():return map(int,input().split())\ndef lmp():return list(map(int,input().split()))\ndef lm1(LIST): return list(map(lambda x:x-1, LIST))\ndef mps(A):return [tuple(map(int, input().split())) for _ in range(A)]\ndef stoi(LIST):return list(map(int,LIST))\ndef itos(LIST):return list(map(str,LIST))\ndef atoi(LIST): return [ord(i)-ord(\"a\") for i in LIST]\ndef Atoi(LIST): return [ord(i)-ord(\"A\") for i in LIST]\ndef LT(LIST,N): return LIST[bisect.bisect_left(LIST,N)-1]\ndef LE(LIST,N): return LIST[bisect.bisect_right(LIST,N)-1]\ndef GT(LIST,N): return LIST[bisect.bisect_right(LIST,N)]\ndef GE(LIST,N): return LIST[bisect.bisect_left(LIST,N)]\ndef bitA(X,A):return X & 1<<A == 1<<A\ndef gtoi(x,y,h,w):return x*w+y\nimport math\nimport bisect\nimport heapq\nimport time\nimport random as rd\nimport itertools\nfrom copy import copy as cc\nfrom copy import deepcopy as dc\nfrom itertools import accumulate, product\nfrom collections import Counter, defaultdict, deque\ndef ceil(U,V):return (U+V-1)//V\ndef modf1(N,MOD):return (N-1)%MOD+1\ndef printmat(list):\n    for i in list:print(*i)\nm4 = [[1,0],[0,1],[-1,0],[0,-1]]\nm8 = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]\ninf = (1<<63)-1\nmod = 998244353\n\nn,k,l = mp()\nans = 1\nfor i in range(1,n+1):\n    if i <= n-k:\n        ans *= max(0,l+1-i)\n    else:\n        ans *= max(0,l-(n-k))\n    ans %= mod\nprint(ans)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nimport sys\ninput = lambda: sys.stdin.readline().rstrip()\n# sys.setrecursionlimit(10**7)\n# sys.set_int_max_str_digits(10**6)\n# import pypyjit\n# pypyjit.set_param('max_unroll_recursion=-1')\ndef mp():return map(int,input().split())\ndef lmp():return list(map(int,input().split()))\ndef lm1(LIST): return list(map(lambda x:x-1, LIST))\ndef mps(A):return [tuple(map(int, input().split())) for _ in range(A)]\ndef stoi(LIST):return list(map(int,LIST))\ndef itos(LIST):return list(map(str,LIST))\ndef atoi(LIST): return [ord(i)-ord(\"a\") for i in LIST]\ndef Atoi(LIST): return [ord(i)-ord(\"A\") for i in LIST]\ndef LT(LIST,N): return LIST[bisect.bisect_left(LIST,N)-1]\ndef LE(LIST,N): return LIST[bisect.bisect_right(LIST,N)-1]\ndef GT(LIST,N): return LIST[bisect.bisect_right(LIST,N)]\ndef GE(LIST,N): return LIST[bisect.bisect_left(LIST,N)]\ndef bitA(X,A):return X & 1<<A == 1<<A\ndef gtoi(x,y,h,w):return x*w+y\nimport math\nimport bisect\nimport heapq\nimport time\nimport random as rd\nimport itertools\nfrom copy import copy as cc\nfrom copy import deepcopy as dc\nfrom itertools import accumulate, product\nfrom collections import Counter, defaultdict, deque\ndef ceil(U,V):return (U+V-1)//V\ndef modf1(N,MOD):return (N-1)%MOD+1\ndef printmat(list):\n    for i in list:print(*i)\nm4 = [[1,0],[0,1],[-1,0],[0,-1]]\nm8 = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]\ninf = (1<<63)-1\nmod = 998244353\n\nn,k,l = mp()\nans = 0\nfor i in range(1,n+1):\n    if i <= n-k:\n        ans *= max(0,l+1-i)\n    else:\n        ans *= max(0,l-(n-k))\n    ans %= mod\nprint(ans)\n\n\n\n```\n"
+  }
+ ]
+}

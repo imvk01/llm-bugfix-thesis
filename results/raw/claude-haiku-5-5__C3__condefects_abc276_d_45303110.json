@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc276_d/45303110",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 438,
+ "tokens_out": 326,
+ "seconds": 2.5,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "# import\u7cfb ---\nfrom math import gcd\n\n# \u5165\u529b\u7528 ---\nINT = lambda: int(input())\nMI = lambda: map(int, input().split())\nMI_DEC = lambda: map(lambda x: int(x) - 1, input().split())\nLI = lambda: list(map(int, input().split()))\nLS = lambda: input().split()\n\n# \u30ea\u30b9\u30c8\u306e\u6700\u5927\u516c\u7d04\u6570 ---\ndef gcd_all(li):\n    g = li[0]\n    for c in li[1:]:\n        g = gcd(g, c)\n    return g\n\n# \u30b3\u30fc\u30c9 ---\nN = INT()\na_list = LI()\ngcd_a = gcd_all(a_list)\n\ncnt = 0\nfor a in a_list:\n    a //= gcd_a\n    \n    while a % 2 == 0:\n        cnt += 1\n        a //= 2\n    \n    while a % 3 == 0:\n        cnt += 1\n        a //= 3\n    \n    if a > 1:\n        print(-1)\n        exit()\n\nprint(cnt)\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\n# import\u7cfb ---\nfrom math import gcd\n\n# \u5165\u529b\u7528 ---\nINT = lambda: int(input())\nMI = lambda: map(int, input().split())\nMI_DEC = lambda: map(lambda x: int(x) - 1, input().split())\nLI = lambda: list(map(int, input().split()))\nLS = lambda: input().split()\n\n# \u30ea\u30b9\u30c8\u306e\u6700\u5927\u516c\u7d04\u6570 ---\ndef gcd_all(li):\n    g = li[0]\n    for c in li[1:]:\n        g = gcd(g, c)\n    return g\n\n# \u30b3\u30fc\u30c9 ---\nN = INT()\na_list = LI()\ngcd_a = gcd_all(a_list)\n\ncnt = 0\nfor a in a_list:\n    a //= gcd_a\n    \n    while a % 2 == 0:\n        cnt += 1\n        a //= 2\n    \n    while a % 3 == 0:\n        cnt += 1\n        a //= 2\n    \n    if a > 1:\n        print(-1)\n        exit()\n\nprint(cnt)\n\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n3\n1 4 3\nOutput:\n3\n\n# Example\nInput:\n3\n2 7 6\nOutput:\n-1\n\n```\n"
+  }
+ ]
+}

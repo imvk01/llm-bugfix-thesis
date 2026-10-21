@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/150",
+ "dataset": "humanevalfix",
+ "model": "gpt-5.4-mini-2026-03-17",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 163,
+ "tokens_out": 58,
+ "seconds": 1.4,
+ "bug_type": "excess logic",
+ "feedback": "",
+ "patch": "def x_or_y(n, x, y):\n    if n == 1:\n        return y\n    for i in range(2, n):\n        if n % i == 0:\n            return y\n    else:\n        return x\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef x_or_y(n, x, y):\n    if n == 1:\n        return y\n    for i in range(2, n):\n        if n % i - 1 == 0:\n            return y\n            break\n    else:\n        return x\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(x_or_y):\n    # Check some simple cases\n    assert x_or_y(7, 34, 12) == 34\n    assert x_or_y(15, 8, 5) == 5\ncheck(x_or_y)\n```\n"
+  }
+ ]
+}

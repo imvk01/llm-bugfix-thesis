@@ -1,0 +1,20 @@
+{
+ "task": "condefects/abc244_d/45311340",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C0",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 108,
+ "tokens_out": 63,
+ "seconds": 2.2,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "S=input()\nT=input()\nA=[\"R G B\",\"B R G\",\"G B R\"]\nif (S in A) == (T in A):\n    print(\"Yes\")\nelse:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nS=input()\nT=input()\nA=[\"R G B\",\"B R G\",\"G B R\"]\nif S in A == T in A:\n    print(\"Yes\")\nelse:\n    print(\"No\")\n```\n"
+  }
+ ]
+}

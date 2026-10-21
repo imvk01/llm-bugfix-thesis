@@ -1,0 +1,20 @@
+{
+ "task": "humanevalfix/Python/33",
+ "dataset": "humanevalfix",
+ "model": "claude-haiku-5-5",
+ "config": "C1",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 193,
+ "tokens_out": 67,
+ "seconds": 1.7,
+ "bug_type": "missing logic",
+ "feedback": "",
+ "patch": "def sort_third(l: list):\n    l = list(l)\n    third = sorted(l[::3])\n    for i, v in enumerate(third):\n        l[i * 3] = v\n    return l\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\ndef sort_third(l: list):\n    l = list(l)\n    return l\n\n```\n\nThe correct code must satisfy these examples:\n```python\ndef check(sort_third):\n    assert sort_third([1, 2, 3]) == [1, 2, 3]\n    assert sort_third([5, 6, 3, 4, 8, 9, 2]) == [2, 6, 3, 4, 8, 9, 5]\ncheck(sort_third)\n```\n"
+  }
+ ]
+}

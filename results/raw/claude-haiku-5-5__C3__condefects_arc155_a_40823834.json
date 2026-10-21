@@ -1,0 +1,20 @@
+{
+ "task": "condefects/arc155_a/40823834",
+ "dataset": "condefects",
+ "model": "claude-haiku-5-5",
+ "config": "C3",
+ "passed": true,
+ "rounds": 1,
+ "tokens_in": 339,
+ "tokens_out": 657,
+ "seconds": 4.1,
+ "bug_type": "",
+ "feedback": "",
+ "patch": "for _ in range(int(input())):\n  n,k = map(int,input().split())\n  S = input()\n  k %= 2*n\n  T = \"\".join(S[~i] if i < n else S[i-n] for i in range(k))\n  if S+T == (S+T)[::-1] and T+S == (T+S)[::-1]:\n    print(\"Yes\")\n  else:\n    print(\"No\")\n",
+ "messages": [
+  {
+   "role": "user",
+   "content": "The following Python code contains exactly one bug. Fix it.\nReturn the complete fixed code in a single ```python code block and nothing else.\n\n```python\nfor _ in range(int(input())):\n  n,k = map(int,input().split())\n  S = input()\n  k %= 2*n\n  T = \"\".join(S[~i] if i < n else S[i-k] for i in range(k))\n  if S+T == (S+T)[::-1] and T+S == (T+S)[::-1]:\n    print(\"Yes\")\n  else:\n    print(\"No\")\n```\n\nThe correct code must satisfy these examples:\n```python\n\n# Example\nInput:\n2\n6 2\nabbaab\n5 3\nabcbb\nOutput:\nYes\nNo\n\n# Example\nInput:\n3\n12 400378271514996652\nnjvhhvjnnjvh\n10 884633988115575508\nrrhiyvrrur\n36 71630165869626180\nvsxmxajrrduhhudrrjaxmxsvvsxmxajrrduh\nOutput:\nYes\nNo\nYes\n\n```\n"
+  }
+ ]
+}
