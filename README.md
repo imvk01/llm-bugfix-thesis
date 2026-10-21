@@ -51,6 +51,7 @@ python3 src/run.py --summary-only                                 # rebuild summ
 Analysis (rates with CIs, McNemar tests, per-benchmark gap, cost, charts) goes to `results/analysis/`:
 ```bash
 python3 src/analyze.py
+python3 src/failures.py   # 100 failed C3 runs to label by hand (RQ4) -> results/failures/
 ```
 API models need `pip install anthropic openai` and the keys in `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`
 (in `~/.zshrc`, never in this repo). Model names starting with `claude-` or `gpt-` go to the API:

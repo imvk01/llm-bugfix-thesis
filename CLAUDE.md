@@ -54,7 +54,10 @@ Context and Test-Feedback Strategies". Limits: 12 weeks, €50 API budget, MacBo
   - `report.md`
   - the CSVs: rates, mcnemar, benchmarks, cost
   - `fig_rates.png` and `fig_benchmarks.png`
-  Next: label about 100 failures (RQ4) and write the thesis chapters.
+- 2026-10-21: `src/failures.py` samples 100 failed C3 runs (20 per model, seed 42).
+  - Output: `results/failures/cases.md` and `labels.csv`.
+  - The user fills the `label` and `note` columns. Re-running keeps their labels.
+  - Next: count the labels per model, then write the thesis chapters.
 - Then:
   - API models (once the user buys credits).
   - Analysis script: resolve rates, McNemar's test, bootstrap CIs, charts.
