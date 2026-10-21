@@ -48,6 +48,10 @@ python3 src/run.py --models qwen2.5-coder:1.5b --configs C0 --limit 5   # quick 
 python3 src/run.py                                                # all 604 bugs, 3 models x 4 configs
 python3 src/run.py --summary-only                                 # rebuild summary.csv
 ```
+Analysis (rates with CIs, McNemar tests, per-benchmark gap, cost, charts) goes to `results/analysis/`:
+```bash
+python3 src/analyze.py
+```
 API models need `pip install anthropic openai` and the keys in `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`
 (in `~/.zshrc`, never in this repo). Model names starting with `claude-` or `gpt-` go to the API:
 ```bash

@@ -50,6 +50,11 @@ Context and Test-Feedback Strategies". Limits: 12 weeks, €50 API budget, MacBo
   Resolve rates for C0/C1/C2/C3:
   - claude-haiku-5-5: 55.5 / 68.2 / 77.6 / 82.9%, cost $0.84
   - gpt-5.4-mini-2026-03-17: 51.7 / 57.5 / 75.7 / 76.0%, cost $4.46
+- 2026-10-21: `src/analyze.py` writes `results/analysis/`:
+  - `report.md`
+  - the CSVs: rates, mcnemar, benchmarks, cost
+  - `fig_rates.png` and `fig_benchmarks.png`
+  Next: label about 100 failures (RQ4) and write the thesis chapters.
 - Then:
   - API models (once the user buys credits).
   - Analysis script: resolve rates, McNemar's test, bootstrap CIs, charts.
