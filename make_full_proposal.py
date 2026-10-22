@@ -418,7 +418,7 @@ para(f"Large language models (LLMs) can repair software bugs, but most reported 
      f"fixes {rate('Qwen 7B', 'C2'):.1f}% of the bugs while Claude Haiku 5.5 reaches {rate(H7, 'C3'):.1f}% for well "
      f"under one tenth of a US cent per fixed bug. All models score far lower on the newer ConDefects bugs than on the "
      f"older benchmarks, which suggests that older benchmarks overstate real-world performance. The remaining work "
-     f"is a manual analysis of failed patches and the write-up, aimed at a journal article in {JOURNAL}.")
+     f"is checking the failure labels and the write-up, aimed at a journal article in {JOURNAL}.")
 
 H("1. Introduction and Background")
 para("Fixing bugs takes a large share of software maintenance time. Automated program repair (APR) tries to produce a "
@@ -555,7 +555,7 @@ table([["Milestone", "Duration", "Period", "Status"],
        ["Literature review start, research design, benchmark preparation and validation", "2 weeks", "Weeks 1-2", "Done"],
        ["Experiment pipeline, local and API runs (12,080 runs)", "1 week", "Week 3", "Done"],
        ["Statistical analysis, figures, failure sample", "1 week", "Week 3", "Done"],
-       ["Manual failure labelling (RQ5) and full literature review", "2 weeks", "Weeks 4-5", "In progress"],
+       ["Failure labelling (RQ5, first pass done) and full literature review", "2 weeks", "Weeks 4-5", "In progress"],
        ["Methodology and Results chapters", "3 weeks", "Weeks 6-8", "Planned"],
        ["Discussion, Introduction, Conclusion; full draft to supervisor", "2 weeks", "Weeks 9-10", "Planned"],
        ["Revisions, reproducibility check, submission; journal manuscript", "2 weeks", "Weeks 11-12", "Planned"]],
@@ -575,7 +575,7 @@ bullets(["A controlled comparison of small local and low-cost API LLMs for bug f
 
 H("9. Expected Results (with preliminary data)")
 para("The experiments are already complete, so the figures and tables below show real preliminary results instead of "
-     "dummy data. Only the manual failure labels for RQ5 are still being collected. Percentages refer to the 604 bugs "
+     "dummy data. The manual failure labels for RQ5 are a first pass that will still be checked. Percentages refer to the 604 bugs "
      "unless stated otherwise; * marks p < 0.05 after Holm correction.")
 
 # RQ1
@@ -708,13 +708,23 @@ done = [r for r in LABELS if r["label"].strip()]
 labs = [line.split("|")[1].strip() for line in CODEBOOK.splitlines()[2:]]
 cnt = Counter((r["model"], r["label"].strip().upper()) for r in done)
 rows = [["Model"] + labs] + [[m] + [str(cnt[(mid, lab)]) if done else "-" for lab in labs] for mid, m in MODELS.items()]
-tab("5.2", f"Manual failure labels per model ({len(done)} of {len(LABELS)} cases labelled so far)",
-    "This table is filled from results/failures/labels.csv once labelling is finished (Weeks 4-5). The final thesis "
-    "will also report how often the manual label agrees with the automatic category.", rows)
+rows.append(["All"] + [str(sum(cnt[(mid, lab)] for mid in MODELS)) for lab in labs])
+tot = Counter(r["label"].strip().upper() for r in done)
+cosmetic = sum(1 for r in done if r["label"] == "NO_CHANGE" and r["auto_hint"] != "NO_CHANGE")  # edited, but no real change
+tab("5.2", f"Codebook labels of the sampled failures per model ({len(done)} of {len(LABELS)} cases, first pass)",
+    f"The largest group is NO_CHANGE ({tot['NO_CHANGE']} cases). In {cosmetic} of them the model did edit the file, but "
+    f"only reformatted it, removed comments or appended its own test calls, and then presented this as a fix. This is "
+    f"most common for the local models. Haiku 5.5 gave up in half of its sampled failures, while GPT-5.4 mini most "
+    f"often attempted a real fix at the right place that was wrong (WRONG_FIX) or rewrote the program. These are "
+    f"first-pass labels; the author will check every case before the final analysis and report how often the "
+    f"manual label agrees with the automatic category.", rows)
 
 H("10. Threats to Validity")
 bullets(["**Internal:** passing all tests does not prove that a patch is correct (overfitting to tests). ConDefects uses "
          "the full AtCoder test sets, which reduces this risk; a manual check of a sample is planned.",
+         "**Self-written tests:** on HumanEvalFix some models append their own test calls to the function; if "
+         "their own test is wrong, a correct fix can still fail (seen in the failure sample). The thesis reports how often "
+         "this happens.",
          "**Construct:** the API models do not allow temperature 0, so repeated runs may differ slightly; the local "
          "models are deterministic (temperature 0, seed 42).",
          "**External:** only Python, single-file programs and one open model family are studied; results may not "

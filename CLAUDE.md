@@ -67,9 +67,13 @@ Context and Test-Feedback Strategies". Limits: 12 weeks, €50 API budget, MacBo
 - 2026-10-22: `Thesis_Proposal.docx` built in the university template with 5 RQs (user: 4-5 RQs are enough, not 7):
   RQ1 baseline/size, RQ2 context+feedback+combined, RQ3 cost, RQ4 old vs new benchmarks, RQ5 failure reasons.
   Finding: 35% of Haiku's failed C3 runs are answers where it gives up and asks for the problem statement (no code).
+- 2026-10-22: first-pass labels for all 100 failure cases written to `results/failures/labels.csv` (by Claude; the
+  user must check every case). Counts: NO_CHANGE 44, WRONG_FIX 22, WRONG_LOCATION 15, FORMAT 10 (Haiku giving up),
+  REWRITE 6, PARTIAL 2, CRASH 1. Proposal rebuilt with Table 5.2 filled.
+- `notes/`: literature_notes.md (16 papers, links checked), thesis_outline.md (chapter plan + numbers +
+  checklist), email_to_supervisor.md (draft, user sends it). PDF of the proposal is made from the docx with
+  mammoth + headless Chrome (not in the repo); otherwise export from Word/Google Docs.
 - User to-dos:
-  - Confirm the new title.
-  - Email the supervisor.
-  - Literature review.
-  - Methodology chapter.
-  - Delete `~/Desktop/Test.zip`.
+  - Check the 100 failure labels, then rebuild the proposal.
+  - Send `notes/email_to_supervisor.md` with the PDF; attend the compulsory meeting (ChatGPT Plus).
+  - Literature review (`notes/literature_notes.md`), then write chapters (`notes/thesis_outline.md`).

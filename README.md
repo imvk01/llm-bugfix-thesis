@@ -3,6 +3,7 @@
 Master's thesis, M.Sc. Software Engineering, University of Europe for Applied Sciences.
 Proposal: `Thesis_Proposal.docx` + `Thesis_Proposal.pdf` (university template, 5 RQs, built by `make_full_proposal.py`
 from the results; figures in `results/proposal/`). Topic summary: `FinalTopic.pdf`.
+Writing aids in `notes/`: literature notes, chapter outline, supervisor email draft.
 
 ## Layout
 ```

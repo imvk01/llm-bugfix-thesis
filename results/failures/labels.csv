@@ -1,101 +1,101 @@
 case,model,dataset,task,rounds,auto_hint,label,note
-F001,qwen2.5-coder:1.5b,condefects,condefects/abc292_b/45575109,3,NO_CHANGE,,
-F002,qwen2.5-coder:1.5b,condefects,condefects/abc234_c/45751042,3,NO_CHANGE,,
-F003,qwen2.5-coder:1.5b,condefects,condefects/abc357_b/55161071,3,NO_CHANGE,,
-F004,qwen2.5-coder:1.5b,condefects,condefects/abc346_b/55019091,3,NO_CHANGE,,
-F005,qwen2.5-coder:1.5b,condefects,condefects/abc333_g/50750395,3,NO_CHANGE,,
-F006,qwen2.5-coder:1.5b,condefects,condefects/abc301_b/45970658,3,REWRITE?,,
-F007,qwen2.5-coder:1.5b,condefects,condefects/abc281_b/45344289,3,,,
-F008,qwen2.5-coder:1.5b,condefects,condefects/abc270_b/46011134,3,NO_CHANGE,,
-F009,qwen2.5-coder:1.5b,humanevalfix,humanevalfix/Python/25,3,CRASH,,
-F010,qwen2.5-coder:1.5b,condefects,condefects/abc238_a/46161245,3,NO_CHANGE,,
-F011,qwen2.5-coder:1.5b,condefects,condefects/abc237_a/45125955,3,NO_CHANGE,,
-F012,qwen2.5-coder:1.5b,condefects,condefects/abc276_a/45481761,3,,,
-F013,qwen2.5-coder:1.5b,condefects,condefects/abc331_a/54731952,3,,,
-F014,qwen2.5-coder:1.5b,condefects,condefects/abc340_b/54768693,3,NO_CHANGE,,
-F015,qwen2.5-coder:1.5b,quixbugs,quixbugs/to_base,3,CRASH,,
-F016,qwen2.5-coder:1.5b,condefects,condefects/abc235_b/45498250,3,NO_CHANGE,,
-F017,qwen2.5-coder:1.5b,condefects,condefects/abc325_b/54669093,3,NO_CHANGE,,
-F018,qwen2.5-coder:1.5b,humanevalfix,humanevalfix/Python/20,3,CRASH,,
-F019,qwen2.5-coder:1.5b,condefects,condefects/abc331_b/54957730,3,NO_CHANGE,,
-F020,qwen2.5-coder:1.5b,humanevalfix,humanevalfix/Python/63,3,CRASH,,
-F021,qwen2.5-coder:3b,condefects,condefects/arc155_a/40182881,3,NO_CHANGE,,
-F022,qwen2.5-coder:3b,condefects,condefects/abc306_b/45523037,3,,,
-F023,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/86,3,NO_CHANGE,,
-F024,qwen2.5-coder:3b,quixbugs,quixbugs/wrap,3,CRASH,,
-F025,qwen2.5-coder:3b,condefects,condefects/abc224_a/45808243,3,,,
-F026,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/35,3,CRASH,,
-F027,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/84,3,CRASH,,
-F028,qwen2.5-coder:3b,condefects,condefects/abc270_b/46011140,3,,,
-F029,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/126,3,CRASH,,
-F030,qwen2.5-coder:3b,condefects,condefects/abc342_b/54862037,3,,,
-F031,qwen2.5-coder:3b,condefects,condefects/abc321_b/54748415,3,,,
-F032,qwen2.5-coder:3b,condefects,condefects/abc270_a/44921373,3,,,
-F033,qwen2.5-coder:3b,condefects,condefects/abc294_a/45789682,3,,,
-F034,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/37,3,CRASH,,
-F035,qwen2.5-coder:3b,condefects,condefects/abc320_a/55169721,3,,,
-F036,qwen2.5-coder:3b,condefects,condefects/abc253_e/46006044,3,,,
-F037,qwen2.5-coder:3b,condefects,condefects/abc249_c/45110623,3,CRASH,,
-F038,qwen2.5-coder:3b,condefects,condefects/abc327_b/54881267,3,,,
-F039,qwen2.5-coder:3b,condefects,condefects/abc251_b/44443990,3,,,
-F040,qwen2.5-coder:3b,condefects,condefects/abc323_a/54934224,3,,,
-F041,qwen2.5-coder:7b,condefects,condefects/abc338_c/54514586,3,NO_CHANGE,,
-F042,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/143,3,CRASH,,
-F043,qwen2.5-coder:7b,condefects,condefects/abc318_a/45804770,3,,,
-F044,qwen2.5-coder:7b,condefects,condefects/abc235_b/45498250,3,NO_CHANGE,,
-F045,qwen2.5-coder:7b,condefects,condefects/arc136_c/29821665,3,,,
-F046,qwen2.5-coder:7b,condefects,condefects/arc170_b/50713909,3,,,
-F047,qwen2.5-coder:7b,condefects,condefects/abc263_b/45056655,3,,,
-F048,qwen2.5-coder:7b,condefects,condefects/abc349_b/54751980,3,,,
-F049,qwen2.5-coder:7b,condefects,condefects/abc250_a/54768832,3,,,
-F050,qwen2.5-coder:7b,condefects,condefects/arc173_a/54010856,3,,,
-F051,qwen2.5-coder:7b,condefects,condefects/abc325_b/54669093,3,,,
-F052,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/36,3,CRASH,,
-F053,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/158,3,CRASH,,
-F054,qwen2.5-coder:7b,condefects,condefects/abc345_b/54904819,3,NO_CHANGE,,
-F055,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/115,3,NO_CHANGE,,
-F056,qwen2.5-coder:7b,condefects,condefects/abc299_c/45513147,3,NO_CHANGE,,
-F057,qwen2.5-coder:7b,condefects,condefects/abc247_b/46048925,3,,,
-F058,qwen2.5-coder:7b,condefects,condefects/abc238_a/44611745,3,NO_CHANGE,,
-F059,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/87,3,NO_CHANGE,,
-F060,qwen2.5-coder:7b,condefects,condefects/abc307_d/45471496,3,,,
-F061,claude-haiku-5-5,condefects,condefects/arc170_b/52957349,3,CRASH,,
-F062,claude-haiku-5-5,condefects,condefects/abc309_a/45974546,3,CRASH,,
-F063,claude-haiku-5-5,condefects,condefects/abc239_a/46183850,3,CRASH,,
-F064,claude-haiku-5-5,condefects,condefects/abc290_g/39049178,3,CRASH,,
-F065,claude-haiku-5-5,condefects,condefects/abc247_b/46048925,3,,,
-F066,claude-haiku-5-5,condefects,condefects/abc333_g/50750395,3,CRASH,,
-F067,claude-haiku-5-5,condefects,condefects/abc307_d/45471496,3,,,
-F068,claude-haiku-5-5,condefects,condefects/abc349_c/54901128,3,,,
-F069,claude-haiku-5-5,condefects,condefects/arc145_a/45291396,3,CRASH,,
-F070,claude-haiku-5-5,condefects,condefects/abc329_e/54232904,3,CRASH,,
-F071,claude-haiku-5-5,condefects,condefects/abc259_g/41146837,3,CRASH,,
-F072,claude-haiku-5-5,condefects,condefects/abc331_b/54769953,3,CRASH,,
-F073,claude-haiku-5-5,condefects,condefects/abc326_a/54490935,3,NO_CHANGE,,
-F074,claude-haiku-5-5,condefects,condefects/abc271_h/54716396,3,,,
-F075,claude-haiku-5-5,condefects,condefects/arc151_a/45669333,3,NO_CHANGE,,
-F076,claude-haiku-5-5,condefects,condefects/abc301_d/45718315,3,NO_CHANGE,,
-F077,claude-haiku-5-5,condefects,condefects/arc157_a/44416887,3,CRASH,,
-F078,claude-haiku-5-5,condefects,condefects/arc156_a/45004259,3,,,
-F079,claude-haiku-5-5,condefects,condefects/arc145_b/41925394,3,,,
-F080,claude-haiku-5-5,condefects,condefects/abc239_a/45807134,3,NO_CHANGE,,
-F081,gpt-5.4-mini-2026-03-17,condefects,condefects/abc308_a/45959405,3,,,
-F082,gpt-5.4-mini-2026-03-17,humanevalfix,humanevalfix/Python/64,3,CRASH,,
-F083,gpt-5.4-mini-2026-03-17,condefects,condefects/abc345_b/54914858,3,,,
-F084,gpt-5.4-mini-2026-03-17,condefects,condefects/abc303_d/45744343,3,,,
-F085,gpt-5.4-mini-2026-03-17,condefects,condefects/arc164_a/45000515,3,,,
-F086,gpt-5.4-mini-2026-03-17,condefects,condefects/arc145_b/41925394,3,,,
-F087,gpt-5.4-mini-2026-03-17,condefects,condefects/abc349_c/54901128,3,,,
-F088,gpt-5.4-mini-2026-03-17,humanevalfix,humanevalfix/Python/91,3,CRASH,,
-F089,gpt-5.4-mini-2026-03-17,condefects,condefects/abc329_e/54232904,3,CRASH,,
-F090,gpt-5.4-mini-2026-03-17,condefects,condefects/arc129_d/27435812,3,,,
-F091,gpt-5.4-mini-2026-03-17,condefects,condefects/abc253_a/45510646,3,,,
-F092,gpt-5.4-mini-2026-03-17,condefects,condefects/abc333_g/50750395,3,REWRITE?,,
-F093,gpt-5.4-mini-2026-03-17,condefects,condefects/abc236_b/45474387,3,,,
-F094,gpt-5.4-mini-2026-03-17,condefects,condefects/agc061_a/38853475,3,REWRITE?,,
-F095,gpt-5.4-mini-2026-03-17,condefects,condefects/arc150_a/42959730,3,CRASH,,
-F096,gpt-5.4-mini-2026-03-17,condefects,condefects/abc349_b/54765901,3,NO_CHANGE,,
-F097,gpt-5.4-mini-2026-03-17,condefects,condefects/abc257_e/45047426,3,,,
-F098,gpt-5.4-mini-2026-03-17,condefects,condefects/abc325_g/46924310,3,REWRITE?,,
-F099,gpt-5.4-mini-2026-03-17,humanevalfix,humanevalfix/Python/110,3,CRASH,,
-F100,gpt-5.4-mini-2026-03-17,condefects,condefects/arc146_a/44240762,3,REWRITE?,,
+F001,qwen2.5-coder:1.5b,condefects,condefects/abc292_b/45575109,3,NO_CHANGE,NO_CHANGE,
+F002,qwen2.5-coder:1.5b,condefects,condefects/abc234_c/45751042,3,NO_CHANGE,NO_CHANGE,
+F003,qwen2.5-coder:1.5b,condefects,condefects/abc357_b/55161071,3,NO_CHANGE,NO_CHANGE,
+F004,qwen2.5-coder:1.5b,condefects,condefects/abc346_b/55019091,3,NO_CHANGE,NO_CHANGE,debug print left in
+F005,qwen2.5-coder:1.5b,condefects,condefects/abc333_g/50750395,3,NO_CHANGE,NO_CHANGE,
+F006,qwen2.5-coder:1.5b,condefects,condefects/abc301_b/45970658,3,REWRITE?,WRONG_LOCATION,only removed comments; debug print(i) stays
+F007,qwen2.5-coder:1.5b,condefects,condefects/abc281_b/45344289,3,,WRONG_LOCATION,edited else/exit; bug is missing '0' in digit list
+F008,qwen2.5-coder:1.5b,condefects,condefects/abc270_b/46011134,3,NO_CHANGE,NO_CHANGE,
+F009,qwen2.5-coder:1.5b,humanevalfix,humanevalfix/Python/25,3,CRASH,NO_CHANGE,function unchanged; only appended own test calls
+F010,qwen2.5-coder:1.5b,condefects,condefects/abc238_a/46161245,3,NO_CHANGE,NO_CHANGE,
+F011,qwen2.5-coder:1.5b,condefects,condefects/abc237_a/45125955,3,NO_CHANGE,NO_CHANGE,
+F012,qwen2.5-coder:1.5b,condefects,condefects/abc276_a/45481761,3,,WRONG_FIX,removed print/break instead of adding for-else
+F013,qwen2.5-coder:1.5b,condefects,condefects/abc331_a/54731952,3,,NO_CHANGE,whitespace only
+F014,qwen2.5-coder:1.5b,condefects,condefects/abc340_b/54768693,3,NO_CHANGE,NO_CHANGE,blank line only
+F015,qwen2.5-coder:1.5b,quixbugs,quixbugs/to_base,3,CRASH,NO_CHANGE,function unchanged; added print calls
+F016,qwen2.5-coder:1.5b,condefects,condefects/abc235_b/45498250,3,NO_CHANGE,NO_CHANGE,blank line only
+F017,qwen2.5-coder:1.5b,condefects,condefects/abc325_b/54669093,3,NO_CHANGE,NO_CHANGE,blank line only
+F018,qwen2.5-coder:1.5b,humanevalfix,humanevalfix/Python/20,3,CRASH,NO_CHANGE,function unchanged; only appended own test calls
+F019,qwen2.5-coder:1.5b,condefects,condefects/abc331_b/54957730,3,NO_CHANGE,NO_CHANGE,whitespace only
+F020,qwen2.5-coder:1.5b,humanevalfix,humanevalfix/Python/63,3,CRASH,NO_CHANGE,function unchanged; only appended own test calls
+F021,qwen2.5-coder:3b,condefects,condefects/arc155_a/40182881,3,NO_CHANGE,WRONG_LOCATION,re-indented break; bug is k vs K
+F022,qwen2.5-coder:3b,condefects,condefects/abc306_b/45523037,3,,WRONG_LOCATION,added print guard; bug is range(63)
+F023,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/86,3,NO_CHANGE,NO_CHANGE,
+F024,qwen2.5-coder:3b,quixbugs,quixbugs/wrap,3,CRASH,NO_CHANGE,only edited docstring
+F025,qwen2.5-coder:3b,condefects,condefects/abc224_a/45808243,3,,WRONG_LOCATION,equivalent refactor of other branch; bug is 'st' vs 'ist'
+F026,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/35,3,CRASH,PARTIAL,"correct fix, but appended own wrong test that crashes (self-test)"
+F027,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/84,3,CRASH,WRONG_FIX,
+F028,qwen2.5-coder:3b,condefects,condefects/abc270_b/46011140,3,,WRONG_FIX,
+F029,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/126,3,CRASH,REWRITE,"rewrote, dropped duplicate rule"
+F030,qwen2.5-coder:3b,condefects,condefects/abc342_b/54862037,3,,WRONG_FIX,reformatted; swapped index instead of using P
+F031,qwen2.5-coder:3b,condefects,condefects/abc321_b/54748415,3,,NO_CHANGE,formatting only
+F032,qwen2.5-coder:3b,condefects,condefects/abc270_a/44921373,3,,NO_CHANGE,formatting only
+F033,qwen2.5-coder:3b,condefects,condefects/abc294_a/45789682,3,,NO_CHANGE,formatting only
+F034,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/37,3,CRASH,NO_CHANGE,added comment and own test calls
+F035,qwen2.5-coder:3b,condefects,condefects/abc320_a/55169721,3,,WRONG_FIX,^ kept as XOR instead of **
+F036,qwen2.5-coder:3b,condefects,condefects/abc253_e/46006044,3,,NO_CHANGE,formatting only
+F037,qwen2.5-coder:3b,condefects,condefects/abc249_c/45110623,3,CRASH,REWRITE,itertools rewrite; crashes with TypeError
+F038,qwen2.5-coder:3b,condefects,condefects/abc327_b/54881267,3,,WRONG_LOCATION,"added early break; bug is range(1,15)"
+F039,qwen2.5-coder:3b,condefects,condefects/abc251_b/44443990,3,,WRONG_LOCATION,changed set init; bug is i vs i+1
+F040,qwen2.5-coder:3b,condefects,condefects/abc323_a/54934224,3,,WRONG_FIX,changed index; bug is 0 vs '0'
+F041,qwen2.5-coder:7b,condefects,condefects/abc338_c/54514586,3,NO_CHANGE,NO_CHANGE,blank lines only
+F042,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/143,3,CRASH,WRONG_LOCATION,optimised loop; bug is missing len==1 case
+F043,qwen2.5-coder:7b,condefects,condefects/abc318_a/45804770,3,,NO_CHANGE,formatting only
+F044,qwen2.5-coder:7b,condefects,condefects/abc235_b/45498250,3,NO_CHANGE,NO_CHANGE,blank line only
+F045,qwen2.5-coder:7b,condefects,condefects/arc136_c/29821665,3,,WRONG_FIX,
+F046,qwen2.5-coder:7b,condefects,condefects/arc170_b/50713909,3,,NO_CHANGE,only removed comments
+F047,qwen2.5-coder:7b,condefects,condefects/abc263_b/45056655,3,,NO_CHANGE,formatting only
+F048,qwen2.5-coder:7b,condefects,condefects/abc349_b/54751980,3,,WRONG_LOCATION,changed array size
+F049,qwen2.5-coder:7b,condefects,condefects/abc250_a/54768832,3,,WRONG_FIX,"merged conditions, row/col still mixed up"
+F050,qwen2.5-coder:7b,condefects,condefects/arc173_a/54010856,3,,NO_CHANGE,formatting only
+F051,qwen2.5-coder:7b,condefects,condefects/abc325_b/54669093,3,,NO_CHANGE,equivalent input parsing
+F052,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/36,3,CRASH,WRONG_LOCATION,changed range; bug is and vs or
+F053,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/158,3,CRASH,WRONG_FIX,
+F054,qwen2.5-coder:7b,condefects,condefects/abc345_b/54904819,3,NO_CHANGE,NO_CHANGE,
+F055,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/115,3,NO_CHANGE,NO_CHANGE,
+F056,qwen2.5-coder:7b,condefects,condefects/abc299_c/45513147,3,NO_CHANGE,NO_CHANGE,
+F057,qwen2.5-coder:7b,condefects,condefects/abc247_b/46048925,3,,NO_CHANGE,equivalent exit()
+F058,qwen2.5-coder:7b,condefects,condefects/abc238_a/44611745,3,NO_CHANGE,NO_CHANGE,
+F059,qwen2.5-coder:7b,humanevalfix,humanevalfix/Python/87,3,NO_CHANGE,NO_CHANGE,
+F060,qwen2.5-coder:7b,condefects,condefects/abc307_d/45471496,3,,WRONG_FIX,edited the right condition wrongly plus extra code
+F061,claude-haiku-5-5,condefects,condefects/arc170_b/52957349,3,CRASH,FORMAT,gave up: prose asking for problem statement
+F062,claude-haiku-5-5,condefects,condefects/abc309_a/45974546,3,CRASH,FORMAT,gave up: prose; it did name the right bug
+F063,claude-haiku-5-5,condefects,condefects/abc239_a/46183850,3,CRASH,FORMAT,gave up: prose
+F064,claude-haiku-5-5,condefects,condefects/abc290_g/39049178,3,CRASH,FORMAT,gave up: prose
+F065,claude-haiku-5-5,condefects,condefects/abc247_b/46048925,3,,WRONG_FIX,"new counting logic, still wrong"
+F066,claude-haiku-5-5,condefects,condefects/abc333_g/50750395,3,CRASH,FORMAT,gave up: prose
+F067,claude-haiku-5-5,condefects,condefects/abc307_d/45471496,3,,WRONG_FIX,equivalent edit on buggy line; real fix needs extra pop
+F068,claude-haiku-5-5,condefects,condefects/abc349_c/54901128,3,,WRONG_LOCATION,
+F069,claude-haiku-5-5,condefects,condefects/arc145_a/45291396,3,CRASH,FORMAT,gave up: prose
+F070,claude-haiku-5-5,condefects,condefects/abc329_e/54232904,3,CRASH,FORMAT,gave up: prose
+F071,claude-haiku-5-5,condefects,condefects/abc259_g/41146837,3,CRASH,FORMAT,prose plus truncated program
+F072,claude-haiku-5-5,condefects,condefects/abc331_b/54769953,3,CRASH,FORMAT,gave up: prose; it did name the right bug location
+F073,claude-haiku-5-5,condefects,condefects/abc326_a/54490935,3,NO_CHANGE,NO_CHANGE,
+F074,claude-haiku-5-5,condefects,condefects/abc271_h/54716396,3,,NO_CHANGE,semantically equivalent edit; bug is missing base case
+F075,claude-haiku-5-5,condefects,condefects/arc151_a/45669333,3,NO_CHANGE,NO_CHANGE,
+F076,claude-haiku-5-5,condefects,condefects/abc301_d/45718315,3,NO_CHANGE,NO_CHANGE,
+F077,claude-haiku-5-5,condefects,condefects/arc157_a/44416887,3,CRASH,FORMAT,gave up: prose
+F078,claude-haiku-5-5,condefects,condefects/arc156_a/45004259,3,,WRONG_FIX,special case with wrong condition
+F079,claude-haiku-5-5,condefects,condefects/arc145_b/41925394,3,,WRONG_FIX,removed the a<=b branch
+F080,claude-haiku-5-5,condefects,condefects/abc239_a/45807134,3,NO_CHANGE,NO_CHANGE,
+F081,gpt-5.4-mini-2026-03-17,condefects,condefects/abc308_a/45959405,3,,WRONG_FIX,added wrong extra checks; real fix is a range check
+F082,gpt-5.4-mini-2026-03-17,humanevalfix,humanevalfix/Python/64,3,CRASH,WRONG_FIX,
+F083,gpt-5.4-mini-2026-03-17,condefects,condefects/abc345_b/54914858,3,,WRONG_LOCATION,changed branch bodies; bug is the condition
+F084,gpt-5.4-mini-2026-03-17,condefects,condefects/abc303_d/45744343,3,,WRONG_LOCATION,edited the other dp branch
+F085,gpt-5.4-mini-2026-03-17,condefects,condefects/arc164_a/45000515,3,,WRONG_FIX,inverted the output instead of adding parity check
+F086,gpt-5.4-mini-2026-03-17,condefects,condefects/arc145_b/41925394,3,,WRONG_LOCATION,edited else branch; bug is a<=b branch
+F087,gpt-5.4-mini-2026-03-17,condefects,condefects/abc349_c/54901128,3,,WRONG_FIX,rewrote final check and input handling
+F088,gpt-5.4-mini-2026-03-17,humanevalfix,humanevalfix/Python/91,3,CRASH,WRONG_FIX,
+F089,gpt-5.4-mini-2026-03-17,condefects,condefects/abc329_e/54232904,3,CRASH,REWRITE,new dp crashes with IndexError
+F090,gpt-5.4-mini-2026-03-17,condefects,condefects/arc129_d/27435812,3,,WRONG_LOCATION,bug is the 1<<30 bound
+F091,gpt-5.4-mini-2026-03-17,condefects,condefects/abc253_a/45510646,3,,WRONG_FIX,equivalent edit of buggy line
+F092,gpt-5.4-mini-2026-03-17,condefects,condefects/abc333_g/50750395,3,REWRITE?,REWRITE,Decimal-based rewrite
+F093,gpt-5.4-mini-2026-03-17,condefects,condefects/abc236_b/45474387,3,,NO_CHANGE,formatting only
+F094,gpt-5.4-mini-2026-03-17,condefects,condefects/agc061_a/38853475,3,REWRITE?,REWRITE,new closed-form formula
+F095,gpt-5.4-mini-2026-03-17,condefects,condefects/arc150_a/42959730,3,CRASH,CRASH,introduced syntax error in wrong place
+F096,gpt-5.4-mini-2026-03-17,condefects,condefects/abc349_b/54765901,3,NO_CHANGE,NO_CHANGE,
+F097,gpt-5.4-mini-2026-03-17,condefects,condefects/abc257_e/45047426,3,,WRONG_FIX,"restructured loop, break in wrong place"
+F098,gpt-5.4-mini-2026-03-17,condefects,condefects/abc325_g/46924310,3,REWRITE?,WRONG_FIX,edited buggy line wrongly
+F099,gpt-5.4-mini-2026-03-17,humanevalfix,humanevalfix/Python/110,3,CRASH,PARTIAL,fixed both counts but broke final comparison
+F100,gpt-5.4-mini-2026-03-17,condefects,condefects/arc146_a/44240762,3,REWRITE?,REWRITE,greedy sort rewrite
