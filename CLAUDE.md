@@ -68,7 +68,7 @@ Context and Test-Feedback Strategies". Limits: 12 weeks, €50 API budget, MacBo
   RQ1 baseline/size, RQ2 context+feedback+combined, RQ3 cost, RQ4 old vs new benchmarks, RQ5 failure reasons.
   Finding: 35% of Haiku's failed C3 runs are answers where it gives up and asks for the problem statement (no code).
 - 2026-10-22: first-pass labels for all 100 failure cases written to `results/failures/labels.csv` (by Claude; the
-  user must check every case). Counts: NO_CHANGE 44, WRONG_FIX 22, WRONG_LOCATION 15, FORMAT 10 (Haiku giving up),
+  user must check every case). Counts: NO_CHANGE 47, WRONG_FIX 21, WRONG_LOCATION 13, FORMAT 10 (Haiku giving up),
   REWRITE 6, PARTIAL 2, CRASH 1. Proposal rebuilt with Table 5.2 filled.
 - `notes/`: literature_notes.md (16 papers, links checked), thesis_outline.md (chapter plan + numbers +
   checklist), email_to_supervisor.md (draft, user sends it). PDF of the proposal is made from the docx with

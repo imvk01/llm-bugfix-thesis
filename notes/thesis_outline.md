@@ -72,7 +72,7 @@ Same order as the proposal. For each RQ: state the answer in one sentence first,
 - Figure 5.1, Table 5.1 (codebook), Figure 5.2, Table 5.2 (labels).
 - Automatic: about half of the 1.5B model's failures return the code unchanged; larger models fail mostly with wrong results.
 - Haiku 5.5 gives up and asks for the problem statement in about a third of its failures (no code returned).
-- Labels (100 cases): NO_CHANGE 44, WRONG_FIX 22, WRONG_LOCATION 15, FORMAT 10, REWRITE 6, PARTIAL 2, CRASH 1.
+- Labels (100 cases): NO_CHANGE 47, WRONG_FIX 21, WRONG_LOCATION 13, FORMAT 10, REWRITE 6, PARTIAL 2, CRASH 1.
 - Many "fixes" only reformat code or append the model's own tests.
 - Show 3-4 short examples from `results/failures/cases.md` (e.g. F026 self-test, F062 gave up but named the bug, F031 formatting only).
 

@@ -4,7 +4,7 @@ F002,qwen2.5-coder:1.5b,condefects,condefects/abc234_c/45751042,3,NO_CHANGE,NO_C
 F003,qwen2.5-coder:1.5b,condefects,condefects/abc357_b/55161071,3,NO_CHANGE,NO_CHANGE,
 F004,qwen2.5-coder:1.5b,condefects,condefects/abc346_b/55019091,3,NO_CHANGE,NO_CHANGE,debug print left in
 F005,qwen2.5-coder:1.5b,condefects,condefects/abc333_g/50750395,3,NO_CHANGE,NO_CHANGE,
-F006,qwen2.5-coder:1.5b,condefects,condefects/abc301_b/45970658,3,REWRITE?,WRONG_LOCATION,only removed comments; debug print(i) stays
+F006,qwen2.5-coder:1.5b,condefects,condefects/abc301_b/45970658,3,REWRITE?,NO_CHANGE,only removed comments; same behaviour (debug print stays)
 F007,qwen2.5-coder:1.5b,condefects,condefects/abc281_b/45344289,3,,WRONG_LOCATION,edited else/exit; bug is missing '0' in digit list
 F008,qwen2.5-coder:1.5b,condefects,condefects/abc270_b/46011134,3,NO_CHANGE,NO_CHANGE,
 F009,qwen2.5-coder:1.5b,humanevalfix,humanevalfix/Python/25,3,CRASH,NO_CHANGE,function unchanged; only appended own test calls
@@ -23,7 +23,7 @@ F021,qwen2.5-coder:3b,condefects,condefects/arc155_a/40182881,3,NO_CHANGE,WRONG_
 F022,qwen2.5-coder:3b,condefects,condefects/abc306_b/45523037,3,,WRONG_LOCATION,added print guard; bug is range(63)
 F023,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/86,3,NO_CHANGE,NO_CHANGE,
 F024,qwen2.5-coder:3b,quixbugs,quixbugs/wrap,3,CRASH,NO_CHANGE,only edited docstring
-F025,qwen2.5-coder:3b,condefects,condefects/abc224_a/45808243,3,,WRONG_LOCATION,equivalent refactor of other branch; bug is 'st' vs 'ist'
+F025,qwen2.5-coder:3b,condefects,condefects/abc224_a/45808243,3,,NO_CHANGE,A[len(A)-1] -> A[-1] is the same behaviour; bug is 'st' vs 'ist'
 F026,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/35,3,CRASH,PARTIAL,"correct fix, but appended own wrong test that crashes (self-test)"
 F027,qwen2.5-coder:3b,humanevalfix,humanevalfix/Python/84,3,CRASH,WRONG_FIX,
 F028,qwen2.5-coder:3b,condefects,condefects/abc270_b/46011140,3,,WRONG_FIX,
@@ -65,7 +65,7 @@ F063,claude-haiku-5-5,condefects,condefects/abc239_a/46183850,3,CRASH,FORMAT,gav
 F064,claude-haiku-5-5,condefects,condefects/abc290_g/39049178,3,CRASH,FORMAT,gave up: prose
 F065,claude-haiku-5-5,condefects,condefects/abc247_b/46048925,3,,WRONG_FIX,"new counting logic, still wrong"
 F066,claude-haiku-5-5,condefects,condefects/abc333_g/50750395,3,CRASH,FORMAT,gave up: prose
-F067,claude-haiku-5-5,condefects,condefects/abc307_d/45471496,3,,WRONG_FIX,equivalent edit on buggy line; real fix needs extra pop
+F067,claude-haiku-5-5,condefects,condefects/abc307_d/45471496,3,,NO_CHANGE,startswith('(') is the same behaviour as [0]=='('; real fix needs extra pop
 F068,claude-haiku-5-5,condefects,condefects/abc349_c/54901128,3,,WRONG_LOCATION,
 F069,claude-haiku-5-5,condefects,condefects/arc145_a/45291396,3,CRASH,FORMAT,gave up: prose
 F070,claude-haiku-5-5,condefects,condefects/abc329_e/54232904,3,CRASH,FORMAT,gave up: prose
