@@ -1,7 +1,8 @@
 # How Far Can Small and Low-Cost LLMs Go in Automated Bug Fixing?
 
 Master's thesis, M.Sc. Software Engineering, University of Europe for Applied Sciences.
-Proposal: `FinalTopic.pdf`.
+Proposal: `Thesis_Proposal.docx` + `Thesis_Proposal.pdf` (university template, 5 RQs, built by `make_full_proposal.py`
+from the results; figures in `results/proposal/`). Topic summary: `FinalTopic.pdf`.
 
 ## Layout
 ```
