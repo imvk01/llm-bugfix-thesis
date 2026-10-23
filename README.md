@@ -1,4 +1,4 @@
-# How Far Can Small and Low-Cost LLMs Go in Automated Bug Fixing?
+# Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test Feedback and Cost on Old and New Benchmarks
 
 Master's thesis, M.Sc. Software Engineering, University of Europe for Applied Sciences.
 Proposal: `Thesis_Proposal.docx` + `Thesis_Proposal.pdf` (university template, 5 RQs, built by `make_full_proposal.py`

@@ -26,8 +26,8 @@ from docx.oxml.ns import qn  # noqa: E402
 from docx.shared import Cm, Pt, RGBColor  # noqa: E402
 
 AN, FIG = ROOT / "results" / "analysis", ROOT / "results" / "proposal"
-TITLE = ("How Far Can Small and Low-Cost LLMs Go in Automated Bug Fixing? "
-         "An Empirical Study of Context and Test-Feedback Strategies")
+TITLE = ("Can Small and Low-Cost LLMs Fix Real Bugs? "
+         "Context, Test Feedback and Cost on Old and New Benchmarks")
 JOURNAL = "Empirical Software Engineering (Springer)"
 # dataviz reference palette slots 1-5, one per model (validated light mode; contrast WARN -> every figure has a table)
 MCOL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]

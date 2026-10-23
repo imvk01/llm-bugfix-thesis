@@ -36,7 +36,7 @@ s += [Paragraph("Master's Thesis Proposal", TITLE),
       Paragraph("Duration: 12 weeks &nbsp;|&nbsp; Budget: EUR 50 (API credits only)", ParagraphStyle("s2", parent=B, alignment=1)), Spacer(1, 10)]
 
 s += [h("1. Thesis Topic")]
-s += [p("<b>Title:</b> How Far Can Small and Low-Cost LLMs Go in Automated Bug Fixing? An Empirical Study of Context and Test-Feedback Strategies"),
+s += [p("<b>Title:</b> Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test Feedback and Cost on Old and New Benchmarks"),
       Spacer(1, 4),
       p("<b>Problem:</b> Many companies cannot afford, or are not allowed (e.g. GDPR), to send code to large paid models. "
         "It is unclear how well small open-weight and low-cost models fix bugs, and which supporting strategies close the gap."),
