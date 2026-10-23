@@ -2,7 +2,7 @@ Subject: Master's thesis proposal: Can Small and Low-Cost LLMs Fix Real Bugs?
 
 Dear Prof. Dr. Ali,
 
-I am Vikash Verma, M.Sc. Software Engineering. Please find attached my thesis proposal, "Can Small and Low-Cost LLMs Fix Real Bugs?
+I am Vikash, M.Sc. Software Engineering. Please find attached my thesis proposal, "Can Small and Low-Cost LLMs Fix Real Bugs?
 Context, Test Feedback and Cost on Old and New Benchmarks".
 
 In short, I compare three small Qwen2.5-Coder models that run on my laptop with two low-cost API
@@ -23,6 +23,6 @@ I would be grateful for your feedback on three points:
 The code and all results are in my repository: github.com/imvk01/llm-bugfix-thesis
 
 Kind regards,
-Vikash Verma
+Vikash
 M.Sc. Software Engineering
 University of Europe for Applied Sciences

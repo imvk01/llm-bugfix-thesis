@@ -240,15 +240,17 @@ F["3.2"] = save(fig, "fig3_2_api_cost.png")
 fig, ax = plt.subplots(figsize=(7, 3.5))
 ax.grid(axis="x", visible=False)
 dn = list(DATASETS.values())
-for m, col in zip(NAMES, MCOL):
+for i, (m, col) in enumerate(zip(NAMES, MCOL)):
     v = [sub(m, "C0", idx[d]) for d in DATASETS]
-    ax.plot(range(3), v, color=col, lw=2, marker="o", ms=6, mec="white", mew=1.5)
-end_labels(ax, 2.06, [(sub(m, "C0", idx["condefects"]), f"{m}  {sub(m, 'C0', idx['condefects']):.1f}") for m in NAMES], 4.5)
-ax.set_xticks(range(3), ["QuixBugs (2017)", "HumanEvalFix (2023)", "ConDefects (2021-24)"])
-ax.set_xlim(-0.15, 2.7)
+    offset = (i - (len(NAMES) - 1) / 2) * 0.09
+    ax.scatter([j + offset for j in range(3)], v, color=col, s=42, edgecolor="white", linewidth=0.8,
+               label=m, zorder=3)
+ax.set_xticks(range(3), ["QuixBugs (n=40)", "HumanEvalFix (n=164)", "ConDefects (n=400)"])
+ax.set_xlim(-0.4, 2.4)
 ax.set_ylabel("Bugs fixed with C0 (%)")
 ax.set_ylim(0, 100)
-F["4.1"] = save(fig, "fig4_1_benchmark_slope.png")
+ax.legend(loc="upper right", ncol=2, fontsize=7)
+F["4.1"] = save(fig, "fig4_1_benchmark_grouped.png")
 
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.grid(axis="y", visible=False)
@@ -273,10 +275,11 @@ for key, rows, keyf, name in [("5.1", NAMES, lambda r, c: sum(v for (m, _, k), v
                                "fig5_1_failures_model.png"),
                               ("5.2", dn, lambda r, c: sum(v for (_, d, k), v in FAIL.items()
                                                            if DATASETS[d] == r and k == c), "fig5_2_failures_bench.png")]:
-    data = [[keyf(r, c) for c in CATS] for r in rows]
-    data = [[100 * v / max(1, sum(r)) for v in r] for r in data]
+    counts = [[keyf(r, c) for c in CATS] for r in rows]
+    data = [[100 * v / max(1, sum(row)) for v in row] for row in counts]
+    row_labels = [f"{r} (n={sum(row)})" for r, row in zip(rows, counts)]
     fig, ax = plt.subplots(figsize=(7, 0.55 * len(rows) + 1.2))
-    heat(ax, data, rows, CATS, "{:.0f}%")
+    heat(ax, data, row_labels, CATS, "{:.0f}%")
     F[key] = save(fig, name)
 
 # ---------------------------------------------------------------- document
@@ -386,9 +389,9 @@ para(TITLE, size=20, align=WD_ALIGN_PARAGRAPH.CENTER).runs[0].bold = True
 doc.paragraphs[-1].runs[0].font.color.rgb = NAVY
 para("Master's Thesis Proposal", size=14, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_paragraph()
-for line in ["Submitted by: Vikash Verma", "M.Sc. Software Engineering", "University of Europe for Applied Sciences", "",
-             "Supervisor: Prof. Dr. Raja Hashim Ali", "Second Supervisor: to be assigned", "",
-             f"Target journal: {JOURNAL}", "Date: 22 October 2026"]:
+for line in ["Submitted by: Vikash", "M.Sc. Software Engineering", "University of Europe for Applied Sciences", "",
+             "Supervisor: Prof. Dr. Raja Hashim Ali", "Second Supervisor: Dr. Iftikhar Ahmed", "",
+             f"Target journal: {JOURNAL}", "Date: 23 October 2026"]:
     para(line, size=12, align=WD_ALIGN_PARAGRAPH.CENTER).paragraph_format.space_after = Pt(2)
 pagebreak()
 
@@ -398,7 +401,7 @@ for line in ["Abstract", "1. Introduction and Background", "2. Problem Statement
              "      6.1 Data Sources", "      6.2 Preprocessing Pipeline", "      6.3 Model and Strategy Design",
              "      6.4 Evaluation Metrics and Statistics", "      6.5 Tools and Infrastructure",
              "      6.6 Stepwise Methodology per Research Question", "7. Research Timeline",
-             "8. Expected Contributions", "9. Expected Results (with preliminary data)", "10. Threats to Validity",
+             "8. Expected Contributions", "9. Results", "10. Threats to Validity",
              "References", "Appendix A-E"]:
     para(line).paragraph_format.space_after = Pt(1)
 pagebreak()
@@ -412,13 +415,14 @@ para(f"Large language models (LLMs) can repair software bugs, but most reported 
      f"model is tested on 604 Python bugs from three benchmarks (QuixBugs, HumanEvalFix and ConDefects) under four "
      f"strategies: the buggy code alone, code plus input/output examples, an iterative loop that returns failing test "
      f"output for up to three rounds, and both combined. A patch counts as a fix only if it passes all tests. In total "
-     f"{len(runs):,} runs were executed for USD {api_total:.2f} in API fees. Preliminary results show that test feedback "
+     f"{len(runs):,} runs were executed for USD {api_total:.2f} in API fees. Results show that test feedback "
      f"is the strategy that helps every model (from +{gain('Qwen 1.5B', 'C0', 'C2'):.1f} to +{gain(G7, 'C0', 'C2'):.1f} points), "
-     f"that input/output examples help the API models but not the small local ones, and that the best local model "
-     f"fixes {rate('Qwen 7B', 'C2'):.1f}% of the bugs while Claude Haiku 5.5 reaches {rate(H7, 'C3'):.1f}% for well "
-     f"under one tenth of a US cent per fixed bug. All models score far lower on the newer ConDefects bugs than on the "
-     f"older benchmarks, which suggests that older benchmarks overstate real-world performance. The remaining work "
-     f"is checking the failure labels and the write-up, aimed at a journal article in {JOURNAL}.")
+     f"that input/output examples help the API models but not the small local ones, and that Qwen 7B fixes "
+     f"{rate('Qwen 7B', 'C2'):.1f}% with C2 while Claude Haiku 5.5 reaches {rate(H7, 'C3'):.1f}% with C3 at USD "
+     f"{1000 * float(COST[(H7, 'C3')]['usd_per_fix']):.2f} per 1,000 fixed bugs. All models score lower on ConDefects "
+     f"than on the two older benchmarks; because benchmark composition differs, this is a benchmark-associated gap, not "
+     f"a causal estimate of training-data contamination. Manual failure labels are under verification, and the write-up "
+     f"is in progress for a journal article in {JOURNAL}.")
 
 H("1. Introduction and Background")
 para("Fixing bugs takes a large share of software maintenance time. Automated program repair (APR) tries to produce a "
@@ -434,11 +438,11 @@ para("Most of this evidence comes from large models behind paid APIs. For a smal
      "gives the model more context, for example input/output examples of the intended behaviour. The second runs the "
      "tests, sends the failure message back, and lets the model try again, similar to self-debugging (Chen et al., "
      "2024) and conversational repair (Xia and Zhang, 2024).")
-para("A further concern is benchmark contamination. Popular benchmarks such as QuixBugs (Lin et al., 2017) and "
-     "HumanEvalFix (Muennighoff et al., 2024) are public and old enough to appear in model training data, so high scores "
-     "may partly reflect memorisation (Sallou et al., 2024). ConDefects (Wu et al., 2023) was built from AtCoder "
-     "contest submissions from late 2021 onward to reduce this risk. Comparing results on old and new benchmarks gives "
-     "a practical check of how far reported numbers can be trusted.")
+para("A further concern is benchmark contamination. Public benchmarks such as QuixBugs (Lin et al., 2017) and "
+     "HumanEvalFix (Muennighoff et al., 2024) may appear in model training data, so contamination is a plausible threat "
+     "(Sallou et al., 2024). ConDefects (Wu et al., 2023), built from later AtCoder submissions, provides a newer "
+     "comparison set. In this study, the results describe a benchmark-associated performance gap; because benchmark "
+     "source, task type, size and tests also differ, the comparison cannot isolate contamination as its cause.")
 
 H("2. Problem Statement")
 para("Current knowledge about LLM-based bug fixing has four gaps:")
@@ -448,10 +452,11 @@ bullets(["Results are dominated by large, expensive models; small local models a
          "it is unclear whether it depends on model size.",
          "Cost, time and token use are seldom reported next to accuracy, although they decide whether a method is "
          "usable in practice.",
-         "Many evaluations use only older public benchmarks, so reported success rates may be inflated by training-data "
-         "contamination."])
+         "Many evaluations use older public benchmarks; differences in age, source, task type and tests make performance "
+         "on newer bugs an open question."])
 para("The central research problem is therefore: **How well can small local and low-cost API LLMs fix real bugs, which "
-     "inexpensive strategies improve them, at what cost, and how much do older benchmarks overstate their ability?**")
+     "inexpensive strategies improve them, at what cost, and how do results vary across older public benchmarks and "
+     "newer bugs?**")
 
 H("3. Research Objectives")
 bullets(["Build a reproducible pipeline that runs local and API models on validated Python bugs and checks every patch "
@@ -460,19 +465,19 @@ bullets(["Build a reproducible pipeline that runs local and API models on valida
          "Quantify the effect of input/output examples, iterative test feedback and their combination, with paired "
          "significance tests.",
          "Report token use, monetary cost and run time per fixed bug, and derive practical recommendations.",
-         "Compare performance on older and newer benchmarks to estimate benchmark inflation.",
+         "Compare repair results across older and newer benchmarks and summarize outcomes across the available ConDefects difficulty groups.",
          "Classify why generated patches fail, using automatic categories for all failures and a manual codebook for a "
          "random sample."])
 
 H("4. Research Questions")
-RQS = [("RQ1", "How well do small local LLMs (1.5B-7B) and low-cost API LLMs fix bugs from the buggy code alone, and "
-                "how does repair success change with model size and type?"),
+RQS = [("RQ1", "How well do the evaluated small local LLMs and low-cost API LLMs fix bugs from buggy code alone, and "
+                "how does repair success vary across the evaluated model sizes and model/provider configurations?"),
        ("RQ2", "How much do input/output examples (context), an iterative test-feedback loop, and their combination "
-                "improve repair success, and does the effect depend on model size?"),
+                "improve repair success across the evaluated models?"),
        ("RQ3", "What are the costs in tokens, money and time per fixed bug, and which model-strategy pairs give the best "
                 "cost-effectiveness for practitioners?"),
-       ("RQ4", "Do repair results on older public benchmarks overstate performance compared with newer bugs, and how "
-                "much of the difference is explained by bug difficulty?"),
+       ("RQ4", "How do repair results differ between the older public benchmarks and newer bugs in this study, and "
+                "how do results vary across the available ConDefects difficulty groups?"),
        ("RQ5", "Why do generated patches fail, and do failure types differ between models and benchmarks?")]
 bullets([f"**{k}:** {q}" for k, q in RQS])
 
@@ -480,13 +485,14 @@ H("5. Theoretical Framework")
 bullets(["**Generate-and-validate program repair:** a candidate patch is produced and accepted only if it passes the "
          "test suite (Le Goues et al., 2019). This thesis uses the same acceptance rule; tests are the oracle.",
          "**Code language models and scaling:** larger models trained on more code generally perform better (Chen et al., "
-         "2021; Hui et al., 2024). Comparing 1.5B, 3B and 7B models from one family isolates the effect of size.",
+         "2021; Hui et al., 2024). Comparing 1.5B, 3B and 7B models from one family supports a within-family size "
+         "comparison; local/API differences also reflect model-family and provider characteristics.",
          "**In-context learning:** examples in the prompt can specify intended behaviour without retraining. Input/output "
          "examples act as a partial specification of the correct program.",
          "**Iterative refinement with execution feedback:** returning concrete failure messages lets the model correct "
          "itself, as in self-debugging (Chen et al., 2024) and ChatRepair (Xia and Zhang, 2024).",
-         "**Benchmark contamination:** benchmarks published before a model's training cut-off may be memorised; newer "
-         "benchmarks such as ConDefects reduce this threat (Wu et al., 2023; Sallou et al., 2024).",
+         "**Benchmark contamination:** public benchmarks may overlap with training data; ConDefects offers a newer "
+         "comparison, but benchmark differences cannot establish contamination as the cause (Wu et al., 2023; Sallou et al., 2024).",
          "**Paired experimental design:** every model and strategy is run on the same bugs, so differences are tested with "
          "the exact McNemar test (McNemar, 1947), Holm correction (Holm, 1979) and bootstrap confidence intervals "
          "(Efron and Tibshirani, 1993), following guidance for software engineering experiments (Wohlin et al., 2012)."])
@@ -504,16 +510,18 @@ bullets(["Datasets are cloned at pinned commits; the ConDefects tests are extrac
          "Every bug is validated before use: the buggy version must fail and the reference fix must pass its tests.",
          "Each bug is converted into one prompt with the buggy code; for C1 and C3 a few input/output examples are "
          "taken from the tests.",
-         "Model answers are parsed to extract the code block; the patched file is run in an isolated temporary "
-         "directory with a time limit.",
+         "Model answers are parsed to extract the code block; the patched file is run from a temporary working "
+         "directory with a time limit. Stdin/stdout tasks run with Python isolated mode (-I).",
          "Each run is saved as one JSON file (prompt, answer, patch, test output, tokens, time) so runs can be resumed "
          "and audited."])
 H("6.3 Model and Strategy Design", 2)
 table([["Model", "Type", "Setting"],
        ["Qwen2.5-Coder 1.5B / 3B / 7B (Hui et al., 2024)", "Small open-weight, local",
         "Ollama on MacBook Air M1 8 GB; temperature 0, seed 42, max. 1,500 output tokens, 4,096 context"],
-       ["Claude Haiku 5.5", "Low-cost API (Anthropic)", "Extended thinking off; USD 0.10 / 0.50 per 1M tokens in/out"],
-       ["GPT-5.4 mini (2026-03-17)", "Low-cost API (OpenAI)", "Max. 4,000 output tokens; USD 0.75 / 4.50 per 1M tokens"]],
+       ["Claude Haiku 5.5 (claude-haiku-5-5)", "Low-cost API (Anthropic)",
+        "Max. 1,500 output tokens; provider defaults for temperature and seed; USD 0.10 / 0.50 per 1M tokens in/out"],
+       ["GPT-5.4 mini (gpt-5.4-mini-2026-03-17)", "Low-cost API (OpenAI)",
+        "Max. 1,500 output tokens; provider defaults for temperature and seed; USD 0.75 / 4.50 per 1M tokens"]],
       [5.0, 3.6, 7.6])
 table([["Strategy", "What the model receives"],
        ["C0 Baseline", "Buggy code and the instruction to fix it; one attempt"],
@@ -527,8 +535,9 @@ bullets(["**Resolve rate:** share of bugs whose final patch passes all tests, wi
          "over all 36 planned tests.",
          "**Feedback efficiency:** number of rounds needed per fixed bug.",
          "**Cost:** input/output tokens, USD at list prices, wall-clock seconds per bug and per fixed bug.",
-         "**Benchmark gap:** resolve rate on QuixBugs + HumanEvalFix minus ConDefects, with bootstrap CI; ConDefects "
-         "difficulty from the AtCoder problem letter.",
+         "**Benchmark gap:** resolve-rate difference between QuixBugs + HumanEvalFix and ConDefects, with bootstrap CI; "
+         "report as benchmark-associated because age and composition are confounded. Summarize ConDefects outcomes by "
+         "AtCoder difficulty group.",
          "**Failure analysis:** automatic outcome category for every failed run; manual codebook labels for a random "
          "sample of 100 failed C3 runs (20 per model)."])
 H("6.5 Tools and Infrastructure", 2)
@@ -536,18 +545,21 @@ bullets(["Python 3, pytest, Ollama (local models), the official Anthropic and Op
          "Analysis and figures: Python standard library, Matplotlib; documents generated by script.",
          "Hardware: MacBook Air M1, 8 GB RAM. Budget: EUR 50 for API calls (USD "
          f"{api_total:.2f} used).",
-         "Code and results: github.com/imvk01/llm-bugfix-thesis; every number in this proposal is reproduced by "
-         "src/analyze.py and make_full_proposal.py."])
+         "Code and results are maintained in github.com/imvk01/llm-bugfix-thesis; every number in this proposal is "
+         "reproduced by src/analyze.py and make_full_proposal.py. Confirm repository access and artifact rights before "
+         "claiming that results are publicly available."])
 H("6.6 Stepwise Methodology per Research Question", 2)
 numbered(["Prepare and validate the three benchmarks (604 bugs) and fix all random seeds.",
           "Run all 5 models x 4 strategies x 604 bugs (12,080 runs) with cached, resumable results.",
           "RQ1: compute C0 resolve rates with CIs per model and benchmark; compare neighbouring model sizes with McNemar.",
           "RQ2: compare C1, C2 and C3 with C0 and with each other per model (McNemar); record the feedback round in "
-          "which each bug is fixed; measure the overlap of bugs fixed by C1 and C2.",
+          "which each bug is fixed and measure C1/C2 overlap. Summarize variation across models; the current pairwise "
+          "tests do not estimate a strategy-by-size interaction.",
           "RQ3: compute tokens, cost and time per fixed bug and derive recommendations for typical budgets.",
-          "RQ4: compute the old-versus-new benchmark gap with CIs, and ConDefects success by problem difficulty.",
-          "RQ5: classify every failed C3 run automatically; label 100 sampled failures by hand with the codebook "
-          "(Table 5.1) and compare the categories across models and benchmarks.",
+          "RQ4: report the older-benchmark/ConDefects performance gap with CIs and describe results across the available "
+          "ConDefects difficulty groups; do not interpret this as a causal decomposition.",
+          "RQ5: classify every failed C3 run automatically by model and benchmark; summarize the 100 first-pass manual "
+          "labels by model (20 per model). The manual sample is not benchmark-stratified and was labelled by one coder.",
           "Write up results, threats to validity and practical guidance; prepare the journal manuscript."])
 
 H("7. Research Timeline")
@@ -562,27 +574,27 @@ table([["Milestone", "Duration", "Period", "Status"],
       [8.0, 2.0, 2.8, 2.6])
 
 H("8. Expected Contributions")
-bullets(["A controlled comparison of small local and low-cost API LLMs for bug fixing on 604 validated bugs, with all "
-         "12,080 runs published for reuse.",
+bullets(["A controlled comparison of small local and low-cost API LLMs for bug fixing on 604 validated bugs, with a "
+         "reproducibility package for the 12,080-run study, subject to dataset and provider terms.",
          "Evidence on which cheap strategy (examples, test feedback, or both) is worth using for which model size, with "
          "paired significance tests.",
          "A cost model (tokens, USD, seconds per fixed bug) and concrete recommendations for teams with no budget, a "
          "small budget, or a need to keep code on their own machines.",
-         "A measurement of benchmark inflation: how much older public benchmarks overstate performance compared with "
-         "newer bugs, separated from bug difficulty.",
+         "A comparison of repair performance across older benchmarks and newer bugs, alongside descriptive results for "
+         "the available ConDefects difficulty groups.",
          "A failure taxonomy for patches from small and low-cost models, showing what to fix next.",
-         "An open, reproducible pipeline that runs on an 8 GB laptop."])
+         "A pipeline designed to reproduce the study on an 8 GB laptop."])
 
-H("9. Expected Results (with preliminary data)")
-para("The experiments are already complete, so the figures and tables below show real preliminary results instead of "
-     "dummy data. The manual failure labels for RQ5 are a first pass that will still be checked. Percentages refer to the 604 bugs "
-     "unless stated otherwise; * marks p < 0.05 after Holm correction.")
+H("9. Results")
+para("The experiments are complete. The figures and tables report measured results; the manual failure labels for RQ5 "
+     "are a first pass and remain under review. Percentages refer to the 604 bugs unless stated otherwise; * marks "
+     "p < 0.05 after Holm correction.")
 
 # RQ1
 H("RQ1: Baseline repair ability and model scale", 2)
 para(f"**{RQS[0][1]}**", italic=True)
-para(f"Expected result: repair success rises clearly with model size, and the low-cost API models are well ahead of "
-     f"all local models; even so, a large group of bugs is fixed by no model with the plain prompt.")
+para("Observed result: repair success rises within the Qwen family as model size increases. The low-cost API models "
+     "outperform local models in this comparison, though cross-family differences are not attributable to size alone.")
 figure("1.1", "Resolve rate with the buggy code only (C0), per model, with 95% bootstrap confidence intervals",
        f"The plain prompt already separates the models. Success grows from {rate('Qwen 1.5B', 'C0'):.1f}% for the "
        f"1.5B model to {rate('Qwen 7B', 'C0'):.1f}% for the 7B model, so each doubling of size adds roughly 8 to 13 "
@@ -607,17 +619,16 @@ tab("1.2", "Paired McNemar tests between neighbouring models with C0",
 # RQ2
 H("RQ2: Effect of context, test feedback and their combination", 2)
 para(f"**{RQS[1][1]}**", italic=True)
-para("Expected result: test feedback is the most effective strategy for every model. Input/output examples help the API "
+para("Observed result: test feedback is the most effective strategy for every model. Input/output examples help the API "
      "models but not the small local models, and combining both (C3) beats feedback alone only for the strongest model.")
 tab("2.1", "Resolve rate (%) of every model and strategy with 95% CI",
     "This is the main result table of the thesis. Every model reaches its best value with C2 or C3; the 1.5B model gains "
     "less than 3 points from any strategy, while Haiku 5.5 gains more than 27.",
     [["Model", *CONFIGS]] + [[m] + [ci(m, c) for c in CONFIGS] for m in NAMES], [3.2, 3.2, 3.2, 3.2, 3.2])
-figure("2.1", "Overlap of bugs fixed with examples (C1) and with test feedback (C2); diamond = C3",
-       f"Most bugs fixed with examples are also fixed with feedback, and feedback adds many more unique fixes. If the right "
-       f"strategy could be picked for each bug, Qwen 7B would fix {100 * OVER['Qwen 7B']['union'] / N:.1f}% instead of "
-       f"{rate('Qwen 7B', 'C3'):.1f}%, and Haiku 5.5 {100 * OVER[H7]['union'] / N:.1f}%, so running several strategies "
-       f"is a cheap way to gain more fixes.")
+figure("2.1", "Overlap of bugs fixed with examples (C1) and with test feedback (C2); diamond = observed C3 result",
+       "Most bugs fixed with examples are also fixed with feedback, and feedback adds more unique fixes. The union of "
+       "C1/C2 fixes is an oracle upper bound: this experiment does not evaluate a selector that chooses a strategy per "
+       "bug. Running multiple strategies also adds time and API cost (n=604 bugs per model).")
 rows = [["Model", "C1 vs C0 (pts)", "p (Holm)", "C2 vs C0 (pts)", "p (Holm)", "C3 vs C2 (pts)", "p (Holm)"]]
 for m in NAMES:
     rows.append([m] + [x for a, b in (("C0", "C1"), ("C0", "C2"), ("C2", "C3"))
@@ -633,11 +644,12 @@ figure("2.2", "Cumulative resolve rate with test feedback (C2) after each round"
 # RQ3
 H("RQ3: Cost-effectiveness", 2)
 para(f"**{RQS[2][1]}**", italic=True)
-para("Expected result: the API models are both much more accurate and much faster than local models on this laptop, at "
+para("Observed result: the API models are both much more accurate and much faster than local models on this laptop, at "
      "a cost of fractions of a cent per fixed bug; local models remain useful when code must not leave the machine.")
 figure("3.1", "Resolve rate against average time per bug for every model (colour) and strategy (marker)",
-       "Points further up and to the left are better. The API models dominate: they answer in 2-5 seconds and fix the "
-       "most bugs. Among local models the 7B model is the best choice; the 1.5B model is not faster per fixed bug.")
+       "Points further up and to the left are better. In this measured setup, API mean time per bug ranges from 4.1 to "
+       "6.2 seconds and API models fix the most bugs. API and local runtimes were measured under different execution "
+       "conditions. Among local models the 7B model is the best choice; the 1.5B model is not faster per fixed bug.")
 rows = [["Model", "Config", "Fixed", "Tokens in / out (M)", "USD total", "USD / fixed bug", "s / fixed bug"]]
 for m in NAMES:
     for c in CONFIGS:
@@ -664,24 +676,24 @@ tab("3.2", "Recommended model and strategy for typical situations (derived from 
 # RQ4: benchmarks
 H("RQ4: Older benchmarks versus newer bugs", 2)
 para(f"**{RQS[3][1]}**", italic=True)
-para("Expected result: every model scores much lower on ConDefects than on QuixBugs and HumanEvalFix. Part of the gap "
-     "is explained by difficulty, but the gap is large even for the easiest ConDefects problems.")
-figure("4.1", "C0 resolve rate on each benchmark",
-       f"All lines fall steeply towards ConDefects. Qwen 7B fixes {100 * float(BEN[('Qwen 7B', 'C0')]['QuixBugs']):.0f}% "
+para("Observed result: every model scores lower on ConDefects than on QuixBugs and HumanEvalFix. Difficulty-group "
+     "results are descriptive within ConDefects; these data do not estimate how much difficulty explains the "
+     "older/newer benchmark gap.")
+figure("4.1", "C0 resolve rate on each benchmark (grouped dots; sample sizes shown)",
+       f"Resolve rates are lower on ConDefects in this comparison. Qwen 7B fixes {100 * float(BEN[('Qwen 7B', 'C0')]['QuixBugs']):.0f}% "
        f"of QuixBugs but only {100 * float(BEN[('Qwen 7B', 'C0')]['ConDefects']):.1f}% of ConDefects bugs.")
 rows = [["Model", "Gap C0 (pts) [95% CI]", "Gap C3 (pts) [95% CI]"]]
 for m in NAMES:
     rows.append([m] + [f"{100 * float(BEN[(m, c)]['gap']):+.1f} [{100 * float(BEN[(m, c)]['gap_ci_low']):+.1f}, "
                        f"{100 * float(BEN[(m, c)]['gap_ci_high']):+.1f}]" for c in ("C0", "C3")])
-tab("4.1", "Gap between older benchmarks (QuixBugs + HumanEvalFix) and ConDefects",
-    "Every interval is far above zero, so the gap is not due to chance.", rows, [4.0, 6.0, 6.0])
-figure("4.2", "Benchmark gap with the plain prompt (open circle) and with examples and feedback (filled)",
+tab("4.1", "Benchmark-associated gap between older benchmarks (QuixBugs + HumanEvalFix) and ConDefects",
+    "The intervals summarize uncertainty in the measured gaps; they do not identify benchmark age or contamination as the cause.", rows, [4.0, 6.0, 6.0])
+figure("4.2", "Benchmark-associated gap with C0 (open circle) and C3 (filled)",
        "Feedback and examples shrink the gap most for the API models, because they help most on ConDefects. For local "
        "models the gap barely changes.")
-tab("4.2", "ConDefects C0 resolve rate (%) by problem difficulty",
-    "AtCoder Beginner Contest problems get harder from A to H; ARC and AGC are harder contests. Even on the easiest "
-    "problems (ABC A) the local models stay far below their QuixBugs and HumanEvalFix scores. This means difficulty alone "
-    "does not explain the gap, which supports the contamination hypothesis. The thesis will test this further.",
+tab("4.2", "ConDefects C0 resolve rate by available AtCoder difficulty group (n shown; descriptive)",
+    "These groups describe ConDefects outcomes. Difficulty is not measured comparably for the other benchmarks, so this "
+    "table cannot separate difficulty from benchmark composition or test a contamination effect.",
     [["Group", "Bugs", *NAMES]] + [[g, len(DIFF[g])] + [f1(sub(m, "C0", DIFF[g])) for m in NAMES] for g in DGROUPS],
     [2.6, 1.4, 2.4, 2.4, 2.4, 2.4, 2.6])
 
@@ -689,7 +701,7 @@ tab("4.2", "ConDefects C0 resolve rate (%) by problem difficulty",
 H("RQ5: Why patches fail", 2)
 para(f"**{RQS[4][1]}**", italic=True)
 nfail = sum(FAIL.values())
-para("Expected result: the smallest model often fails to locate the bug and returns the code unchanged, while larger "
+para("Observed result: the smallest model often fails to locate the bug and returns the code unchanged, while larger "
      "models mostly produce running code with a wrong result, that is, they misunderstand the task logic. Crashes, "
      "timeouts and broken code are rare for all models.")
 figure("5.1", f"Automatic outcome of all {nfail:,} failed C3 runs, per model (% of that model's failures)",
@@ -777,18 +789,17 @@ table([["Benchmark", "Bugs", "Language", "Bug source", "Years", "Avg. lines of b
 H("B. Generation Settings", 2)
 table([["Setting", "Local models (Ollama)", "Claude Haiku 5.5", "GPT-5.4 mini"],
        ["Temperature / seed", "0 / 42", "default (not settable with thinking off)", "default"],
-       ["Max. output tokens", "1,500", "1,500", "4,000"],
+         ["Max. output tokens", "1,500", "1,500", "1,500"],
        ["Context window used", "4,096", "default", "default"],
        ["Feedback rounds (C2, C3)", "max. 3", "max. 3", "max. 3"],
        ["Retries on API errors", "-", "8 (SDK)", "8 (SDK)"]])
 H("C. Ethical Review and Data Use", 2)
 bullets(["No human participants or personal data are involved; all benchmarks are public research datasets.",
-         "Dataset code is treated as untrusted and executed only in isolated temporary directories with time limits.",
+         "Dataset code is treated as untrusted and executed in temporary working directories with time limits; this is not a full OS security sandbox.",
          "API keys are kept in environment variables and never stored in the repository.",
          "Running small models locally is evaluated explicitly as an option for teams that may not send code to third "
          "parties (e.g. GDPR); the thesis reports the accuracy cost of that choice.",
-         "The university's rules on the use of AI tools are followed; all results are produced by scripts in the "
-         "public repository."])
+         "Applicable university rules on AI tool use will be followed, with disclosure where required. Repository access and dataset/model artifact terms must be confirmed before describing results as publicly available."])
 H("D. Model Evaluation Tables: all 36 paired McNemar tests", 2)
 table([["A", "B", "Only A", "Only B", "B - A (pts)", "p (Holm)"]]
       + [[f"{r['model_a']} {r['config_a']}", f"{r['model_b']} {r['config_b']}", r["only_a"], r["only_b"],
@@ -800,6 +811,6 @@ bullets(["MacBook Air M1 (2020), 8 GB RAM, macOS; Ollama with Qwen2.5-Coder 1.5B
          "Repository: github.com/imvk01/llm-bugfix-thesis (raw results in results/raw/, analysis in results/analysis/)."])
 
 out = ROOT / "Thesis_Proposal.docx"
-doc.core_properties.title, doc.core_properties.author = TITLE, "Vikash Verma"
+doc.core_properties.title, doc.core_properties.author = TITLE, "Vikash"
 doc.save(out)
 print("wrote", out.name, "and", len(F), "figures in", FIG.relative_to(ROOT))
