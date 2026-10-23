@@ -44,7 +44,7 @@ The RQ2 narrative reports Haiku C1 +12.7 points while the appendix reports +12.8
 
 ## A stepwise methods account can make the completed study reproducible
 
-The methods already have meaningful strengths: named data sources, 604 bugs, validation that buggy programs fail and fixed programs pass, 12,080 calls, a seed, feedback protocol, code/runtime/metrics, paired McNemar tests, Holm adjustment, bootstrap intervals, basic validity threats, and repository/JSON outputs. A concise, publication-ready methods sequence can make those elements and their limits easy to audit:
+The methods already have meaningful strengths: named data sources, 604 bugs, validation that buggy programs fail and fixed programs pass, 12,080 runs, a seed, feedback protocol, code/runtime/metrics, paired McNemar tests, Holm adjustment, bootstrap intervals, basic validity threats, and repository/JSON outputs. A concise, publication-ready methods sequence can make those elements and their limits easy to audit:
 
 1. **Define the study design and outcomes.** State the comparison unit, repair-success criterion, strategy conditions, cost/time measures, and analysis population. Explain how repeated calls, invalid outputs, timeouts, and incomplete runs are handled.
 2. **Document benchmark construction.** Identify QuixBugs, HumanEvalFix, and ConDefects versions/snapshots; list inclusion/exclusion rules, exact ConDefects sampling procedure and test-size filters, and how the 604 bugs were validated. Preserve the rule that each buggy version fails and its fixed version passes the selected tests.

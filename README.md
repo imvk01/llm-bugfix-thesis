@@ -11,9 +11,12 @@ data/QuixBugs/                  40 buggy Python programs + tests            (not
 data/humanevalfix_python.jsonl  164 buggy Python functions + tests
 data/ConDefects/                400 sampled AtCoder bugs (condefects_ids.txt) (not in git, see Data)
 src/tasks.py                    loads the tasks, runs their tests
-src/run.py                      runs models x configs x tasks
+src/run.py                      runs models x configs x tasks (local via Ollama, or API)
+src/analyze.py                  rates + CIs, McNemar tests, benchmark gap, cost, charts -> results/analysis/
+src/failures.py                 100 failed C3 runs for manual labelling (RQ5) -> results/failures/
 results/raw/                    one JSON per run (prompt, answer, patch, tokens, time)
 results/summary.csv             one row per run, for analysis
+make_full_proposal.py           builds Thesis_Proposal.docx and the figures in results/proposal/
 ```
 
 ## Configurations
@@ -53,15 +56,33 @@ python3 src/run.py --summary-only                                 # rebuild summ
 Analysis (rates with CIs, McNemar tests, per-benchmark gap, cost, charts) goes to `results/analysis/`:
 ```bash
 python3 src/analyze.py
-python3 src/failures.py   # 100 failed C3 runs to label by hand (RQ4) -> results/failures/
+python3 src/failures.py   # 100 failed C3 runs to label by hand (RQ5) -> results/failures/
+python3 make_full_proposal.py   # rebuild the proposal (docx) from all results
 ```
-API models need `pip install anthropic openai` and the keys in `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`
+API models need the keys in `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`
 (in `~/.zshrc`, never in this repo). Model names starting with `claude-` or `gpt-` go to the API:
 ```bash
 python3 src/run.py --models claude-haiku-5-5 --limit 2            # quick test, < 1 cent
 python3 src/run.py --models claude-haiku-5-5                      # all 604 bugs x 4 configs
+python3 src/run.py --models gpt-5.4-mini-2026-03-17               # same for GPT-5.4 mini
 ```
+Models and run dates: qwen2.5-coder 1.5b/3b/7b (Ollama 0.40.4, 16-21 Oct 2026), claude-haiku-5-5 and
+gpt-5.4-mini-2026-03-17 (21 Oct 2026). API outputs are not deterministic, so re-runs can differ slightly.
 Finished runs are cached in `results/raw/`; re-running continues where it stopped.
 If you change a prompt or setting, delete `results/raw/` so old runs are not mixed in.
 
 Close heavy apps (Chrome) while the 7B model runs; the Mac has 8 GB RAM.
+
+## Data licences and use
+- QuixBugs: MIT (https://github.com/jkoppel/QuixBugs)
+- HumanEvalFix (HumanEvalPack, bigcode/octopack): MIT; based on OpenAI HumanEval (MIT)
+- ConDefects: data CC BY-SA 4.0, toolkit MIT (https://github.com/appmlk/ConDefects)
+
+`results/raw/` and `results/failures/` contain benchmark code inside prompts and patches; that code stays under
+the licence of its source benchmark (attribution and, for ConDefects, share-alike). Model outputs were used for
+evaluation only. The failure labels in results/failures/labels.csv were assigned by an AI assistant (Claude) with the
+codebook; there was no independent human rating.
+
+## Citation
+If you use this work, please cite the thesis: Vikash, "Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test
+Feedback and Cost on Old and New Benchmarks", Master's thesis, University of Europe for Applied Sciences, 2026.

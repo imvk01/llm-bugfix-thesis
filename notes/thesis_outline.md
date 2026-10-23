@@ -96,7 +96,7 @@ Answer RQ1-RQ5 in one or two sentences each. Future work: more model families, m
 Full McNemar table, generation settings, prompt examples, codebook, link to the repository.
 
 ## Before submission checklist
-- [ ] Check all 100 failure labels in `results/failures/labels.csv`, then run `python3 make_full_proposal.py`.
+- [ ] State in Methodology and Threats that the failure labels were assigned by an AI assistant (no second rater).
 - [ ] All numbers in the text match `results/analysis/report.md`.
 - [ ] Every figure and table is mentioned in the text and has a caption.
 - [ ] Every reference is cited in the text, and every citation is in the reference list.

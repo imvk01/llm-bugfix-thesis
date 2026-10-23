@@ -73,6 +73,10 @@ Cost on Old and New Benchmarks". Limits: 12 weeks, €50 API budget, MacBook Air
 - `notes/`: literature_notes.md (16 papers, links checked), thesis_outline.md (chapter plan + numbers +
   checklist), email_to_supervisor.md (draft, user sends it). PDF of the proposal is made from the docx with
   mammoth + headless Chrome (not in the repo); otherwise export from Word/Google Docs.
+- 2026-10-24: publication-readiness pass: Appendix F (exact prompts), model IDs/run dates/versions, AI-assisted
+  labels disclosed, licences in README + Appendix C, pinned requirements.txt. User decided (2026-10-24): no second rater and no
+  own relabelling; the AI-assigned labels are final and disclosed as a limitation. Article plan: notes/paper_outline.md.
+  GitHub repo is PRIVATE (proposal says shared with supervisors).
 - User to-dos:
   - Check the 100 failure labels, then rebuild the proposal.
   - Send `notes/email_to_supervisor.md` with the PDF; attend the compulsory meeting (ChatGPT Plus).
