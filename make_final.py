@@ -10,6 +10,7 @@ B = ParagraphStyle("B", parent=ss["BodyText"], fontSize=10, leading=14)
 CELL = ParagraphStyle("C", parent=B, fontSize=9, leading=12)
 CODE = ParagraphStyle("K", fontName="Courier", fontSize=8.5, leading=11, backColor=colors.HexColor("#f4f4f4"), borderPadding=6)
 TITLE = ParagraphStyle("T", parent=ss["Title"], fontSize=21, textColor=colors.HexColor("#1f3a5f"))
+TOPIC = ParagraphStyle("TopicTitle", parent=B, fontSize=14, leading=18, textColor=colors.HexColor("#1f3a5f"))
 
 def h(t): return Paragraph(t, H1)
 def p(t): return Paragraph(t, B)
@@ -36,7 +37,7 @@ s += [Paragraph("Master's Thesis Proposal", TITLE),
       Paragraph("Duration: 12 weeks &nbsp;|&nbsp; Budget: EUR 50 (API credits only)", ParagraphStyle("s2", parent=B, alignment=1)), Spacer(1, 10)]
 
 s += [h("1. Thesis Topic")]
-s += [p("<b>Title:</b> Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test Feedback and Cost on Old and New Benchmarks"),
+s += [Paragraph("<b>Title:</b> Evaluating LLMs for Automated Bug Fixing", TOPIC),
       Spacer(1, 4),
       p("<b>Problem:</b> Many companies cannot afford, or are not allowed (e.g. GDPR), to send code to large paid models. "
         "It is unclear how well small open-weight and low-cost models fix bugs, and which supporting strategies close the gap."),

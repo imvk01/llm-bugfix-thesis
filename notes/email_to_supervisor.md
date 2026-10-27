@@ -1,9 +1,8 @@
-Subject: Master's thesis proposal: Can Small and Low-Cost LLMs Fix Real Bugs?
+Subject: Master's thesis proposal: Evaluating LLMs for Automated Bug Fixing
 
 Dear Prof. Dr. Ali,
 
-I am Vikash, M.Sc. Software Engineering. Please find attached my thesis proposal, "Can Small and Low-Cost LLMs Fix Real Bugs?
-Context, Test Feedback and Cost on Old and New Benchmarks".
+I am Vikash, M.Sc. Software Engineering. Please find attached my thesis proposal, "Evaluating LLMs for Automated Bug Fixing".
 
 In short, I compare three small Qwen2.5-Coder models that run on my laptop with two low-cost API
 models (Claude Haiku 5.5 and GPT-5.4 mini) on 604 Python bugs from QuixBugs, HumanEvalFix and

@@ -27,8 +27,7 @@ from docx.oxml.ns import qn  # noqa: E402
 from docx.shared import Cm, Pt, RGBColor  # noqa: E402
 
 AN, FIG = ROOT / "results" / "analysis", ROOT / "results" / "proposal"
-TITLE = ("Can Small and Low-Cost LLMs Fix Real Bugs? "
-         "Context, Test Feedback and Cost on Old and New Benchmarks")
+TITLE = "Evaluating LLMs for Automated Bug Fixing"
 JOURNAL = "Empirical Software Engineering (Springer)"
 # dataviz reference palette slots 1-5, one per model (validated light mode; contrast WARN -> every figure has a table)
 MCOL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]
@@ -386,7 +385,7 @@ api_total = sum(float(COST[(m, c)]["usd_total"]) for m in NAMES[3:] for c in CON
 # title page
 for _ in range(4):
     doc.add_paragraph()
-para(TITLE, size=20, align=WD_ALIGN_PARAGRAPH.CENTER).runs[0].bold = True
+para(TITLE, size=24, align=WD_ALIGN_PARAGRAPH.CENTER).runs[0].bold = True
 doc.paragraphs[-1].runs[0].font.color.rgb = NAVY
 para("Master's Thesis Proposal", size=14, align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_paragraph()

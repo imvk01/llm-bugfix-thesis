@@ -1,4 +1,4 @@
-# Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test Feedback and Cost on Old and New Benchmarks
+# Evaluating LLMs for Automated Bug Fixing
 
 Master's thesis, M.Sc. Software Engineering, University of Europe for Applied Sciences.
 Proposal: `Thesis_Proposal.docx` + `Thesis_Proposal.pdf` (university template, 5 RQs, built by `make_full_proposal.py`
@@ -84,5 +84,4 @@ evaluation only. The failure labels in results/failures/labels.csv were assigned
 codebook; there was no independent human rating.
 
 ## Citation
-If you use this work, please cite the thesis: Vikash, "Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test
-Feedback and Cost on Old and New Benchmarks", Master's thesis, University of Europe for Applied Sciences, 2026.
+If you use this work, please cite the thesis: Vikash, "Evaluating LLMs for Automated Bug Fixing", Master's thesis, University of Europe for Applied Sciences, 2026.

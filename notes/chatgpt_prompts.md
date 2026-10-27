@@ -25,8 +25,7 @@ Important context: my experiments are already complete. All numbers, figures and
 proposal are real results from 12,080 runs (5 LLMs x 4 prompting strategies x 604 Python bugs from
 QuixBugs, HumanEvalFix and ConDefects). Do not change any numbers and do not invent data.
 
-Thesis title: "Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test Feedback and Cost on Old
-and New Benchmarks"
+Thesis title: "Evaluating LLMs for Automated Bug Fixing"
 
 Step 1: We want to make sure this proposal matches the university's process. First, identify a
 subscription-based, impact-factor journal that is suitable for this work. I currently target

@@ -6,8 +6,7 @@ Subject: Thesis results: plan for a journal article and authorship
 
 Dear Prof. Dr. Ali, dear Dr. Ahmed,
 
-The experiments for my thesis, "Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test Feedback and
-Cost on Old and New Benchmarks", are complete (12,080 runs, 5 models, 604 bugs). I think the results
+The experiments for my thesis, "Evaluating LLMs for Automated Bug Fixing", are complete (12,080 runs, 5 models, 604 bugs). I think the results
 could become a journal article, and I would like to plan this with you before I start writing.
 
 I would like to ask you:

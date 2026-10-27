@@ -5,7 +5,7 @@ A structure for the article, not article text. Write it with your co-authors aft
 template, length, data availability statement and AI-use rules can change.
 
 ## Working title
-Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test Feedback and Cost on Old and New Benchmarks
+Evaluating LLMs for Automated Bug Fixing
 
 ## Sections and what goes in them
 | Section | Content | Reuse from the thesis/proposal |

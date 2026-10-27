@@ -1,8 +1,7 @@
 # Thesis project: context for Claude
 
 M.Sc. Software Engineering thesis (University of Europe for Applied Sciences).
-Title (changed 2026-10-23): "Can Small and Low-Cost LLMs Fix Real Bugs? Context, Test Feedback and
-Cost on Old and New Benchmarks". Limits: 12 weeks, €50 API budget, MacBook Air M1 with 8 GB RAM.
+Title (changed 2026-10-23): "Evaluating LLMs for Automated Bug Fixing". Limits: 12 weeks, €50 API budget, MacBook Air M1 with 8 GB RAM.
 
 ## Rules
 - **Never `git commit` or `git push`.** Edit the files, then tell the user which files changed. The user commits.
